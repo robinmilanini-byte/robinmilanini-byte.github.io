@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      // Changement du texte pendant l'envoi
+      // Swap the label while sending
       const originalBtnText = submitBtn.innerHTML;
       submitBtn.innerHTML = "<span>//</span>ENVOI EN COURS...";
       submitBtn.disabled = true;
@@ -72,16 +72,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (response.ok) {
           submitBtn.innerHTML = "<span>//</span>MESSAGE ENVOYÉ !";
-          submitBtn.style.background = "#00ff00"; // Vert pour indiquer le succès
-          form.reset(); // Réinitialise les champs du formulaire
+          submitBtn.style.background = "#00ff00"; // Green to indicate success
+          form.reset(); // Reset the form fields
         } else {
           throw new Error("Erreur lors de l’envoi");
         }
       } catch (error) {
         submitBtn.innerHTML = "<span>//</span>ERREUR, RÉESSAYEZ";
-        submitBtn.style.background = "#ff0000"; // Rouge en cas d'erreur
+        submitBtn.style.background = "#ff0000"; // Red on error
       } finally {
-        // Remet le bouton dans son état initial après 4 secondes
+        // Restore the button to its initial state after 4 seconds
         setTimeout(() => {
           submitBtn.innerHTML = originalBtnText;
           submitBtn.style.background = "";
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Gestion de la modale des projets
+  // Project modal
   const modal = document.getElementById("project-modal");
   const modalTitle = document.getElementById("modal-title");
   const modalImg = document.getElementById("modal-img");
@@ -113,13 +113,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         modalTitle.innerHTML = `<span>//</span>${title}`;
 
-        // Gestion de l'affichage de l'image dans la modale
+        // Image display inside the modal
         if (imgSrc && modalImg) {
           modalImg.src = imgSrc;
           modalImg.alt = `Aperçu du projet ${title}`;
           modalImg.style.display = "block";
         } else if (modalImg) {
-          modalImg.style.display = "none"; // Masque l'image si le projet n'en a pas
+          modalImg.style.display = "none"; // Hide the image when the project has none
         }
 
         modalDesc.textContent = desc;
@@ -144,9 +144,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Menu mobile (hamburger) : le panneau est en position fixed, il ne
-  // participe donc jamais a la mise en page bureau. La garde ci-dessous rend
-  // le bloc inerte sur les pages sans bouton (mentions legales).
+  // Mobile menu (hamburger): the panel is position fixed, so it never
+  // takes part in the desktop layout. The guard below keeps the block
+  // inert on pages without the button (legal notice).
   const menuToggle = document.getElementById("menu-toggle");
   const menuPanel = document.querySelector(".menu-panel");
   const desktopQuery = window.matchMedia("(min-width: 1100px)");
@@ -171,8 +171,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     menuToggle.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
 
-    // Choisir une destination referme le panneau ; l'ancre defile quand meme
-    // car le deblocage du scroll a lieu pendant le meme clic.
+    // Picking a destination closes the panel; the anchor still scrolls
+    // because the scroll lock is released during the same click.
     menuPanel.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => setMenuOpen(false));
     });
@@ -184,19 +184,19 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Repasser en mise en page bureau ne doit jamais laisser l'overlay ouvert.
+    // Going back to the desktop layout must never leave the overlay open.
     desktopQuery.addEventListener("change", (e) => {
       if (e.matches) setMenuOpen(false);
     });
   }
 
-  // Active nav & ScrollSpy dynamique
+  // Active nav & dynamic ScrollSpy
   const btnContainer = document.getElementById("menu");
 
   if (btnContainer) {
     const btns = btnContainer.getElementsByClassName("selection");
 
-    // Gestion au clic
+    // Click handling
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function () {
         var current = btnContainer.getElementsByClassName("active");
@@ -207,12 +207,12 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Gestion dynamique au défilement (IntersectionObserver)
+    // Dynamic handling on scroll (IntersectionObserver)
     const sections = document.querySelectorAll("main section[id]");
 
     const observerOptions = {
       root: null,
-      // Déclenche le changement quand la section atteint le tiers supérieur de l'écran
+      // Switches when the section reaches the upper third of the viewport
       rootMargin: "-30% 0px -50% 0px",
       threshold: 0,
     };
@@ -222,10 +222,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (entry.isIntersecting) {
           const id = entry.target.getAttribute("id");
 
-          // Parcourt tous les boutons du menu
+          // Loop over every menu button
           Array.from(btns).forEach((btn) => {
             btn.classList.remove("active");
-            // Si le href du bouton correspond à l'ID de la section visible
+            // If the button href matches the id of the section in view
             if (btn.getAttribute("href") === `#${id}`) {
               btn.classList.add("active");
             }
@@ -234,18 +234,18 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }, observerOptions);
 
-    // Observe chaque section de la page principale
+    // Observe every section of the main page
     sections.forEach((section) => {
       observer.observe(section);
     });
   }
 
-  // Bannière de compétences dynamique et infinie en JS
+  // Skills banner, built and looped from JS
   const skillsBanner = document.querySelector(".skills-banner");
   const skillsTrack = document.querySelector(".skills-track");
 
   if (skillsBanner && skillsTrack) {
-    // Liste des compétences à afficher dans le bandeau
+    // Skills to display in the banner
     const skills = [
       "Python",
       "Java",
@@ -262,7 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Algorithmique",
     ];
 
-    // Fonction pour créer un groupe de compétences
+    // Build one group of skills
     const createSkillsGroup = () => {
       const group = document.createElement("div");
       group.className = "skills-group";
@@ -274,16 +274,16 @@ document.addEventListener("DOMContentLoaded", () => {
       return group;
     };
 
-    // On génère 4 groupes d'affilée pour avoir assez de largeur et assurer une boucle fluide
+    // 4 groups are generated so the track is wide enough for a smooth loop
     for (let i = 0; i < 4; i++) {
       skillsTrack.appendChild(createSkillsGroup());
     }
 
     let currentX = 0;
-    const speed = 3; // Vitesse de défilement
+    const speed = 3; // Scroll speed
     let isPaused = false;
 
-    // Pause au survol de la souris
+    // Pause on mouse hover
     skillsBanner.addEventListener("mouseenter", () => {
       isPaused = true;
     });
@@ -297,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
         currentX -= speed;
         const halfWidth = skillsTrack.scrollWidth / 2;
 
-        // Dès qu'on a dépassé la moitié, on remet à 0 en douceur
+        // Past the halfway point, jump back to 0 smoothly
         if (Math.abs(currentX) >= halfWidth) {
           currentX = 0;
         }
@@ -310,12 +310,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// --- Animation de frappe ---
+// --- Typing animation ---
 const $ = (s, r = document) => [...r.querySelectorAll(s)],
   sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Préparation : texte complet réservé (invisible) pour éviter les sauts de mise en page
+// Setup: reserve the full text (invisible) to avoid layout jumps
 $(".tw").forEach((e) => {
   const t = e.textContent.trim();
   e.textContent = "";
@@ -358,7 +358,7 @@ async function type(e) {
     await sleep(sp);
   }
   if (keep) e.classList.add("done");
-  else c.remove(); // seul le nom garde un curseur clignotant
+  else c.remove(); // only the name keeps a blinking cursor
 }
 
 const sc = $("#scroll")[0],
@@ -376,12 +376,12 @@ const io = new IntersectionObserver(
 
 document.querySelectorAll("main section").forEach((s) => io.observe(s));
 
-// --- IntersectionObserver pour les animations Fade In Up ---
+// --- IntersectionObserver for the Fade In Up animations ---
   const fadeInUpElements = document.querySelectorAll('.fade-in-up');
 
   if (fadeInUpElements.length > 0) {
     const fadeObserverOptions = {
-      root: document.getElementById('scroll'), // Utilise le conteneur scrollable du portfolio
+      root: document.getElementById('scroll'), // Use the portfolio scroll container
       rootMargin: '0px 0px -50px 0px',
       threshold: 0.15
     };
@@ -390,7 +390,7 @@ document.querySelectorAll("main section").forEach((s) => io.observe(s));
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          observer.unobserve(entry.target); // Ne re-déclenche pas une fois animé
+          observer.unobserve(entry.target); // Do not fire again once animated
         }
       });
     }, fadeObserverOptions);

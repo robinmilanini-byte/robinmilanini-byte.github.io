@@ -41,8 +41,8 @@
   --modal-backdrop: rgba(0, 0, 0, 0.6);
 
   /* Layout */
-  --bordy: 5vmin;
-  --bordx: 5vmin;
+  --border-y: 5vmin;
+  --border-x: 5vmin;
 }
 
 [data-theme="dark"] {
@@ -106,7 +106,7 @@ h3, h4 {
 
 #frame {
   position: fixed;
-  inset: var(--bordy) var(--bordx);
+  inset: var(--border-y) var(--border-x);
   overflow: hidden;
   clip-path: inset(0);
   border: 1px solid var(--frame-border);
@@ -125,7 +125,7 @@ header {
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: clamp(.5rem, 2vw, 2.5rem);   /* rétrécit l'espace logo/nav sur petit écran */
+  gap: clamp(.5rem, 2vw, 2.5rem);   /* narrows the logo/nav gap on small screens */
   background: var(--invert-bg);
   padding: clamp(.5rem, 2vw, 2rem);
 }
@@ -134,7 +134,7 @@ header {
   display: flex;
   align-items: center;
   gap: .4em;
-  flex-shrink: 0;                    /* le logo ne se compresse jamais en dessous de sa taille naturelle */
+  flex-shrink: 0;                    /* the logo never shrinks below its natural width */
   color: var(--invert-fg);
   font-weight: 900;
   font-size: clamp(.7rem, 2.8vw, 1.25rem);
@@ -154,7 +154,7 @@ header {
 nav {
   display: flex;
   gap: clamp(0rem, .5vw, .25rem);
-  min-width: 0;      /* autorise nav à se réduire (rappel : sans ça, flex refuse de compresser en dessous du contenu) */
+  min-width: 0;      /* lets nav shrink (without this, flex will not go below its content size) */
 }
 
 nav a {
@@ -169,16 +169,16 @@ nav a {
   text-transform: uppercase;
   font-size: clamp(.6rem, 2vw, .85rem);
   letter-spacing: .02em;
-  white-space: nowrap;    /* empêche "Présentation" de se couper sur 2 lignes */
+  white-space: nowrap;    /* keeps "Présentation" on a single line */
   transition: color .3s;
 }
 
-/* Bouton active avec javascript */
+/* Active button, toggled from javascript */
 .active, .selection:hover {
   border: 1px solid var(--invert-solid);
 }
 
-/* Le bloc plein qui glisse au survol */
+/* The solid block that slides in on hover */
 nav a::before {
   content: "";
   position: absolute;
@@ -197,7 +197,7 @@ nav a:hover::before, nav a:focus-visible::before {
   transform-origin: left;
 }
 
-/* Lien de la section actuellement affichée : juste une bordure contrastée */
+/* Link of the section currently in view: a single contrasting border */
 nav a[aria-current="true"] {
   border-color: var(--invert-solid);
 }
@@ -367,8 +367,8 @@ nav a[aria-current="true"] {
 }
 
 section#presentation {
-  position: relative;      /* nécessaire pour positionner le grand "//" et les formes en absolute */
-  overflow: hidden;         /* empêche le grand "//" de déborder visuellement de la section */
+  position: relative;      /* needed to position the big "//" and the absolute shapes */
+  overflow: hidden;         /* keeps the big "//" from visually overflowing the section */
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -402,12 +402,12 @@ h1 {
   margin: 0;
 }
 
-/* Le grand // derrière la photo.
-   Sa boîte se superpose exactement à celle de l'image (voir .hero-img-frame),
-   et la taille du glyphe est exprimée en cqw : 1cqw = 1 % de la largeur de la
-   photo. Le motif reste donc solidaire de l'image à toutes les largeurs, sans
-   dépendre du viewport. La 1re valeur de font-size sert de repli aux
-   navigateurs sans container queries. */
+/* The big // behind the photo.
+   Its box overlays the image box exactly (see .hero-img-frame), and
+   the glyph size is expressed in cqw: 1cqw = 1% of the photo width. The
+   motif therefore stays attached to the photo at every width instead of
+   depending on the viewport. The first font-size value is the fallback for
+   browsers without container queries. */
 .deco {
   position: absolute;
   inset: 0;
@@ -425,7 +425,7 @@ h1 {
   user-select: none;
 }
 
-/* Curseur clignotant après le nom, en CSS pur */
+/* Blinking cursor after the name, pure CSS */
 .cursor {
   display: inline-block;
   width: .3em;
@@ -440,14 +440,14 @@ h1 {
   50% { opacity: 0; }
 }
 
-/* Tags de présentation (Alternance) */
+/* Hero tags (apprenticeship) */
 .presentation-tags {
   position: relative;
   z-index: 1;
   font-size: .85rem;
 }
 
-/* Sous-titre */
+/* Subtitle */
 section#presentation > div:nth-child(3) {
   position: relative;
   z-index: 1;
@@ -460,7 +460,7 @@ section#presentation > div:nth-child(3) p {
   margin: 0; 
 }
 
-/* Boutons */
+/* Buttons */
 section#presentation > div:nth-child(5) {
   position: relative;
   z-index: 1;
@@ -491,7 +491,7 @@ section#presentation > div:nth-child(5) a::before {
   transition: transform .35s ease;
 }
 
-/* Bouton plein : "Télécharger le CV" */
+/* Solid button: "Télécharger le CV" */
 section#presentation > div:nth-child(5) a:first-child {
   background: var(--accent);
   color: var(--on-accent);
@@ -509,7 +509,7 @@ section#presentation > div:nth-child(5) a:first-child:hover::before, section#pre
   transform: scaleX(1); transform-origin: left; 
 }
 
-/* Bouton contour : "Me contacter" */
+/* Outline button: "Me contacter" */
 section#presentation > div:nth-child(5) a:last-child {
   color: var(--fg);
 }
@@ -534,7 +534,7 @@ section#presentation > div:nth-child(5) a:last-child:hover::before, section#pres
   margin-bottom: -1px;
 }
 
-/* Conteneur global Image + // arrière-plan */
+/* Wrapper for the Image + background // */
 .hero-img-container {
   position: relative;
   z-index: 2;
@@ -543,11 +543,11 @@ section#presentation > div:nth-child(5) a:last-child:hover::before, section#pres
   align-items: flex-end;
 }
 
-/* Cadre de l'image : sa boîte EST celle de la photo, ce qui donne au // une
-   référence stable (container queries) au lieu du viewport. */
+/* Image frame: its box IS the photo box, which gives the // a stable
+   reference (container queries) instead of the viewport. */
 .hero-img-frame {
-  --deco-scale: 106;              /* taille du // en % de la largeur de la photo,
-                                     calibree sur l'ancien rendu desktop (65vw) */
+  --deco-scale: 106;              /* // size, as a % of the photo width,
+                                     calibrated on the previous desktop rendering (65vw) */
   position: relative;
   width: min(75%, 1500px);
   container-type: inline-size;
@@ -561,7 +561,7 @@ section#presentation > div:nth-child(5) a:last-child:hover::before, section#pres
   height: auto;
 }
 
-/* BANDEAU DE COMPÉTENCES DÉFILANT */
+/* SCROLLING SKILLS BANNER */
 .skills-banner {
   position: relative;
   z-index: 10;
@@ -596,7 +596,7 @@ section#presentation > div:nth-child(5) a:last-child:hover::before, section#pres
   text-transform: uppercase;
 }
 
-/* On décale de -50% car 4 groupes (50% correspond exactement au milieu de 4 blocs identiques) */
+/* Shifted by -50% because of the 4 groups (50% is exactly the middle of 4 identical blocks) */
 @keyframes scroll-banner {
   0% {
     transform: translateX(0);
@@ -619,7 +619,7 @@ section#competences {
   gap: 2rem;
 }
 
-/* Titre H2 avec rectangle orange clignotant / fixe comme sur la maquette */
+/* H2 title with the blinking / fixed orange rectangle from the mockup */
 section#competences h2 {
   position: relative;
   z-index: 2;
@@ -630,8 +630,8 @@ section#competences h2 {
   gap: .4rem;
 }
 
-/* Grand // orange en fond de section */
-.deco-competences {
+/* Big orange // as the section background */
+.deco-skills {
   position: absolute;
   z-index: 0;
   right: -5vw;
@@ -644,7 +644,7 @@ section#competences h2 {
   user-select: none;
 }
 
-/* Grille de cartes responsive */
+/* Responsive card grid */
 .skills-grid {
   position: relative;
   z-index: 2;
@@ -653,7 +653,7 @@ section#competences h2 {
   gap: 1.5rem;
 }
 
-/* Style individuel des cartes (fond gris, bordure noire) */
+/* Individual card style (grey background, black border) */
 .skill-card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -716,13 +716,13 @@ section#parcours h2 {
   gap: .4rem;
 }
 
-/* Rend le curseur de frappe noir dans la section contact */
+/* Makes the typing cursor black in the contact section */
 section#contact .cur {
   background: var(--invert-solid);
 }
 
-/* Grand // orange en fond (exactement identiques aux compétences) */
-.deco-parcours {
+/* Big orange // as background (identical to the skills one) */
+.deco-career {
   position: absolute;
   z-index: 0;
   right: -5vw;
@@ -736,7 +736,7 @@ section#contact .cur {
   user-select: none;
 }
 
-.parcours-intro {
+.career-intro {
   position: relative;
   z-index: 2;
   max-width: 750px;
@@ -745,7 +745,7 @@ section#contact .cur {
   margin: 0;
 }
 
-.parcours-grid {
+.career-grid {
   position: relative;
   z-index: 2;
   display: grid;
@@ -753,14 +753,14 @@ section#contact .cur {
   gap: 3rem;
 }
 
-.parcours-column h3 {
+.career-column h3 {
   font-size: 1.1rem;
   margin-top: 0;
   margin-bottom: 2rem;
   letter-spacing: .05em;
 }
 
-/* Timeline verticale discrète */
+/* Discreet vertical timeline */
 .timeline {
   display: flex;
   flex-direction: column;
@@ -775,7 +775,7 @@ section#contact .cur {
   gap: .4rem;
 }
 
-/* Carré orange + date */
+/* Orange square + date */
 .timeline-date {
   display: flex;
   align-items: center;
@@ -826,8 +826,8 @@ section#projets h2 {
   gap: .4rem;
 }
 
-/* Grand // orange en fond de section */
-.deco-projets {
+/* Big orange // as the section background */
+.deco-projects {
   position: absolute;
   z-index: 0;
   right: 2vw;
@@ -840,7 +840,7 @@ section#projets h2 {
   user-select: none;
 }
 
-/* Ligne de séparation avec texte centré */
+/* Divider line with centred text */
 .projects-divider {
   position: relative;
   z-index: 2;
@@ -862,7 +862,7 @@ section#projets h2 {
   padding: 0 1rem;
 }
 
-/* Grille de projets */
+/* Project grid */
 .projects-grid {
   position: relative;
   z-index: 2;
@@ -871,7 +871,7 @@ section#projets h2 {
   gap: 1.5rem;
 }
 
-/* Cartes de projet */
+/* Project cards */
 .project-card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -924,12 +924,12 @@ section#contact h2 {
   gap: .4rem;
 }
 
-/* Curseur noir pour le titre contact */
+/* Black cursor for the contact title */
 .cursor-white {
   background: var(--invert-solid);
 }
 
-/* Grand // contrasté décoratif en fond */
+/* Big contrasting // as background decoration */
 .deco-contact {
   position: absolute;
   z-index: 0;
@@ -955,7 +955,7 @@ section#contact h2 {
   color: var(--invert-fg);
 }
 
-/* Formulaire */
+/* Form */
 .contact-form {
   position: relative;
   z-index: 2;
@@ -997,7 +997,7 @@ section#contact h2 {
   border-color: var(--invert-solid);
 }
 
-/* Bouton Envoyer */
+/* Send button */
 .btn-submit {
   align-self: flex-start;
   background: var(--invert-solid);
@@ -1015,7 +1015,7 @@ section#contact h2 {
   opacity: .9;
 }
 
-/* Liens du bas */
+/* Bottom links */
 .contact-links {
   position: relative;
   z-index: 2;
@@ -1055,7 +1055,7 @@ section#contact h2 {
   cursor: pointer;
 }
 
-/* Appliquer le style des inputs et textareas au select */
+/* Apply the input and textarea style to the select */
 .form-group input,
 .form-group textarea,
 .form-group select {
@@ -1070,14 +1070,14 @@ section#contact h2 {
   transition: border-color .3s;
 }
 
-/* Style de l'état focus pour le select */
+/* Focus state style for the select */
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
   border-color: var(--invert-solid);
 }
 
-/* Style des options du menu déroulant (pour qu'elles gardent un fond sombre lisible) */
+/* Dropdown option style (so they keep a readable dark background) */
 .form-group select option {
   background-color: var(--surface);
   color: var(--accent);
@@ -1102,7 +1102,7 @@ section#contact h2 {
   transform-origin: left;
 }
 
-/* Bouton "ENVOYER" & Bouton plein "TÉLÉCHARGER LE CV" */
+/* "ENVOYER" button & solid "TÉLÉCHARGER LE CV" button */
 .btn-submit,
 .btn-link.fill {
   background: var(--invert-solid);
@@ -1123,7 +1123,7 @@ section#contact h2 {
   color: var(--on-accent);
 }
 
-/* Boutons contours "LINKEDIN" & "GITHUB" */
+/* Outline buttons "LINKEDIN" & "GITHUB" */
 .contact-links {
   position: relative;
   z-index: 2;
@@ -1152,7 +1152,7 @@ section#contact h2 {
 
 footer {
   position: fixed;
-  bottom: calc(var(--bordy) / 2);
+  bottom: calc(var(--border-y) / 2);
   left: 50%;
   transform: translate(-50%, 50%);
   z-index: 30;
@@ -1167,9 +1167,9 @@ footer p {
   white-space: nowrap;
 }
 
-/* Les carte de projet sont cliquables et ont un effet de survol */
+/* Project cards are clickable and have a hover effect */
 .project-card {
-  /* ... autres propriétés ... */
+  /* ... other properties ... */
   cursor: pointer;
   transition: background-color .3s ease, border-color .3s ease, color .3s ease;
 }
@@ -1199,7 +1199,7 @@ footer p {
     margin: 15px 0;
 }
 
-/* Style de la modale / pop-up */
+/* Modal / pop-up style */
 .modal {
   position: fixed;
   inset: 0;
@@ -1308,7 +1308,7 @@ section#apropos h2 {
   gap: .4rem;
 }
 
-.deco-apropos {
+.deco-about {
   position: absolute;
   z-index: 0;
   right: -5vw;
@@ -1322,8 +1322,8 @@ section#apropos h2 {
   user-select: none;
 }
 
-/* Section À propos & Cartes de passions */
-.apropos-container {
+/* About section & hobby cards */
+.about-container {
   position: relative;
   z-index: 2;
   display: flex;
@@ -1331,7 +1331,7 @@ section#apropos h2 {
   gap: 1.5rem;
 }
 
-.apropos-text {
+.about-text {
   background: var(--surface);
   border: 1px solid var(--line);
   padding: 1.8rem;
@@ -1342,7 +1342,7 @@ section#apropos h2 {
   line-height: 1.6;
 }
 
-.apropos-text p {
+.about-text p {
   margin: 0;
 }
 
@@ -1395,7 +1395,7 @@ section#apropos h2 {
   transition: color .3s ease;
 }
 
-/* Curseur de frappe (différent du .cursor décoratif déjà présent) */
+/* Typing cursor (different from the decorative .cursor above) */
 .cur {
   display: none;
   width: .3em;
@@ -1406,7 +1406,7 @@ section#apropos h2 {
 }
 .done .cur {
   display: inline-block;
-  animation: blink 1s steps(1) infinite;   /* réutilise ton @keyframes blink existant */
+  animation: blink 1s steps(1) infinite;   /* reuses the existing @keyframes blink */
 }
 
 .h {
@@ -1423,7 +1423,7 @@ section#apropos h2 {
 
 /* --- ANIMATION FADE IN UP --- */
 
-/* État initial : invisible et décalé vers le bas */
+/* Initial state: invisible and pushed down */
 .fade-in-up {
   opacity: 0;
   transform: translateY(30px);
@@ -1431,21 +1431,21 @@ section#apropos h2 {
   will-change: opacity, transform;
 }
 
-/* État visible : position normale et opacité pleine */
+/* Visible state: normal position, fully opaque */
 .fade-in-up.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Optionnel : Delais progressifs pour des effets en cascade */
+/* Optional: staggered delays for a cascade effect */
 .delay-1 { transition-delay: 0.15s; }
 .delay-2 { transition-delay: 0.3s; }
 .delay-3 { transition-delay: 0.45s; }
 
-@media (min-width: 1100px) { /* pour les écrans plus grand */
+@media (min-width: 1100px) { /* for larger screens */
   :root {
-    --bordy: 8vmin;
-    --bordx: 8vmin;
+    --border-y: 8vmin;
+    --border-x: 8vmin;
   }
 
   #frame {
@@ -1487,7 +1487,7 @@ section#apropos h2 {
     padding: 0rem clamp(2rem, 5vw, 4rem) 0;
   }
 
-  /* Forcer le H1 sur 1 seule ligne avec une taille ajustée */
+  /* Keep the H1 on a single line with an adjusted size */
   section#presentation h1 {
     font-size: clamp(2rem, 5vw, 4.2rem);
     white-space: nowrap;
@@ -1504,7 +1504,7 @@ section#apropos h2 {
     display: contents;
   }
 
-  /* Conteneur global Image + // arrière-plan */
+  /* Wrapper for the Image + background // */
   .hero-img-container {
     position: absolute;
     bottom: 5vw;
@@ -1518,8 +1518,8 @@ section#apropos h2 {
     justify-content: flex-end;
   }
 
-  /* La photo pilote desormais sa propre boite : le // exprime en cqw la suit
-     automatiquement, il n'a plus besoin d'etre repositionne par breakpoint. */
+  /* The photo now drives its own box: the // sized in cqw follows it
+     automatically, it no longer needs to be repositioned per breakpoint. */
   .hero-img-frame {
     width: clamp(380px, 62vh, 580px);
     margin-bottom: -2rem;
@@ -1550,7 +1550,7 @@ section#apropos h2 {
     justify-content: center;
   }
 
-  .parcours-grid {
+  .career-grid {
     grid-template-columns: 1fr 1fr;
     gap: 4rem;
   }
@@ -1572,24 +1572,24 @@ section#apropos h2 {
   }
 }
 /* ==========================================================================
-   HERO — BANDE 1100 / 1400 px
-   Entre ces deux largeurs, la colonne de texte (55 %) et le portrait en
-   absolu (62vh) se disputent la meme place : la photo mordait sur le texte
-   et le // passait par-dessus. La photo passe donc en largeur relative
-   (40 % de la section), c'est-a-dire qu'elle suit l'espace reellement
-   disponible au lieu de la hauteur de la fenetre.
+   HERO — 1100 / 1400 px RANGE
+   Between those widths the text column (55%) and the absolutely
+   positioned portrait (62vh) fight for the same space: the photo ran
+   over the copy and the // on top of it. The photo therefore switches
+   to a share of the section width (40%), so it follows the space that
+   is actually free instead of the window height.
    ========================================================================== */
 
 @media (min-width: 1100px) and (max-width: 1399.98px) {
-  /* 40 % de la section, mais jamais plus que ce que la regle desktop
-     autorise : la bascule a 1400 px reste donc continue. */
+  /* 40% of the section, but never more than the desktop rule allows,
+     so the swap at 1400 px stays continuous. */
   .hero-img-container {
     width: min(40%, clamp(380px, 62vh, 580px));
   }
 
   .hero-img-frame {
     width: 100%;
-    --deco-scale: 80;               /* motif un peu resserre pour ne pas
-                                       atteindre la colonne de texte */
+    --deco-scale: 80;               /* motif slightly tightened so it does not
+                                       reach the text column */
   }
 }
