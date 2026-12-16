@@ -218,8 +218,8 @@ nav a[aria-current="true"] {
   gap: 4px;
   flex-shrink: 0;
   padding: clamp(.4rem, 1.5vw, .8rem) clamp(.5rem, 2vw, .8rem);
-  border: 1px solid var(--invert-solid);
   background: transparent;
+  border: 0;
   cursor: pointer;
 }
 
@@ -402,16 +402,23 @@ h1 {
   margin: 0;
 }
 
-/* Le grand // derrière la photo */
+/* Le grand // derrière la photo.
+   Sa boîte se superpose exactement à celle de l'image (voir .hero-img-frame),
+   et la taille du glyphe est exprimée en cqw : 1cqw = 1 % de la largeur de la
+   photo. Le motif reste donc solidaire de l'image à toutes les largeurs, sans
+   dépendre du viewport. La 1re valeur de font-size sert de repli aux
+   navigateurs sans container queries. */
 .deco {
   position: absolute;
-  z-index: 0;
-  right: 10vw;
-  top: 56%;
-  transform: translateY(-50%);
-  font-family: 'JetBrains Mono';
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-family: 'JetBrains Mono', monospace;
   font-weight: 800;
   font-size: 65vw;
+  font-size: calc(var(--deco-scale, 106) * 1cqw);
   line-height: 1;
   color: var(--accent);
   pointer-events: none;
@@ -536,12 +543,22 @@ section#presentation > div:nth-child(5) a:last-child:hover::before, section#pres
   align-items: flex-end;
 }
 
-.hero-img-container img {
+/* Cadre de l'image : sa boîte EST celle de la photo, ce qui donne au // une
+   référence stable (container queries) au lieu du viewport. */
+.hero-img-frame {
+  --deco-scale: 106;              /* taille du // en % de la largeur de la photo,
+                                     calibree sur l'ancien rendu desktop (65vw) */
+  position: relative;
+  width: min(75%, 1500px);
+  container-type: inline-size;
+}
+
+.hero-img-frame img {
   position: relative;
   z-index: 2;
-  max-width: 75%;
-  height: auto;
   display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* BANDEAU DE COMPÉTENCES DÉFILANT */
@@ -1501,30 +1518,11 @@ section#apropos h2 {
     justify-content: flex-end;
   }
 
-  .hero-img-container img {
-    position: relative;
-    z-index: 2;
-    height: clamp(380px, 62vh, 580px); 
-    width: auto;
-    max-width: none;
-    object-fit: contain;
+  /* La photo pilote desormais sa propre boite : le // exprime en cqw la suit
+     automatiquement, il n'a plus besoin d'etre repositionne par breakpoint. */
+  .hero-img-frame {
+    width: clamp(380px, 62vh, 580px);
     margin-bottom: -2rem;
-  }
-
-  .deco {
-    position: absolute;
-    z-index: 1;
-    right: -4vw;
-    bottom: 0;
-    top: auto;
-    transform: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 800;
-    font-size: clamp(25rem, 41vw, 48rem);
-    line-height: 0.8;
-    color: var(--accent);
-    pointer-events: none;
-    user-select: none;
   }
 
   .skills-banner {
