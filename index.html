@@ -8,24 +8,37 @@
          before any resource is fetched. The only outbound connection the page
          needs is the contact form endpoint. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; upgrade-insecure-requests">
-    <title>Robin Milanini | Développeur & Étudiant Epitech Strasbourg - Recherche d'Alternance</title>
+    <!-- Title under ~60 characters and description under ~155, so neither is
+         truncated in the results. The share card is the 1200x630 cover. -->
+    <title>Robin Milanini | Alternance développeur à Strasbourg</title>
 
-    <meta name="description" content="Portfolio de Robin Milanini, étudiant en Pré-MSc à Epitech Strasbourg. Recherche d'une alternance en informatique (Systèmes, Réseaux, DevOps & Cybersécurité) dès janvier 2027.">
+    <meta name="description" content="Portfolio de Robin Milanini, étudiant en Pré-MSc à Epitech Strasbourg. Projets Java, Python, Node.js et Linux. Recherche une alternance dès janvier 2027.">
 
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="author" content="Robin Milanini">
     <link rel="canonical" href="https://robinmilanini-byte.github.io/">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Robin Milanini | Développeur & Étudiant Epitech Strasbourg">
-    <meta property="og:description" content="Découvrez mon portfolio, mes projets et mon parcours. En recherche d'une alternance de 2,5 ans à Strasbourg.">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Robin Milanini">
+    <meta property="og:title" content="Robin Milanini | Alternance développeur à Strasbourg">
+    <meta property="og:description" content="Étudiant en Pré-MSc à Epitech Strasbourg. Projets Java, Python, Node.js et Linux. Recherche une alternance dès janvier 2027.">
     <meta property="og:url" content="https://robinmilanini-byte.github.io/">
-    <meta property="og:image" content="https://robinmilanini-byte.github.io/medias/sans_fond.webp">
+    <meta property="og:image" content="https://robinmilanini-byte.github.io/medias/og-cover.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Robin Milanini, étudiant à Epitech Strasbourg, en recherche d'alternance">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Robin Milanini | Portfolio & Recherche d'Alternance">
-    <meta name="twitter:description" content="Étudiant Epitech Strasbourg en recherche d'alternance informatique à partir de janvier 2027.">
-    <meta name="twitter:image" content="https://robinmilanini-byte.github.io/medias/sans_fond.webp">
+    <meta name="twitter:title" content="Robin Milanini | Alternance développeur à Strasbourg">
+    <meta name="twitter:description" content="Étudiant à Epitech Strasbourg. Projets Java, Python, Node.js et Linux. Alternance dès janvier 2027.">
+    <meta name="twitter:image" content="https://robinmilanini-byte.github.io/medias/og-cover.jpg">
+    <meta name="twitter:image:alt" content="Robin Milanini, étudiant à Epitech Strasbourg, en recherche d'alternance">
+
+    <!-- Mobile browser chrome, following the theme in use. -->
+    <meta name="theme-color" content="#0000ff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1d1d1d" media="(prefers-color-scheme: dark)">
 
     <!-- External rather than inline, so the CSP can keep script-src on self. -->
     <script src="theme-boot.js"></script>
@@ -34,23 +47,109 @@
     <link rel="preload" as="font" type="font/woff2" href="medias/polices/jetbrains-mono-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="medias/polices/montserrat-latin.woff2" crossorigin>
     <link rel="icon" type="image/png" href="medias/petit_icon.png">
+    <link rel="apple-touch-icon" href="medias/petit_icon.png">
+    <link rel="preload" as="image" type="image/webp" href="medias/sans_fond.webp" fetchpriority="high">
 
     <script type="application/ld+json">
     {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Robin Milanini",
-    "jobTitle": "Étudiant en Informatique / Développeur",
-    "affiliation": {
-        "@type": "EducationalOrganization",
-        "name": "Epitech Strasbourg"
-    },
-    "url": "https://robinmilanini-byte.github.io/",
-    "sameAs": [
-        "https://www.linkedin.com/in/robin-milanini-22b701175/",
-        "https://github.com/robinmilanini-byte"
-    ],
-    "knowsAbout": ["Python", "Java", "Linux", "Bash", "SQL", "HTML/CSS", "Cybersécurité"]
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://robinmilanini-byte.github.io/#person",
+          "name": "Robin Milanini",
+          "givenName": "Robin",
+          "familyName": "Milanini",
+          "jobTitle": "Développeur informatique",
+          "description": "Étudiant en Pré-MSc à Epitech Strasbourg, à la recherche d'une alternance en informatique à partir de janvier 2027. Projets en Java, Python, Node.js, SQL et administration Linux.",
+          "url": "https://robinmilanini-byte.github.io/",
+          "image": "https://robinmilanini-byte.github.io/medias/sans_fond.webp",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Strasbourg",
+            "addressRegion": "Grand Est",
+            "addressCountry": "FR"
+          },
+          "alumniOf": [
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Epitech Strasbourg"
+            },
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "IUT de Saint-Dié-des-Vosges"
+            }
+          ],
+          "knowsLanguage": [
+            {
+              "@type": "Language",
+              "name": "Français"
+            },
+            {
+              "@type": "Language",
+              "name": "Anglais"
+            }
+          ],
+          "knowsAbout": [
+            "Java",
+            "Python",
+            "SQL",
+            "Bash",
+            "JavaScript",
+            "HTML",
+            "CSS",
+            "Node.js",
+            "Express",
+            "PostgreSQL",
+            "Docker",
+            "Linux",
+            "Réseaux",
+            "Git"
+          ],
+          "seeks": {
+            "@type": "Demand",
+            "name": "Alternance développeur informatique",
+            "availability": "https://schema.org/InStock",
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Strasbourg, France"
+            }
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/robin-milanini-22b701175/",
+            "https://github.com/robinmilanini-byte"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://robinmilanini-byte.github.io/#website",
+          "url": "https://robinmilanini-byte.github.io/",
+          "name": "Robin Milanini — Portfolio",
+          "inLanguage": "fr-FR",
+          "publisher": {
+            "@id": "https://robinmilanini-byte.github.io/#person"
+          }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://robinmilanini-byte.github.io/#webpage",
+          "url": "https://robinmilanini-byte.github.io/",
+          "name": "Robin Milanini | Alternance développeur à Strasbourg",
+          "isPartOf": {
+            "@id": "https://robinmilanini-byte.github.io/#website"
+          },
+          "about": {
+            "@id": "https://robinmilanini-byte.github.io/#person"
+          },
+          "inLanguage": "fr-FR",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://robinmilanini-byte.github.io/medias/og-cover.jpg",
+            "width": 1200,
+            "height": 630
+          }
+        }
+      ]
     }
     </script>
 </head>
@@ -105,7 +204,7 @@
                         <div class="hero-img-container">
                             <div class="hero-img-frame">
                                 <span class="deco fade-in-up" aria-hidden="true">//</span>
-                                <img src="medias/sans_fond.webp" class="fade-in-up" alt="Robin Milanini. Robin porte un costume et une cravate et croise les bras">
+                                <img src="medias/sans_fond.webp" class="fade-in-up" width="1500" height="1500" fetchpriority="high" decoding="async" alt="Portrait de Robin Milanini en costume et cravate, bras croisés">
                             </div>
                         </div>
                         <div class="skills-banner">
@@ -388,30 +487,35 @@
                     <!-- Academic project grid -->
                     <div class="projects-grid">
                         <div class="project-card" data-title="CHOCLATINE" data-img="medias/chocolatine.webp" data-desc="Calculatrice d'entiers de taille arbitraire, écrite deux fois : une CLI en C et une interface web en TypeScript/React. Un pipeline GitHub Actions construit, teste et lint les deux versions, puis ne miroite vers un second dépôt que le code qui passe tous les contrôles." data-tags="C · TypeScript · React · GitHub Actions" data-link="https://github.com/robinmilanini-byte/chocolatine">
+                            <img class="project-thumb" src="medias/thumbs/chocolatine.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aperçu du projet Chocolatine : calculatrice en ligne de commande et interface web">
                             <h3 class="tw"><span>//</span>CHOCLATINE</h3>
                             <p class="tw">Calculatrice de précision arbitraire : CLI en C et interface React, derrière une CI qui ne miroite que le code vert.</p>
                             <div class="project-tags tw">C · TypeScript · GitHub Actions</div>
                         </div>
 
                         <div class="project-card" data-title="POPEYE" data-img="medias/popeye.webp" data-desc="Sondage en ligne en temps réel, en trois services chaînés. Le premier reçoit les votes et les pousse dans Redis, un worker les consomme et les enregistre dans PostgreSQL, le troisième affiche les résultats qui se mettent à jour en direct." data-tags="Redis · PostgreSQL · Docker · Temps réel" data-link="https://github.com/robinmilanini-byte/popeye">
+                            <img class="project-thumb" src="medias/thumbs/popeye.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aperçu du projet Popeye : page de vote et résultats d'un sondage en direct">
                             <h3 class="tw"><span>//</span>POPEYE</h3>
                             <p class="tw">Sondage en direct : on vote sur une page, les résultats s'actualisent en temps réel sur une autre.</p>
                             <div class="project-tags tw">Redis · PostgreSQL · Docker</div>
                         </div>
 
                         <div class="project-card" data-title="EPIFIGHT" data-img="medias/epifight.webp" data-desc="Jeu de combat 2D en Java et LibGDX, réalisé à deux en trois semaines. Des divinités de l'Olympe s'affrontent en rounds, deux joueurs sur un même clavier, avec écran titre et écran de victoire. Direction artistique en pixel art inspirée du moteur M.U.G.E.N." data-tags="Java · LibGDX · Pixel art · Game design" data-link="https://github.com/robinmilanini-byte/EpiFight">
+                            <img class="project-thumb" src="medias/thumbs/epifight.webp" width="800" height="500" loading="lazy" decoding="async" alt="Capture du jeu EpiFight : deux divinités en pixel art s'affrontent">
                             <h3 class="tw"><span>//</span>EPIFIGHT</h3>
                             <p class="tw">Jeu de combat 2D en pixel art : deux dieux de l'Olympe s'affrontent à deux joueurs sur un même clavier.</p>
                             <div class="project-tags tw">Java · LibGDX · Pixel art</div>
                         </div>
 
                         <div class="project-card" data-title="K-YOU" data-img="medias/Jobboard.webp" data-desc="Site d'offres d'emploi réalisé en équipe sur deux semaines : une API Express et une base PostgreSQL, servies par la même application que le front JavaScript. J'ai pris en charge la conception du schéma SQL et les scripts de seed, le CRUD sur l'ensemble des tables, l'espace d'administration et la rédaction du README technique." data-tags="Node.js · Express · PostgreSQL · JavaScript" data-link="https://github.com/robinmilanini-byte/K-YOU">
+                            <img class="project-thumb" src="medias/thumbs/k-you.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aperçu du projet K-YOU : liste d'offres d'emploi">
                             <h3 class="tw"><span>//</span>K-YOU</h3>
                             <p class="tw">Plateforme d'offres d'emploi : API Express/PostgreSQL, CRUD complet et espace d'administration.</p>
                             <div class="project-tags tw">Node.js · Express · PostgreSQL</div>
                         </div>
 
                         <div class="project-card" data-title="PORTFOLIO [RM]" data-img="medias/Portfolio_RM.webp" data-desc="Ce portfolio, codé à la main en HTML, CSS et JavaScript sans aucun framework. Typographie animée, mode sombre persistant, mise en page responsive et charte graphique minimaliste construite autour du bleu et du gris." data-tags="HTML · CSS · JavaScript" data-link="https://github.com/robinmilanini-byte/robinmilanini-byte.github.io">
+                            <img class="project-thumb" src="medias/thumbs/portfolio.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aperçu du portfolio : nom et portrait sur fond bleu">
                             <h3 class="tw"><span>//</span>PORTFOLIO [RM]</h3>
                             <p class="tw">Ce site : codé à la main, animations de frappe, mode sombre et charte minimaliste.</p>
                             <div class="project-tags tw">HTML · CSS · JavaScript</div>

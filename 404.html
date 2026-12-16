@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Same policy as the rest of the site. Absolute paths below, because a
+         404 is served at whatever depth the missing URL had. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; upgrade-insecure-requests">
+
+    <title>Page introuvable | Robin Milanini</title>
+    <meta name="description" content="Cette page n'existe pas ou a été déplacée. Retour au portfolio de Robin Milanini.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://robinmilanini-byte.github.io/404.html">
+
+    <script src="/theme-boot.js"></script>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preload" as="font" type="font/woff2" href="/medias/polices/jetbrains-mono-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/medias/polices/montserrat-latin.woff2" crossorigin>
+    <link rel="icon" type="image/png" href="/medias/petit_icon.png">
+    <link rel="apple-touch-icon" href="/medias/petit_icon.png">
+</head>
+<body>
+    <div id="frame">
+        <div id="scroll">
+            <header>
+                <a href="/" aria-label="Accueil" id="logo">&lt;RM/&gt;</a>
+                <nav id="menu" aria-label="Menu principal">
+                    <a href="/" class="selection"><span>//</span>Retour au Portfolio</a>
+                </nav>
+            </header>
+
+            <main class="legal-page">
+                <h1><span>//</span>404 — PAGE INTROUVABLE</h1>
+
+                <article class="legal-card">
+                    <h2><span>//</span>Cette page n'existe pas</h2>
+                    <p>L'adresse demandée est erronée, ou la page a été déplacée depuis. Le site n'a que quelques pages : l'accueil regroupe la présentation, les compétences, le parcours, les projets et le contact.</p>
+                    <p>
+                        <a href="/" class="btn-link fill btn-back"><span>//</span>&lt; RETOUR À L'ACCUEIL</a>
+                    </p>
+                </article>
+
+                <article class="legal-card">
+                    <h2><span>//</span>Aller directement à une section</h2>
+                    <ul>
+                        <li><a href="/#apropos" class="legal-link">À propos</a></li>
+                        <li><a href="/#competences" class="legal-link">Compétences</a></li>
+                        <li><a href="/#parcours" class="legal-link">Parcours</a></li>
+                        <li><a href="/#projets" class="legal-link">Projets</a></li>
+                        <li><a href="/#contact" class="legal-link">Contact</a></li>
+                    </ul>
+                </article>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <p>@2026 - Robin Milanini · <a href="/mentions-legales.html" class="legal-link">Mentions Légales</a></p>
+    </footer>
+</body>
+</html>

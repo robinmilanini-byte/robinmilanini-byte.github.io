@@ -979,6 +979,17 @@ section#projets h2 {
   color: var(--fg-soft);
 }
 
+/* Project thumbnail. The capture lives in the card as a real image, so each
+   project is indexable and shows up in image results, not only in the modal. */
+.project-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  object-fit: cover;
+  background: var(--g);
+}
+
 .project-tags {
   font-size: .8rem;
   color: var(--accent-text);
