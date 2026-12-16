@@ -990,6 +990,17 @@ section#projets h2 {
   background: var(--g);
 }
 
+/* The card no longer distributes its children: the capture, the title and the
+   description stay grouped at the top, and only the tags are pushed to the
+   bottom edge so the row stays aligned. */
+.project-card {
+  justify-content: flex-start;
+}
+
+.project-card .project-tags {
+  margin-top: auto;
+}
+
 .project-tags {
   font-size: .8rem;
   color: var(--accent-text);
