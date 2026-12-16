@@ -1,8 +1,81 @@
+/* ==========================================================================
+   THEME TOKENS
+   Light is the reference design. Dark re-maps the same semantic tokens so
+   every rule keeps using them instead of hard-coded colors.
+   ========================================================================== */
+
 :root {
-  --g: #e2e2e2;
-  --b: #0000ff;
+  color-scheme: light;
+
+  /* Brand color. The orange is very light (luminance .44 vs .07 for a deep
+     blue), so it cannot carry text on light surfaces. Two tones are needed:
+     --accent for fills and shapes, --accent-text for type and borders. */
+  --accent: #0000FF;        /* fills, inverted blocks, large // shapes */
+  --accent-text: #0000FF;   /* accent as text/border on light surfaces */
+  --on-accent: #fff;        /* text placed on top of an accent fill */
+
+  /* Surfaces */
+  --g: #e2e2e2;          /* page background */
+  --surface: #e2e2e2;    /* cards, banner, modal */
+
+  /* Text */
+  --fg: #000;            /* primary text */
+  --fg-muted: #555;      /* secondary text */
+  --fg-soft: #333;       /* tertiary text */
+
+  /* Lines */
+  --line: #000;          /* strong border */
+  --line-soft: #999;     /* dividers */
+  --frame-border: #000;
+
+  /* Inverted surfaces (header, contact section): blue block, white type */
+  --invert-bg: #0000FF;
+  --invert-fg: #fff;
+  --invert-line: rgba(255, 255, 255, 0.6);
+  --invert-solid: #fff;
+
+  /* Accents that depend on the surface behind them */
+  --hover-surface: var(--g);   /* fill sliding behind a hovered CTA */
+  --hover-fg: var(--accent-text);
+  --modal-shadow: rgba(0, 0, 0, 0.2);
+  --modal-backdrop: rgba(0, 0, 0, 0.6);
+
+  /* Layout */
   --bordy: 5vmin;
   --bordx: 5vmin;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* On near-black a pure #0000FF drops to 1.96:1, so the fill stays blue but
+     the text tone is lifted just enough to stay readable (4.9:1). */
+  --accent: #0000FF;
+  --accent-text: #5555ff;
+  --on-accent: #fff;
+
+  --g: #1d1d1d;
+  --surface: #141414;
+
+  --fg: #f2f2f2;
+  --fg-muted: #a8a8a8;
+  --fg-soft: #cfcfcf;
+
+  --line: #f2f2f2;
+  --line-soft: #3a3a3a;
+  --frame-border: #3a3a3a;
+
+  /* The header and contact section stay a full blue block: it separates
+     from the near-black by itself, and white type on it reads at 8.6:1. */
+  --invert-bg: #0000FF;
+  --invert-fg: #fff;
+  --invert-line: rgba(255, 255, 255, 0.6);
+  --invert-solid: #fff;
+
+  --hover-surface: #0d0d0d;
+  --hover-fg: var(--accent-text);
+  --modal-shadow: rgba(0, 0, 0, 0.6);
+  --modal-backdrop: rgba(0, 0, 0, 0.75);
 }
 
 * {
@@ -14,6 +87,7 @@ html, body {
   margin: 0;
   overflow: hidden;
   background: var(--g);
+  color: var(--fg);
   font-family: "JetBrains Mono";
   font-weight: 300;
 }
@@ -35,7 +109,7 @@ h3, h4 {
   inset: var(--bordy) var(--bordx);
   overflow: hidden;
   clip-path: inset(0);
-  border: 1px solid #000;
+  border: 1px solid var(--frame-border);
 }
 
 #scroll {
@@ -52,7 +126,7 @@ header {
   display: flex;
   align-items: center;
   gap: clamp(.5rem, 2vw, 2.5rem);   /* rétrécit l'espace logo/nav sur petit écran */
-  background: var(--b);
+  background: var(--invert-bg);
   padding: clamp(.5rem, 2vw, 2rem);
 }
 
@@ -61,7 +135,7 @@ header {
   align-items: center;
   gap: .4em;
   flex-shrink: 0;                    /* le logo ne se compresse jamais en dessous de sa taille naturelle */
-  color: white;
+  color: var(--invert-fg);
   font-weight: 900;
   font-size: clamp(.7rem, 2.8vw, 1.25rem);
   text-decoration: none;
@@ -73,7 +147,7 @@ header {
   display: block;
   width: .75em;
   height: .75em;
-  background: #fff;
+  background: var(--invert-solid);
   flex-shrink: 0;
 }
 
@@ -90,7 +164,7 @@ nav a {
   display: block;
   padding: clamp(.4rem, 1.5vw, .8rem) clamp(.5rem, 2vw, 1.1rem);
   border: 1px solid transparent;
-  color: white;
+  color: var(--invert-fg);
   text-decoration: none;
   text-transform: uppercase;
   font-size: clamp(.6rem, 2vw, .85rem);
@@ -101,31 +175,115 @@ nav a {
 
 /* Bouton active avec javascript */
 .active, .selection:hover {
-  border: 1px solid white;
+  border: 1px solid var(--invert-solid);
 }
 
-/* Le rectangle blanc qui glisse au survol */
+/* Le bloc plein qui glisse au survol */
 nav a::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #fff;
+  background: var(--invert-solid);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform .35s ease;
 }
 nav a:hover, nav a:focus-visible {
-  color: var(--b);
+  color: var(--invert-bg);
 }
 nav a:hover::before, nav a:focus-visible::before {
   transform: scaleX(1);
   transform-origin: left;
 }
 
-/* Lien de la section actuellement affichée : juste une bordure blanche */
+/* Lien de la section actuellement affichée : juste une bordure contrastée */
 nav a[aria-current="true"] {
-  border-color: white;
+  border-color: var(--invert-solid);
+}
+
+/* ==========================================================================
+   THEME SWITCH
+   Sits in the header, on the right. Follows the nav link language: mono
+   uppercase, 1px border, white block sliding in from the left on hover.
+   ========================================================================== */
+
+.theme-switch {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  margin-left: auto;                 /* pushes the button to the right edge */
+  padding: clamp(.4rem, 1.5vw, .8rem) clamp(.5rem, 2vw, 1.1rem);
+  border: 1px solid var(--invert-solid);
+  background: transparent;
+  color: var(--invert-fg);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 800;
+  font-size: clamp(.6rem, 2vw, .85rem);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .3s;
+}
+
+/* Same sliding white block as the nav links */
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--invert-solid);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .35s ease;
+}
+
+.theme-switch:hover,
+.theme-switch:focus-visible {
+  color: var(--invert-bg);
+}
+
+.theme-switch:hover::before,
+.theme-switch:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Visible keyboard focus, kept distinct from the hover state */
+.theme-switch:focus-visible {
+  outline: 2px solid var(--invert-solid);
+  outline-offset: 2px;
+}
+
+/* The icon rotates on toggle, mirroring the logo square rotation */
+.theme-icon {
+  width: .95em;
+  height: .95em;
+  flex-shrink: 0;
+  transition: transform .45s ease;
+}
+
+[data-theme="dark"] .theme-icon {
+  transform: rotate(180deg);
+}
+
+/* The label swaps through data attributes, so no JS text juggling */
+.theme-switch .theme-label-dark { display: none; }
+[data-theme="dark"] .theme-switch .theme-label-light { display: none; }
+[data-theme="dark"] .theme-switch .theme-label-dark { display: inline; }
+
+/* On the desktop grid the button takes the empty third column */
+@media (min-width: 1100px) {
+  .theme-switch {
+    grid-column: 3;
+    justify-self: end;
+    margin-left: 0;
+  }
 }
 
 section#presentation {
@@ -143,7 +301,7 @@ section#presentation > div:first-child {
   align-items: center;
   gap: .5rem;
   align-self: flex-start;
-  border: 1px solid #000;
+  border: 1px solid var(--line);
   padding: .9rem .9rem;
   font-size: clamp(.75rem, 2.5vw, .95rem);
 }
@@ -151,7 +309,7 @@ section#presentation > div:first-child {
 .dot {
   width: .55em;
   height: .55em;
-  background-color: var(--b);
+  background-color: var(--accent);
   border-radius: 50%;
   display: inline-block;
 }
@@ -175,7 +333,7 @@ h1 {
   font-weight: 800;
   font-size: 65vw;
   line-height: 1;
-  color: var(--b);
+  color: var(--accent);
   pointer-events: none;
   user-select: none;
 }
@@ -186,7 +344,7 @@ h1 {
   width: .3em;
   height: .8em;
   margin-left: .2em;
-  background: var(--b);
+  background: var(--accent);
   vertical-align: -.05em;
   animation: blink 1s steps(1) infinite;
 }
@@ -229,7 +387,7 @@ section#presentation > div:nth-child(5) a {
   isolation: isolate;
   overflow: hidden;
   padding: .9rem 1.6rem;
-  border: 1px solid var(--b);
+  border: 1px solid var(--accent);
   text-decoration: none;
   font-size: .85rem;
   letter-spacing: .05em;
@@ -248,16 +406,16 @@ section#presentation > div:nth-child(5) a::before {
 
 /* Bouton plein : "Télécharger le CV" */
 section#presentation > div:nth-child(5) a:first-child {
-  background: var(--b);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 section#presentation > div:nth-child(5) a:first-child::before { 
-  background: var(--g); 
+  background: var(--hover-surface); 
 }
 
 section#presentation > div:nth-child(5) a:first-child:hover, section#presentation > div:nth-child(5) a:first-child:focus-visible { 
-  color: #000; 
+  color: var(--hover-fg); 
 }
 
 section#presentation > div:nth-child(5) a:first-child:hover::before, section#presentation > div:nth-child(5) a:first-child:focus-visible::before { 
@@ -266,15 +424,15 @@ section#presentation > div:nth-child(5) a:first-child:hover::before, section#pre
 
 /* Bouton contour : "Me contacter" */
 section#presentation > div:nth-child(5) a:last-child {
-  color: #000;
+  color: var(--fg);
 }
 
 section#presentation > div:nth-child(5) a:last-child::before { 
-  background: var(--b); 
+  background: var(--accent); 
 }
 
 section#presentation > div:nth-child(5) a:last-child:hover, section#presentation > div:nth-child(5) a:last-child:focus-visible { 
-  color: #fff; 
+  color: var(--on-accent); 
 }
 
 section#presentation > div:nth-child(5) a:last-child:hover::before, section#presentation > div:nth-child(5) a:last-child:focus-visible::before { 
@@ -312,9 +470,9 @@ section#presentation > div:nth-child(5) a:last-child:hover::before, section#pres
   z-index: 10;
   width: 100%;
   overflow: hidden;
-  background: var(--g);
-  border-top: 1px solid #000;
-  border-bottom: 1px solid #000;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   padding: 1rem 0;
   white-space: nowrap;
 }
@@ -364,7 +522,7 @@ section#competences {
   gap: 2rem;
 }
 
-/* Titre H2 avec rectangle bleu clignotant / fixe comme sur la maquette */
+/* Titre H2 avec rectangle orange clignotant / fixe comme sur la maquette */
 section#competences h2 {
   position: relative;
   z-index: 2;
@@ -375,7 +533,7 @@ section#competences h2 {
   gap: .4rem;
 }
 
-/* Grand // bleu en fond de section */
+/* Grand // orange en fond de section */
 .deco-competences {
   position: absolute;
   z-index: 0;
@@ -384,7 +542,7 @@ section#competences h2 {
   font-family: 'JetBrains Mono';
   font-weight: 800;
   font-size: clamp(20rem, 55vw, 65rem);
-  color: var(--b);
+  color: var(--accent);
   pointer-events: none;
   user-select: none;
 }
@@ -400,8 +558,8 @@ section#competences h2 {
 
 /* Style individuel des cartes (fond gris, bordure noire) */
 .skill-card {
-  background: var(--g);
-  border: 1px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--line);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -411,13 +569,13 @@ section#competences h2 {
 .skill-card h3 {
   margin: 0;
   font-size: 1.1rem;
-  color: #000;
+  color: var(--fg);
 }
 
 .skill-card h4 {
   margin: 0;
   font-size: .85rem;
-  color: #555;
+  color: var(--fg-muted);
   font-weight: 500;
 }
 
@@ -438,7 +596,7 @@ section#competences h2 {
 }
 
 .skill-card li > span:first-child {
-  color: var(--b);
+  color: var(--accent-text);
   font-weight: 800;
 }
 
@@ -461,12 +619,12 @@ section#parcours h2 {
   gap: .4rem;
 }
 
-/* Rend le curseur de frappe blanc dans la section contact */
+/* Rend le curseur de frappe noir dans la section contact */
 section#contact .cur {
-  background: #fff;
+  background: var(--invert-solid);
 }
 
-/* Grand // bleu en fond (exactement identiques aux compétences) */
+/* Grand // orange en fond (exactement identiques aux compétences) */
 .deco-parcours {
   position: absolute;
   z-index: 0;
@@ -475,7 +633,7 @@ section#contact .cur {
   font-family: 'JetBrains Mono', monospace;
   font-weight: 800;
   font-size: clamp(20rem, 55vw, 65rem);
-  color: var(--b);
+  color: var(--accent-text);
   opacity: 10%;
   pointer-events: none;
   user-select: none;
@@ -510,7 +668,7 @@ section#contact .cur {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  border-left: 1px solid var(--b);
+  border-left: 1px solid var(--accent-text);
   padding-left: 1rem;
 }
 
@@ -520,19 +678,19 @@ section#contact .cur {
   gap: .4rem;
 }
 
-/* Carré bleu + date */
+/* Carré orange + date */
 .timeline-date {
   display: flex;
   align-items: center;
   gap: .6rem;
   font-size: .85rem;
-  color: #555;
+  color: var(--fg-muted);
 }
 
-.blue-square {
+.accent-square {
   width: .65em;
   height: .65em;
-  background-color: var(--b);
+  background-color: var(--accent);
   display: inline-block;
   flex-shrink: 0;
 }
@@ -542,14 +700,14 @@ section#contact .cur {
   font-size: standard;
   font-size: .95rem;
   line-height: 1.3;
-  color: #000;
+  color: var(--fg);
 }
 
 .timeline-item p {
   margin: 0;
   font-size: .85rem;
   line-height: 1.4;
-  color: #333;
+  color: var(--fg-soft);
 }
 
 section#projets {
@@ -571,7 +729,7 @@ section#projets h2 {
   gap: .4rem;
 }
 
-/* Grand // bleu en fond de section */
+/* Grand // orange en fond de section */
 .deco-projets {
   position: absolute;
   z-index: 0;
@@ -580,7 +738,7 @@ section#projets h2 {
   font-family: 'JetBrains Mono';
   font-weight: 800;
   font-size: clamp(20rem, 40vw, 65rem);
-  color: var(--b);
+  color: var(--accent);
   pointer-events: none;
   user-select: none;
 }
@@ -592,7 +750,7 @@ section#projets h2 {
   display: flex;
   align-items: center;
   text-align: center;
-  color: #555;
+  color: var(--fg-muted);
   font-size: .9rem;
 }
 
@@ -600,7 +758,7 @@ section#projets h2 {
 .projects-divider::after {
   content: '';
   flex: 1;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .projects-divider span {
@@ -618,8 +776,8 @@ section#projets h2 {
 
 /* Cartes de projet */
 .project-card {
-  background: var(--g);
-  border: 1px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--line);
   padding: 1.8rem;
   display: flex;
   flex-direction: column;
@@ -630,7 +788,7 @@ section#projets h2 {
 .project-card h3 {
   margin: 0;
   font-size: 1rem;
-  color: #000;
+  color: var(--fg);
   letter-spacing: .02em;
 }
 
@@ -638,20 +796,20 @@ section#projets h2 {
   margin: 0;
   font-size: .9rem;
   line-height: 1.5;
-  color: #222;
+  color: var(--fg-soft);
 }
 
 .project-tags {
   font-size: .8rem;
-  color: var(--b);
+  color: var(--accent-text);
   font-weight: 500;
 }
 
 section#contact {
   position: relative;
   overflow: hidden;
-  background-color: var(--b);
-  color: #fff;
+  background-color: var(--invert-bg);
+  color: var(--invert-fg);
   padding: 3rem clamp(1rem, 4vw, 3rem);
   display: flex;
   flex-direction: column;
@@ -663,18 +821,18 @@ section#contact h2 {
   z-index: 2;
   font-size: clamp(2rem, 8vw, 4rem);
   margin: 0;
-  color: #fff;
+  color: var(--invert-fg);
   display: flex;
   align-items: center;
   gap: .4rem;
 }
 
-/* Curseur blanc pour le titre contact */
+/* Curseur noir pour le titre contact */
 .cursor-white {
-  background: #fff;
+  background: var(--invert-solid);
 }
 
-/* Grand // blanc décoratif en fond */
+/* Grand // contrasté décoratif en fond */
 .deco-contact {
   position: absolute;
   z-index: 0;
@@ -683,7 +841,7 @@ section#contact h2 {
   font-family: 'JetBrains Mono';
   font-weight: 800;
   font-size: clamp(25rem, 50vw, 60rem);
-  color: #fff;
+  color: var(--invert-solid);
   line-height: .8;
   opacity: 30%;
   pointer-events: none;
@@ -697,7 +855,7 @@ section#contact h2 {
   font-size: clamp(.9rem, 2vw, 1.05rem);
   line-height: 1.5;
   margin: 0;
-  color: #fff;
+  color: var(--invert-fg);
 }
 
 /* Formulaire */
@@ -718,7 +876,7 @@ section#contact h2 {
 
 .form-group label {
   font-size: .85rem;
-  color: #fff;
+  color: var(--invert-fg);
   display: flex;
   align-items: center;
   gap: .3rem;
@@ -728,9 +886,9 @@ section#contact h2 {
 .form-group textarea {
   width: 100%;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--invert-line);
   padding: .8rem 1rem;
-  color: #fff;
+  color: var(--invert-fg);
   font-family: 'JetBrains Mono', monospace;
   font-size: .9rem;
   outline: none;
@@ -739,14 +897,14 @@ section#contact h2 {
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #fff;
+  border-color: var(--invert-solid);
 }
 
 /* Bouton Envoyer */
 .btn-submit {
   align-self: flex-start;
-  background: #fff;
-  color: var(--b);
+  background: var(--invert-solid);
+  color: var(--accent);
   border: none;
   padding: .8rem 1.8rem;
   font-family: 'JetBrains Mono', monospace;
@@ -806,9 +964,9 @@ section#contact h2 {
 .form-group select {
   width: 100%;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--invert-line);
   padding: .8rem 1rem;
-  color: #fff;
+  color: var(--invert-fg);
   font-family: 'JetBrains Mono', monospace;
   font-size: .9rem;
   outline: none;
@@ -819,13 +977,13 @@ section#contact h2 {
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-  border-color: #fff;
+  border-color: var(--invert-solid);
 }
 
 /* Style des options du menu déroulant (pour qu'elles gardent un fond sombre lisible) */
 .form-group select option {
-  background-color: white;
-  color: var(--b);
+  background-color: var(--surface);
+  color: var(--accent);
 }
 
 .btn-submit::before,
@@ -850,22 +1008,22 @@ section#contact h2 {
 /* Bouton "ENVOYER" & Bouton plein "TÉLÉCHARGER LE CV" */
 .btn-submit,
 .btn-link.fill {
-  background: #fff;
-  color: var(--b);
-  border: 1px solid #fff;
+  background: var(--invert-solid);
+  color: var(--accent);
+  border: 1px solid var(--invert-solid);
   padding: .8rem 1.8rem;
 }
 
 .btn-submit::before,
 .btn-link.fill::before {
-  background: var(--b);
+  background: var(--accent);
 }
 
 .btn-submit:hover,
 .btn-submit:focus-visible,
 .btn-link.fill:hover,
 .btn-link.fill:focus-visible {
-  color: #fff;
+  color: var(--on-accent);
 }
 
 /* Boutons contours "LINKEDIN" & "GITHUB" */
@@ -880,19 +1038,19 @@ section#contact h2 {
 
 .btn-link.outline {
   background: transparent;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: var(--invert-fg);
+  border: 1px solid var(--invert-line);
   padding: .8rem 1.4rem;
 }
 
 .btn-link.outline::before {
-  background: #fff;
+  background: var(--invert-solid);
 }
 
 .btn-link.outline:hover,
 .btn-link.outline:focus-visible {
-  color: var(--b);
-  border-color: #fff;
+  color: var(--accent);
+  border-color: var(--invert-solid);
 }
 
 footer {
@@ -908,7 +1066,7 @@ footer {
 footer p {
   margin: 0;
   font-size: clamp(.7rem, 1.5vw, .85rem);
-  color: #000;
+  color: var(--fg);
   white-space: nowrap;
 }
 
@@ -926,15 +1084,15 @@ footer p {
 }
 
 .project-card:hover {
-  background: var(--b);
-  border-color: var(--b);
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .project-card:hover h3,
 .project-card:hover p,
 .project-card:hover .project-tags {
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .modal-img {
@@ -965,22 +1123,22 @@ footer p {
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--modal-backdrop);
   backdrop-filter: blur(2px);
 }
 
 .modal-content {
   position: relative;
   z-index: 101;
-  background: var(--g);
-  border: 1px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--line);
   padding: 2.5rem 2rem 2rem 2rem;
   width: 90%;
   max-width: 600px;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 30px var(--modal-shadow);
   transform: translateY(20px);
   transition: transform .3s ease;
 }
@@ -998,19 +1156,19 @@ footer p {
   font-size: 1.8rem;
   font-family: 'JetBrains Mono', monospace;
   cursor: pointer;
-  color: #000;
+  color: var(--fg);
   line-height: 1;
   transition: color .2s;
 }
 
 .modal-close:hover {
-  color: var(--b);
+  color: var(--accent);
 }
 
 #modal-title {
   margin: 0;
   font-size: 1.3rem;
-  color: #000;
+  color: var(--fg);
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   text-transform: uppercase;
@@ -1020,12 +1178,12 @@ footer p {
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.6;
-  color: #222;
+  color: var(--fg-soft);
 }
 
 #modal-tags {
   font-size: 0.85rem;
-  color: var(--b);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -1061,7 +1219,7 @@ section#apropos h2 {
   font-family: 'JetBrains Mono', monospace;
   font-weight: 800;
   font-size: clamp(20rem, 55vw, 65rem);
-  color: var(--b);
+  color: var(--accent);
   opacity: 10%;
   pointer-events: none;
   user-select: none;
@@ -1077,8 +1235,8 @@ section#apropos h2 {
 }
 
 .apropos-text {
-  background: var(--g);
-  border: 1px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--line);
   padding: 1.8rem;
   display: flex;
   flex-direction: column;
@@ -1098,8 +1256,8 @@ section#apropos h2 {
 }
 
 .hobby-card {
-  background: var(--g);
-  border: 1px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--line);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -1109,18 +1267,18 @@ section#apropos h2 {
 
 .hobby-card:hover {
   transform: translateY(-3px);
-  background: var(--b);
-  border-color: var(--b);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .hobby-card:hover h3,
 .hobby-card:hover p,
 .hobby-card:hover .hobby-icon {
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .hobby-icon {
-  color: var(--b);
+  color: var(--accent-text);
   margin-bottom: 2px;
   transition: color .3s ease;
 }
@@ -1128,7 +1286,7 @@ section#apropos h2 {
 .hobby-card h3 {
   margin: 0;
   font-size: .95rem;
-  color: #000;
+  color: var(--fg);
   transition: color .3s ease;
 }
 
@@ -1136,7 +1294,7 @@ section#apropos h2 {
   margin: 0;
   font-size: .85rem;
   line-height: 1.4;
-  color: #333;
+  color: var(--fg-soft);
   transition: color .3s ease;
 }
 
@@ -1146,7 +1304,7 @@ section#apropos h2 {
   width: .3em;
   height: .8em;
   margin-left: .2em;
-  background: var(--b);
+  background: var(--accent);
   vertical-align: -.05em;
 }
 .done .cur {
@@ -1194,7 +1352,7 @@ section#apropos h2 {
   }
 
   #frame {
-    border-color: #666;
+    border-color: var(--frame-border);
   }
 
   header {
@@ -1284,7 +1442,7 @@ section#apropos h2 {
     font-weight: 800;
     font-size: clamp(25rem, 41vw, 48rem);
     line-height: 0.8;
-    color: var(--b);
+    color: var(--accent);
     pointer-events: none;
     user-select: none;
   }

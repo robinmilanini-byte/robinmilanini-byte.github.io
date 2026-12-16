@@ -1,3 +1,51 @@
+// --- Theme switch (dark / light) ---
+// The initial attribute is already set by the inline script in <head>, so this
+// only handles user interaction and keeps the button state in sync.
+const themeSwitch = document.getElementById("theme-switch");
+
+const applyTheme = (theme, { persist = false } = {}) => {
+  document.documentElement.setAttribute("data-theme", theme);
+
+  if (persist) {
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (e) {
+      /* storage blocked (private mode): the theme still applies for this page */
+    }
+  }
+
+  if (themeSwitch) {
+    const isDark = theme === "dark";
+    themeSwitch.setAttribute("aria-pressed", String(isDark));
+    themeSwitch.setAttribute(
+      "aria-label",
+      isDark ? "Activer le mode clair" : "Activer le mode sombre",
+    );
+  }
+};
+
+// Sync the button with the theme chosen before paint.
+applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+
+if (themeSwitch) {
+  themeSwitch.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    applyTheme(current === "dark" ? "light" : "dark", { persist: true });
+  });
+}
+
+// Follow the OS preference as long as the visitor has not chosen explicitly.
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+systemTheme.addEventListener("change", (e) => {
+  let hasChoice = false;
+  try {
+    hasChoice = localStorage.getItem("theme") !== null;
+  } catch (err) {
+    hasChoice = true; // cannot read the choice, do not override the page
+  }
+  if (!hasChoice) applyTheme(e.matches ? "dark" : "light");
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector(".contact-form");
   const submitBtn = document.querySelector(".btn-submit");

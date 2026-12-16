@@ -22,6 +22,22 @@
     <meta name="twitter:description" content="Étudiant Epitech Strasbourg en recherche d'alternance informatique à partir de janvier 2027.">
     <meta name="twitter:image" content="https://robinmilanini-byte.github.io/medias/sans_fond.webp">
 
+    <script>
+        /* Apply the saved theme before the first paint to avoid a flash of
+           the wrong theme. Falls back to the OS preference on first visit. */
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                var theme = saved === "dark" || saved === "light"
+                    ? saved
+                    : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                document.documentElement.setAttribute("data-theme", theme);
+            } catch (e) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +77,16 @@
                     <a href="#projets" class="selection"><span>//</span>Projets</a>
                     <a href="#contact" class="selection"><span>//</span>Contact</a>
                 </nav>
+                <button type="button" class="theme-switch" id="theme-switch"
+                        aria-pressed="false" aria-label="Activer le mode sombre">
+                    <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+                    </svg>
+                    <span class="theme-label-light">Sombre</span>
+                    <span class="theme-label-dark">Clair</span>
+                </button>
             </header>
             <main>
                 <section id="presentation">
@@ -249,25 +275,25 @@
                         <h3 class="tw"><span>//</span>Expériences</h3>
                         <div class="timeline">
                             <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="blue-square"></span>Mai 2024 à juin 2025 · Molsheim</div>
+                                <div class="timeline-date tw"><span class="accent-square"></span>Mai 2024 à juin 2025 · Molsheim</div>
                                 <h4 class="tw"><span>//</span>Opérateur de production et formateur, Merck Group</h4>
                                 <p class="tw">Conduite de ligne en salle blanche, contrôle qualité et formation des nouveaux arrivants, dans un environnement à procédures strictes.</p>
                             </div>
 
                             <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="blue-square"></span>Nov. à déc. 2022 · Brumath</div>
+                                <div class="timeline-date tw"><span class="accent-square"></span>Nov. à déc. 2022 · Brumath</div>
                                 <h4 class="tw"><span>//</span>Chargé de communication et marketing, Losberger De Boer</h4>
                                 <p class="tw">Veille concurrentielle, plan de communication, newsletter et nouveau document RSE.</p>
                             </div>
 
                             <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="blue-square"></span>Mai à juin 2022 · Schirmeck</div>
+                                <div class="timeline-date tw"><span class="accent-square"></span>Mai à juin 2022 · Schirmeck</div>
                                 <h4 class="tw"><span>//</span>Chargé de communication, Office de Tourisme de la vallée de la Bruche</h4>
                                 <p class="tw">Benchmarking TikTok et Instagram, affiches, événements et vidéos de promotion.</p>
                             </div>
 
                             <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="blue-square"></span>2020 à 2022</div>
+                                <div class="timeline-date tw"><span class="accent-square"></span>2020 à 2022</div>
                                 <h4 class="tw"><span>//</span>Stages en communication, Studio7 et Centre équestre des deux rives</h4>
                                 <p class="tw">Chartes graphiques, refonte de site internet et supports de communication.</p>
                             </div>
@@ -279,31 +305,31 @@
                         <h3 class="tw"><span>//</span>Formation</h3>
                         <div class="timeline">
                             <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="blue-square"></span>2026 à 2029</div>
+                                <div class="timeline-date tw"><span class="accent-square"></span>2026 à 2029</div>
                                 <h4 class="tw"><span>//</span>Pré-Master of science/Master of science Cybersécurité Epitech, Strasbourg</h4>
                                 <p class="tw">Pédagogie par projets avant une spécialisation en cybersécurité. Au programme : site JobBoard en architecture 3-tier, application Redditech avec OAuth2 et API REST, CI/CD avec Jenkins.</p>
                             </div>
 
                             <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="blue-square"></span>2021 à 2023</div>
+                                <div class="timeline-date tw"><span class="accent-square"></span>2021 à 2023</div>
                                 <h4 class="tw"><span>//</span>BTS Communication, Lycée René Cassin, Strasbourg</h4>
                                 <p class="tw">Analyse de marché et de la concurrence, gestion de projets, de budgets et de délais.</p>
                             </div>
 
                             <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="blue-square"></span>2018 à 2020</div>
+                                <div class="timeline-date tw"><span class="accent-square"></span>2018 à 2020</div>
                                 <h4 class="tw"><span>//</span>DUT MMI, IUT Saint-Dié</h4>
                                 <p class="tw">Cahiers des charges, conception de sites et d'applications (HTML, CSS, JavaScript, PHP), première approche des réseaux.</p>
                             </div>
 
                             <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="blue-square"></span>Avril 2019</div>
+                                <div class="timeline-date tw"><span class="accent-square"></span>Avril 2019</div>
                                 <h4 class="tw"><span>//</span>5 jours pour entreprendre, CCI Campus Alsace</h4>
                                 <p class="tw">Business plan, financement, stratégie commerciale et obligations légales.</p>
                             </div>
 
                             <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="blue-square"></span>2014 à 2017</div>
+                                <div class="timeline-date tw"><span class="accent-square"></span>2014 à 2017</div>
                                 <h4 class="tw"><span>//</span>Bac Pro RPIP, Lycée Gutenberg</h4>
                                 <p class="tw">Chaîne graphique print et web, mention assez bien.</p>
                             </div>
@@ -324,16 +350,34 @@
 
                     <!-- Grille de projets scolaires -->
                     <div class="projects-grid">
-                        <div class="project-card" data-title="PORTFOLIO [RM]" data-img="medias/Portfolio_RM.webp" data-desc="Projet en cours de construction ! Conçu pendant ma formation à Epitech, ce site témoigne de mon évolution en développement. Fait en HTML/CSS/Javascript pour l'instant, il accueillera bientôt des fonctionnalités plus poussées à l'avenir." data-tags="HTML · CSS · JavaScript" data-link="https://github.com/robinmilanini-byte/robinmilanini-byte.github.io">
-                            <h3 class="tw"><span>//</span>PORTFOLIO [RM]</h3>
-                            <p class="tw">Site personnel mobile first avec animations de frappe et boutons en slide.</p>
-                            <div class="project-tags tw">HTML · CSS · JavaScript</div>
+                        <div class="project-card" data-title="CHOCLATINE" data-img="medias/chocolatine.webp" data-desc="Calculatrice d'entiers de taille arbitraire, écrite deux fois : une CLI en C et une interface web en TypeScript/React. Un pipeline GitHub Actions construit, teste et lint les deux versions, puis ne miroite vers un second dépôt que le code qui passe tous les contrôles." data-tags="C · TypeScript · React · GitHub Actions" data-link="https://github.com/robinmilanini-byte/chocolatine">
+                            <h3 class="tw"><span>//</span>CHOCLATINE</h3>
+                            <p class="tw">Calculatrice de précision arbitraire : CLI en C et interface React, derrière une CI qui ne miroite que le code vert.</p>
+                            <div class="project-tags tw">C · TypeScript · GitHub Actions</div>
                         </div>
 
-                        <div class="project-card" data-title="JOBBOARD TECH" data-img="medias/Jobboard.webp" data-desc="Projet scolaire en équipe réalisé en 2 semaines. Contribution sur le backend : conception de la base de données SQL (schéma et scripts de seed), développement des endpoints CRUD sur l'ensemble des tables, logique de la page d'administration et rédaction du README technique final." data-tags="SQL · Node.js · Express · CRUD · Backend" data-link="https://github.com/robinmilanini-byte/Jobboard-tech">
-                            <h3 class="tw"><span>//</span>JOBBOARD TECH</h3>
-                            <p class="tw">Plateforme d'offres d'emploi en équipe : architecture 3-tier, BDD SQL, CRUD admin & documentation.</p>
-                            <div class="project-tags tw">SQL · Node.js · Express · CRUD</div>
+                        <div class="project-card" data-title="POPEYE" data-img="medias/popeye.webp" data-desc="Sondage en ligne en temps réel, en trois services chaînés. Le premier reçoit les votes et les pousse dans Redis, un worker les consomme et les enregistre dans PostgreSQL, le troisième affiche les résultats qui se mettent à jour en direct." data-tags="Redis · PostgreSQL · Docker · Temps réel" data-link="https://github.com/robinmilanini-byte/popeye">
+                            <h3 class="tw"><span>//</span>POPEYE</h3>
+                            <p class="tw">Sondage en direct : on vote sur une page, les résultats s'actualisent en temps réel sur une autre.</p>
+                            <div class="project-tags tw">Redis · PostgreSQL · Docker</div>
+                        </div>
+
+                        <div class="project-card" data-title="EPIFIGHT" data-img="medias/epifight.webp" data-desc="Jeu de combat 2D en Java et LibGDX, réalisé à deux en trois semaines. Des divinités de l'Olympe s'affrontent en rounds, deux joueurs sur un même clavier, avec écran titre et écran de victoire. Direction artistique en pixel art inspirée du moteur M.U.G.E.N." data-tags="Java · LibGDX · Pixel art · Game design" data-link="https://github.com/robinmilanini-byte/EpiFight">
+                            <h3 class="tw"><span>//</span>EPIFIGHT</h3>
+                            <p class="tw">Jeu de combat 2D en pixel art : deux dieux de l'Olympe s'affrontent à deux joueurs sur un même clavier.</p>
+                            <div class="project-tags tw">Java · LibGDX · Pixel art</div>
+                        </div>
+
+                        <div class="project-card" data-title="K-YOU" data-img="medias/Jobboard.webp" data-desc="Site d'offres d'emploi réalisé en équipe sur deux semaines : une API Express et une base PostgreSQL, servies par la même application que le front JavaScript. J'ai pris en charge la conception du schéma SQL et les scripts de seed, le CRUD sur l'ensemble des tables, l'espace d'administration et la rédaction du README technique." data-tags="Node.js · Express · PostgreSQL · JavaScript" data-link="https://github.com/robinmilanini-byte/K-YOU">
+                            <h3 class="tw"><span>//</span>K-YOU</h3>
+                            <p class="tw">Plateforme d'offres d'emploi : API Express/PostgreSQL, CRUD complet et espace d'administration.</p>
+                            <div class="project-tags tw">Node.js · Express · PostgreSQL</div>
+                        </div>
+
+                        <div class="project-card" data-title="PORTFOLIO [RM]" data-img="medias/Portfolio_RM.webp" data-desc="Ce portfolio, codé à la main en HTML, CSS et JavaScript sans aucun framework. Typographie animée, mode sombre persistant, mise en page responsive et charte graphique minimaliste construite autour du bleu et du gris." data-tags="HTML · CSS · JavaScript" data-link="https://github.com/robinmilanini-byte/robinmilanini-byte.github.io">
+                            <h3 class="tw"><span>//</span>PORTFOLIO [RM]</h3>
+                            <p class="tw">Ce site : codé à la main, animations de frappe, mode sombre et charte minimaliste.</p>
+                            <div class="project-tags tw">HTML · CSS · JavaScript</div>
                         </div>
                     </div>
                 </section>
@@ -385,7 +429,7 @@
         </div>
     </div>
     <footer>
-        <p>@2026 - Robin Milanini · <a href="mentions-legales.html" style="color: #000; text-decoration: underline;">Mentions Légales</a></p>
+        <p>@2026 - Robin Milanini · <a href="mentions-legales.html" style="color: inherit; text-decoration: underline;">Mentions Légales</a></p>
     </footer>
     <!-- Fenêtre modale pour les détails des projets -->
     <div id="project-modal" class="modal" aria-hidden="true">
