@@ -287,7 +287,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (skillsBanner && skillsTrack) {
     // Skills to display in the banner
     const skills = [
-      "TypeScript",
       "JavaScript",
       "React",
       "HTML5 / CSS3",
@@ -296,14 +295,14 @@ document.addEventListener("DOMContentLoaded", () => {
       "PostgreSQL",
       "Redis",
       "Python",
-      "C",
       "Java",
       "Docker / Compose",
       "GitHub Actions",
       "Linux",
       "nftables / UFW",
       "Git / GitHub",
-      "Tests",
+      "Agents IA",
+      "Prompting",
     ];
 
     // Build one group of skills
