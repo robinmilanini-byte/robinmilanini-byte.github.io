@@ -413,7 +413,18 @@ const io = new IntersectionObserver(
     es.forEach(async (en) => {
       if (!en.isIntersecting) return;
       io.unobserve(en.target);
-      for (const e of $(".tw", en.target)) await type(e);
+      const targets = $(".tw", en.target);
+      // Content-heavy sections opt into a staggered wave: every line starts
+      // almost at once instead of waiting for the previous one to finish, so
+      // the whole block is readable in about a second.
+      const stagger = +en.target.dataset.twStagger || 0;
+      if (stagger > 0) {
+        await Promise.all(
+          targets.map((el, i) => sleep(i * stagger).then(() => type(el))),
+        );
+      } else {
+        for (const e of targets) await type(e);
+      }
     }),
   { root: sc, threshold: 0.05 },
 );
