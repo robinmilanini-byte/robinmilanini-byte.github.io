@@ -741,6 +741,45 @@ section#competences h2 {
   font-weight: 800;
 }
 
+/* --------------------------------------------------------------------------
+   HARD / SOFT SKILLS
+   A recruiter scans this section, so the two groups are labelled instead of
+   being mixed inside the same cards.
+   -------------------------------------------------------------------------- */
+
+.skills-label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0;
+  font-size: .75rem;
+  letter-spacing: .1em;
+  color: var(--accent-text);
+}
+
+/* The rule fills the rest of the line, so the label still reads as a heading
+   with a single small card under it. */
+.skills-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* Soft skills are not a stack: one full-width card, short items flowing in
+   columns, so the block reads as a group rather than a lonely card. */
+.skill-card.is-soft {
+  grid-column: 1 / -1;
+}
+
+.skill-card.is-soft ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: .6rem 1.5rem;
+}
+
 section#parcours {
   position: relative;
   overflow: hidden;
