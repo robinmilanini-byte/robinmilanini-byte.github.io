@@ -144,6 +144,52 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Menu mobile (hamburger) : le panneau est en position fixed, il ne
+  // participe donc jamais a la mise en page bureau. La garde ci-dessous rend
+  // le bloc inerte sur les pages sans bouton (mentions legales).
+  const menuToggle = document.getElementById("menu-toggle");
+  const menuPanel = document.querySelector(".menu-panel");
+  const desktopQuery = window.matchMedia("(min-width: 1100px)");
+
+  if (menuToggle && menuPanel) {
+    const isMenuOpen = () => menuPanel.classList.contains("is-open");
+
+    const setMenuOpen = (open) => {
+      menuPanel.classList.toggle("is-open", open);
+      document.body.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute(
+        "aria-label",
+        open ? "Fermer le menu" : "Ouvrir le menu",
+      );
+
+      if (open) {
+        const firstLink = menuPanel.querySelector("a");
+        if (firstLink) firstLink.focus();
+      }
+    };
+
+    menuToggle.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
+
+    // Choisir une destination referme le panneau ; l'ancre defile quand meme
+    // car le deblocage du scroll a lieu pendant le meme clic.
+    menuPanel.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isMenuOpen()) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    // Repasser en mise en page bureau ne doit jamais laisser l'overlay ouvert.
+    desktopQuery.addEventListener("change", (e) => {
+      if (e.matches) setMenuOpen(false);
+    });
+  }
+
   // Active nav & ScrollSpy dynamique
   const btnContainer = document.getElementById("menu");
 

@@ -203,6 +203,86 @@ nav a[aria-current="true"] {
 }
 
 /* ==========================================================================
+   MOBILE MENU
+   Only the home page gets the hamburger: six links cannot fit next to the
+   logo and the theme switch below ~900px. The legal page keeps its single
+   inline link, so every rule here is scoped to .menu-panel.
+   ========================================================================== */
+
+.menu-toggle {
+  position: relative;
+  z-index: 30;                    /* stays clickable above the open panel */
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: clamp(.4rem, 1.5vw, .8rem) clamp(.5rem, 2vw, .8rem);
+  border: 1px solid var(--invert-solid);
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle-bar {
+  display: block;
+  width: 1.15em;
+  height: 2px;
+  background: var(--invert-fg);
+  transition: transform .3s ease, opacity .2s ease;
+}
+
+/* The three bars fold into a cross while the panel is open, so the same
+   button closes it. */
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 1099.98px) {
+  /* Fixed, so the panel leaves the header's flex flow: the bar keeps only
+     the logo, the theme switch and the toggle, and nothing overflows. */
+  .menu-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: .6rem;
+    padding: 5rem 1.5rem 2rem;
+    background: var(--invert-bg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity .3s ease, transform .35s ease, visibility .35s;
+  }
+
+  .menu-panel.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .menu-panel a {
+    width: min(100%, 22rem);
+    padding: .9rem 1.4rem;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  /* The frame clips its descendants, so it has to stop while the panel is
+     open for the menu to reach the viewport edges. The footer lives outside
+     the frame and would otherwise float above the menu. */
+  body.menu-open #frame { clip-path: none; }
+  body.menu-open #scroll { overflow: hidden; }
+  body.menu-open footer { visibility: hidden; }
+}
+
+@media (min-width: 1100px) {
+  .menu-toggle { display: none; }
+}
+
+/* ==========================================================================
    THEME SWITCH
    Sits in the header, on the right. Follows the nav link language: mono
    uppercase, 1px border, white block sliding in from the left on hover.
