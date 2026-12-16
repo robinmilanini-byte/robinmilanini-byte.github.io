@@ -288,7 +288,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // Skills to display in the banner
     const skills = [
       "JavaScript",
-      "React",
       "HTML5 / CSS3",
       "Node.js / Express",
       "API REST",
