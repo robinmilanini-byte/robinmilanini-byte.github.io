@@ -1593,3 +1593,34 @@ section#apropos h2 {
                                        reach the text column */
   }
 }
+
+/* ==========================================================================
+   HEADER — 1100 / 1300 px RANGE
+   In that range the six nav links, the logo and the theme switch need more
+   room than the 1fr/auto/1fr grid can give: the tracks stop shrinking at
+   their content size, so the header overflowed and the items overlapped
+   (up to ~140px missing at 1100 wide). The compact set below reclaims the
+   space from the gaps and the paddings before touching the type size.
+   ========================================================================== */
+
+@media (min-width: 1100px) and (max-width: 1299.98px) {
+  header {
+    gap: clamp(.5rem, 1vw, .9rem);
+    padding-inline: clamp(.6rem, 1.4vw, 1.25rem);
+  }
+
+  nav {
+    gap: 0;                    /* the paddings already separate the links */
+  }
+
+  nav a {
+    padding-inline: clamp(.3rem, 1.05vw, .72rem);
+    font-size: clamp(.6rem, 1.1vw, .85rem);
+  }
+
+  .theme-switch {
+    gap: .35em;
+    padding-inline: clamp(.35rem, .9vw, .72rem);
+    font-size: clamp(.6rem, 1.1vw, .85rem);
+  }
+}
