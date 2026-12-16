@@ -1571,3 +1571,25 @@ section#apropos h2 {
     justify-content: center;
   }
 }
+/* ==========================================================================
+   HERO — BANDE 1100 / 1400 px
+   Entre ces deux largeurs, la colonne de texte (55 %) et le portrait en
+   absolu (62vh) se disputent la meme place : la photo mordait sur le texte
+   et le // passait par-dessus. La photo passe donc en largeur relative
+   (40 % de la section), c'est-a-dire qu'elle suit l'espace reellement
+   disponible au lieu de la hauteur de la fenetre.
+   ========================================================================== */
+
+@media (min-width: 1100px) and (max-width: 1399.98px) {
+  /* 40 % de la section, mais jamais plus que ce que la regle desktop
+     autorise : la bascule a 1400 px reste donc continue. */
+  .hero-img-container {
+    width: min(40%, clamp(380px, 62vh, 580px));
+  }
+
+  .hero-img-frame {
+    width: 100%;
+    --deco-scale: 80;               /* motif un peu resserre pour ne pas
+                                       atteindre la colonne de texte */
+  }
+}
