@@ -3,81 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GitHub Pages cannot send HTTP headers, so the policy is declared here,
+         before any resource is fetched. The only outbound connection the page
+         needs is the contact form endpoint. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; upgrade-insecure-requests">
     <title>Mentions Légales | Robin Milanini</title>
     <meta name="robots" content="noindex, follow">
     
-    <script>
-        /* Apply the saved theme before the first paint to avoid a flash of
-           the wrong theme. Falls back to the OS preference on first visit. */
-        (function () {
-            try {
-                var saved = localStorage.getItem("theme");
-                var theme = saved === "dark" || saved === "light"
-                    ? saved
-                    : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-                document.documentElement.setAttribute("data-theme", theme);
-            } catch (e) {
-                document.documentElement.setAttribute("data-theme", "light");
-            }
-        })();
-    </script>
+    <script src="theme-boot.js"></script>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Montserrat:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
+    <link rel="preload" as="font" type="font/woff2" href="medias/polices/jetbrains-mono-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="medias/polices/montserrat-latin.woff2" crossorigin>
     <link rel="icon" type="image/png" href="medias/petit_icon.png">
 
-    <style>
-        .legal-page {
-            padding: 3rem clamp(1rem, 4vw, 3rem);
-            max-width: 900px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .legal-page h1 {
-            font-size: clamp(2rem, 6vw, 3.5rem);
-            margin: 0;
-            color: var(--fg);
-        }
-
-        .legal-card {
-            background: var(--g);
-            border: 1px solid var(--line);
-            padding: 1.8rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .legal-card h2 {
-            font-size: 1.2rem;
-            margin: 0;
-            color: var(--accent-text);
-            display: flex;
-            align-items: center;
-            gap: .4rem;
-        }
-
-        .legal-card p, .legal-card ul {
-            margin: 0;
-            font-size: 0.9rem;
-            line-height: 1.6;
-            color: var(--fg-soft);
-        }
-
-        .legal-card ul {
-            padding-left: 1.2rem;
-        }
-
-        .btn-back {
-            align-self: flex-start;
-            margin-bottom: 1rem;
-        }
-    </style>
 </head>
 <body>
     <div id="frame">
@@ -112,7 +52,7 @@
                         <strong>Robin Milanini</strong><br>
                         Étudiant en Informatique (Pré-MSc Epitech Strasbourg)<br>
                         Localisation : Strasbourg, France<br>
-                        Contact Email : <a href="mailto:robin.milanini@gmail.com" style="color: var(--accent-text);">robin.milanini@gmail.com</a>
+                        Contact Email : <a href="mailto:robin.milanini@gmail.com" class="legal-link">robin.milanini@gmail.com</a>
                     </p>
                 </article>
 
@@ -124,7 +64,7 @@
                         <strong>GitHub Inc.</strong><br>
                         88 Colin P. Kelly Jr. St.<br>
                         San Francisco, CA 94107, États-Unis<br>
-                        Site Web : <a href="https://pages.github.com" target="_blank" rel="noopener" style="color: var(--accent-text);">https://pages.github.com</a>
+                        Site Web : <a href="https://pages.github.com" target="_blank" rel="noopener" class="legal-link">https://pages.github.com</a>
                     </p>
                 </article>
 

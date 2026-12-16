@@ -54,6 +54,12 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
+      // Honeypot: a visitor never sees this field, so a filled one is a bot.
+      // Drop the message here instead of spending a request on it.
+      if (form.elements._gotcha && form.elements._gotcha.value.trim() !== "") {
+        return;
+      }
+
       // Swap the label while sending
       const originalBtnText = submitBtn.innerHTML;
       submitBtn.innerHTML = "<span>//</span>ENVOI EN COURS...";
@@ -94,6 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Project modal
   const modal = document.getElementById("project-modal");
   const modalTitle = document.getElementById("modal-title");
+  const modalTitleText = document.getElementById("modal-title-text");
   const modalImg = document.getElementById("modal-img");
   const modalDesc = document.getElementById("modal-desc");
   const modalTags = document.getElementById("modal-tags");
@@ -102,20 +109,47 @@ document.addEventListener("DOMContentLoaded", () => {
   const backdrop = document.querySelector(".modal-backdrop");
   const cards = document.querySelectorAll(".project-card");
 
+  // Any value read from the markup is untrusted in principle, so a link has to
+  // be http(s) and an image has to stay on this origin.
+  const safeUrl = (value) => {
+    try {
+      const url = new URL(value, window.location.href);
+      // The original value is returned, not the resolved URL, so the markup
+      // keeps the path it was written with.
+      return url.protocol === "https:" || url.protocol === "http:" ? value : null;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  const safeImageUrl = (value) => {
+    if (!safeUrl(value)) return null;
+    // Same origin only: a remote image would hand the visitor IP to a third party.
+    const resolved = new URL(value, window.location.href);
+    return resolved.origin === window.location.origin ? value : null;
+  };
+
   if (modal) {
     cards.forEach((card) => {
       card.addEventListener("click", () => {
-        const title = card.getAttribute("data-title");
+        const title = card.getAttribute("data-title") || "";
         const desc = card.getAttribute("data-desc");
         const tags = card.getAttribute("data-tags");
         const link = card.getAttribute("data-link");
         const imgSrc = card.getAttribute("data-img");
 
-        modalTitle.innerHTML = `<span>//</span>${title}`;
+        // textContent, not innerHTML: the title can never be parsed as markup.
+        // The decorative "//" stays in the static markup, untouched.
+        if (modalTitleText) {
+          modalTitleText.textContent = title;
+        } else {
+          modalTitle.textContent = title;
+        }
 
         // Image display inside the modal
-        if (imgSrc && modalImg) {
-          modalImg.src = imgSrc;
+        const imgUrl = safeImageUrl(imgSrc);
+        if (imgUrl && modalImg) {
+          modalImg.src = imgUrl;
           modalImg.alt = `Aperçu du projet ${title}`;
           modalImg.style.display = "block";
         } else if (modalImg) {
@@ -124,7 +158,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         modalDesc.textContent = desc;
         modalTags.textContent = tags;
-        modalLink.href = link;
+
+        // Hide the button rather than letting an unexpected scheme through.
+        const projectUrl = safeUrl(link);
+        if (modalLink) {
+          modalLink.style.display = projectUrl ? "" : "none";
+          if (projectUrl) modalLink.href = projectUrl;
+        }
 
         modal.classList.add("active");
       });

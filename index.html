@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GitHub Pages cannot send HTTP headers, so the policy is declared here,
+         before any resource is fetched. The only outbound connection the page
+         needs is the contact form endpoint. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; upgrade-insecure-requests">
     <title>Robin Milanini | Développeur & Étudiant Epitech Strasbourg - Recherche d'Alternance</title>
 
     <meta name="description" content="Portfolio de Robin Milanini, étudiant en Pré-MSc à Epitech Strasbourg. Recherche d'une alternance en informatique (Systèmes, Réseaux, DevOps & Cybersécurité) dès janvier 2027.">
@@ -22,26 +27,12 @@
     <meta name="twitter:description" content="Étudiant Epitech Strasbourg en recherche d'alternance informatique à partir de janvier 2027.">
     <meta name="twitter:image" content="https://robinmilanini-byte.github.io/medias/sans_fond.webp">
 
-    <script>
-        /* Apply the saved theme before the first paint to avoid a flash of
-           the wrong theme. Falls back to the OS preference on first visit. */
-        (function () {
-            try {
-                var saved = localStorage.getItem("theme");
-                var theme = saved === "dark" || saved === "light"
-                    ? saved
-                    : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-                document.documentElement.setAttribute("data-theme", theme);
-            } catch (e) {
-                document.documentElement.setAttribute("data-theme", "light");
-            }
-        })();
-    </script>
+    <!-- External rather than inline, so the CSP can keep script-src on self. -->
+    <script src="theme-boot.js"></script>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Montserrat:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
+    <link rel="preload" as="font" type="font/woff2" href="medias/polices/jetbrains-mono-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="medias/polices/montserrat-latin.woff2" crossorigin>
     <link rel="icon" type="image/png" href="medias/petit_icon.png">
 
     <script type="application/ld+json">
@@ -398,15 +389,17 @@
                     <p class="contact-intro tw"><span>//</span>Disponible pour une alternance à partir de janvier 2027, aux domaines des systèmes, réseaux, DevOps et cybersécurité. Écris-moi ou télécharge mon CV.</p>
 
                     <form action="https://formspree.io/f/meaazvnv" method="post" class="contact-form">
+                        <!-- Honeypot: invisible to visitors, filled by bots, dropped by Formspree. -->
+                        <input type="text" name="_gotcha" id="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
                         
                         <div class="form-group">
                             <label for="name"><span>//</span>Nom</label>
-                            <input id="name" name="name" autocomplete="name" required>
+                            <input id="name" name="name" autocomplete="name" maxlength="100" required>
                         </div>
 
                         <div class="form-group">
                             <label for="email"><span>//</span>Email</label>
-                            <input id="email" type="email" name="email" autocomplete="email" required>
+                            <input id="email" type="email" name="email" autocomplete="email" maxlength="254" required>
                         </div>
 
                         <div class="form-group">
@@ -421,7 +414,7 @@
 
                         <div class="form-group">
                             <label for="message"><span>//</span>Message</label>
-                            <textarea id="message" name="message" rows="5" required></textarea>
+                            <textarea id="message" name="message" rows="5" maxlength="2000" required></textarea>
                         </div>
 
                         <button type="submit" class="btn-submit"><span>//</span>ENVOYER</button>
@@ -437,14 +430,14 @@
         </div>
     </div>
     <footer>
-        <p>@2026 - Robin Milanini · <a href="mentions-legales.html" style="color: inherit; text-decoration: underline;">Mentions Légales</a></p>
+        <p>@2026 - Robin Milanini · <a href="mentions-legales.html" class="footer-link">Mentions Légales</a></p>
     </footer>
     <!-- Modal window for the project details -->
     <div id="project-modal" class="modal" aria-hidden="true">
         <div class="modal-backdrop"></div>
         <div class="modal-content">
             <button class="modal-close" aria-label="Fermer la fenêtre">&times;</button>
-            <h3 id="modal-title"><span>//</span>Titre du projet</h3>
+            <h3 id="modal-title"><span aria-hidden="true">//</span><span id="modal-title-text">Titre du projet</span></h3>
             <img id="modal-img" src="" alt="Aperçu du projet" class="modal-img">
             <p id="modal-desc">Description détaillée...</p>
             <div id="modal-tags" class="project-tags">Tags</div>
