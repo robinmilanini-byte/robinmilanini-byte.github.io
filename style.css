@@ -1225,7 +1225,7 @@ body[data-section="competences"] .notice::after { opacity: .22; }
   color: var(--ivory);
 }
 .modules__row:nth-child(2) .module__picto { color: var(--yellow); }
-.modules__row:nth-child(2) .module__num { color: var(--yellow); opacity: .85; }
+.modules__row:nth-child(2) .module__num { color: #fff; opacity: .85; }
 
 /* the savoir-être strip: one ruled plate, the label, then the pills */
 .soft {
@@ -1438,32 +1438,96 @@ body[data-section="competences"] .notice::after { opacity: .22; }
 }
 .panel--path .panel__foot-note { color: rgba(27, 27, 32, .7); }
 
-/* --------------------------------------------------------------- À PROPOS */
-.about__text {
-  max-width: 62ch;
-  margin-top: clamp(.8rem, 1.8vh, 1.2rem);
-  font-size: .92rem;
-  line-height: 1.55;
-  opacity: .85;
+/* --------------------------------------------------------------- À PROPOS
+   Measured on the maquette (1440 x 920): three plates on the first row, two
+   wider ones on the second, each one carrying its pictogram, its name and a
+   single line of detail. */
+
+.panel--about .panel__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  padding-top: clamp(5rem, 19.2vh, 11rem);
+}
+.panel--about .mark { grid-column: 1 / -1; grid-row: 1; color: var(--blue); }
+.panel--about .mark span { opacity: 1; }
+.panel--about .title { grid-column: 1; grid-row: 2; margin-top: .45rem; }
+.panel--about .interests { grid-column: 1 / -1; grid-row: 3; }
+
+/* the intro sits on the right, above the title's first lines */
+.panel--about .lede {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  width: 19rem;
+  max-width: none;
+  margin: -.35rem 0 0;
+  text-align: right;
+  color: var(--card-grey);
+  font-size: .96rem;
+  line-height: 1.4;
+  opacity: 1;
 }
 
+/* six columns: three plates of two, then two plates of three */
 .interests {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(.6rem, 1.2vw, 1rem);
-  margin-top: clamp(1.6rem, 4vh, 2.6rem);
-  padding-top: clamp(1rem, 2.4vh, 1.8rem);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  row-gap: 30px;
+  margin: 1.9rem 0 0;
+  padding: 0;
+  list-style: none;
 }
+
 .interest {
-  padding-top: .9rem;
-  border-top: var(--rule) solid var(--ink);
+  grid-column: span 2;
+  min-height: 144px;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid rgba(41, 75, 234, .22);
+  border-radius: 10px;
+  background: #FBF8F0;
 }
-.interest img { width: 30px; height: 30px; margin-bottom: .5rem; }
-.interest h3 {
-  font-size: .95rem;
-  margin-bottom: .2rem;
+.interest:nth-child(n + 4) { grid-column: span 3; }
+.interest--yellow { background: var(--yellow); border-color: var(--yellow); }
+.interest--blue { background: var(--blue); border-color: var(--blue); color: var(--ivory); }
+
+.interest__icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+          mask-position: center;
+  -webkit-mask-size: contain;
+          mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
 }
-.interest p { font-size: .78rem; line-height: 1.4; opacity: .7; }
+.interest__icon--chip  { -webkit-mask-image: url("medias/icons/glyph-chip.svg");  mask-image: url("medias/icons/glyph-chip.svg"); }
+.interest__icon--car   { -webkit-mask-image: url("medias/icons/glyph-car.svg");   mask-image: url("medias/icons/glyph-car.svg"); }
+.interest__icon--music { -webkit-mask-image: url("medias/icons/glyph-music.svg"); mask-image: url("medias/icons/glyph-music.svg"); }
+.interest__icon--star  { -webkit-mask-image: url("medias/icons/glyph-star.svg");  mask-image: url("medias/icons/glyph-star.svg"); }
+.interest__icon--scent { -webkit-mask-image: url("medias/icons/glyph-scent.svg"); mask-image: url("medias/icons/glyph-scent.svg"); }
+
+.interest__name {
+  margin-top: .55rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.interest__text {
+  margin-top: .15rem;
+  font-size: .74rem;
+  line-height: 1.4;
+  color: var(--card-grey);
+}
+.interest--yellow .interest__text { color: rgba(27, 27, 32, .72); }
+.interest--blue .interest__text { color: rgba(249, 246, 238, .8); }
+
+/* this rope sits a little higher than the others on the maquette */
+.panel--about .trail--panel { top: 88.7%; }
 
 /* ---------------------------------------------------------------- CONTACT */
 .panel--blue .mark span,
@@ -2205,8 +2269,41 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   }
   .panel--path .panel__foot-note { padding: 0; }
 
-  .interests { grid-template-columns: 1fr 1fr; gap: .9rem; }
-  .about__text { font-size: .88rem; }
+  /* À propos: the plates stack and turn into rows, pictogram on the left */
+  .panel--about .panel__inner {
+    display: flex;
+    flex-direction: column;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .panel--about .title { font-size: clamp(2rem, 11vw, 3rem); }
+  .panel--about .lede {
+    width: auto;
+    margin: .7rem 0 0;
+    text-align: left;
+    color: rgba(27, 27, 32, .7);
+    font-size: .92rem;
+  }
+  .interests { display: flex; flex-direction: column; gap: .7rem; margin-top: 1.35rem; }
+  .interest {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: .85rem;
+    row-gap: .1rem;
+    min-height: 0;
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+  }
+  .interest__icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 26px;
+    height: 26px;
+  }
+  .interest__name { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.25rem; }
+  .interest__text { grid-column: 2; grid-row: 2; margin: 0; font-size: .9rem; }
+  .panel--about .trail--panel { top: auto; }
 
   .panel--blue .panel__inner {
     display: flex;
