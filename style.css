@@ -1737,9 +1737,11 @@ body[data-section="contact"] .notice__plus { display: none; }
 .piece--contact-a { left: 44.4%; top: 20.2%; width: 8.05%; opacity: .5;  filter: blur(1.6px);   --push-x: 20px; --push-y: 13px; --float: -0.9vmin; --float-dur: 5.6s; --float-delay: -1.2s; }
 .piece--contact-b { left: 90.3%; top: 38.7%; width: 4.6%;  opacity: .34; filter: blur(.9px); --push-x: 28px; --push-y: 19px; --float: -1.4vmin; --float-dur: 4.4s; --float-delay: -2.6s; }
 .piece--contact-c { left: 40.7%; top: 54.6%; width: 6.6%;  opacity: .52; filter: blur(3px);   --push-x: 15px; --push-y: 11px; --float: -0.8vmin; --float-dur: 6s;   --float-delay: -3.8s; }
-.piece--contact-d { left: 85.6%; top: 60%;   width: 7.7%;  opacity: .95; filter: blur(.6px);  --push-x: 34px; --push-y: 22px; --float: -1.7vmin; --float-dur: 3.8s; --float-delay: -1.8s; }
+.piece--contact-d { left: 85.6%; top: 57.6%; width: 7.7%;  opacity: .95; filter: blur(.6px);  --push-x: 24px; --push-y: 0px;  --float: -0.8vmin; --float-dur: 3.8s; --float-delay: -1.8s; z-index: 3; }
 
-/* the plates are scenery: they never catch the pointer */
+/* the plates are scenery: they never catch the pointer. The coral 1x3 is the
+   one in front: it passes over the form plate and its corner, as on the
+   maquette, while the three lilac ones stay in the back plane. */
 .panel--contact .piece { pointer-events: none; }
 
 .cross--contact-1 { left: 7.6%;  top: 20.6%; }
