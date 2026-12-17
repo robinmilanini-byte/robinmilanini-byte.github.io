@@ -117,9 +117,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  padding: clamp(1rem, 2.2vh, 1.6rem) var(--gutter);
+  padding: 2.05rem 5% .95rem;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: var(--step);
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -129,11 +129,28 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .notice > * { pointer-events: auto; }
 
+/* hairline under the whole notice, as on the maquette */
+.notice::after {
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: .28;
+}
+
 .notice__mark {
   display: inline-flex;
   align-items: baseline;
   gap: .6rem;
   font-weight: 600;
+}
+.notice__name::before {
+  content: "/";
+  margin: 0 1.5rem 0 .2rem;
+  opacity: .55;
 }
 .notice__meta { opacity: .75; }
 .notice__dot { opacity: .5; }
@@ -223,226 +240,381 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   opacity: .8;
 }
 
-/* ------------------------------------------------------------------- HERO */
-.hero { position: relative; padding-top: clamp(4rem, 8vh, 5.5rem); }
-
-.mark--left { position: relative; z-index: 6; }
-
-.hero__stage {
+/* ------------------------------------------------------------------- HERO
+   Absolute placement, measured on the maquette (1440x920): the title sits
+   right of centre, the portrait overlaps it, and the notice rules, the
+   registration crosses and the dotted trail carry the "technical sheet"
+   feel. */
+.hero {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  pointer-events: none;
+  padding: 0;
+  z-index: 1;
 }
 
-.hero__portrait {
+.mark--left {
   position: absolute;
-  z-index: 4;
-  right: 4%;
-  bottom: clamp(6.5rem, 13vh, 9rem);
-  height: min(62vh, 560px);
-  width: auto;
-  filter: drop-shadow(0 24px 40px rgba(27, 27, 32, .16));
+  left: var(--gutter);
+  top: 8.4%;
+  z-index: 6;
 }
 
-/* les pièces flottent en trois plans ; le décalage vient de --progress (0→1) */
-.piece {
+/* registration crosses */
+.cross {
   position: absolute;
-  z-index: 2;
-  --shift: 0;
-  transform: translate3d(calc(var(--progress, 0) * -1 * var(--shift)), 0, 0);
-  will-change: transform;
-}
-.piece--plate-blue  { top: 70%; left: -9%; width: min(18vw, 270px); --shift: 8px; opacity: .8; }
-.piece--blue-blur   { top: 8%;  left: 2%;  width: min(11vw, 165px); --shift: 8px; }
-.piece--coral       { top: 40%; right: 6%; width: min(15vw, 225px); --shift: 28px; }
-.piece--yellow      { top: 11%; right: 5%; width: min(14vw, 205px); --shift: 28px; }
-.piece--blue        { top: 22%; right: 25%; width: min(8vw, 120px); --shift: 16px; }
-
-.hero__content {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 56%;
-  height: 100%;
-}
-
-.tag {
-  margin: .9rem 0 0;
-  padding: .45rem .7rem;
-  border: var(--rule) solid var(--ink);
-  background: var(--yellow);   /* keeps the floating brick from showing through */
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 15px;
+  line-height: 1;
+  opacity: .45;
+  z-index: 1;
+}
+.cross--1 { left: 11.5%; top: 22.5%; }
+.cross--2 { left: 27%; top: 22.5%; }
+.cross--3 { left: 9.2%; top: 44.5%; }
+.cross--4 { left: 33.6%; top: 32.5%; }
+
+/* badge, with the rule that runs under it */
+.tag {
+  position: absolute;
+  left: 9.5%;
+  top: 10.05%;
+  z-index: 6;
+  margin: 0;
+  padding: .5rem .8rem;
+  border: var(--rule) solid var(--ink);
+  background: var(--yellow);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: .1em;
   text-transform: uppercase;
 }
-
-.hero__title {
-  position: relative;
-  z-index: 3;
-  margin: clamp(1.6rem, 5vh, 3.4rem) 0 0;
-  font-size: clamp(2.4rem, 5.4vw, 4.8rem);
-  line-height: .92;
-  letter-spacing: -.04em;
-}
-.hero__title .outline {
-  display: block;
-  margin-top: .1em;
-  font-size: clamp(2.9rem, 7.2vw, 6.6rem);
-  line-height: .82;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
+.tag__code { color: var(--blue); font-weight: 600; }
+.tag::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(100% + 1.4rem);
+  width: 43.7vw;
+  height: 1px;
+  background: var(--ink);
+  opacity: .35;
 }
 
-.hero__intro {
-  position: relative;
+/* plate reference sitting at the top right, like on the maquette */
+.hero__fig {
+  position: absolute;
+  right: 9.5%;
+  top: 10.4%;
   z-index: 6;
-  max-width: 32ch;
-  margin-top: clamp(1.4rem, 4vh, 2.6rem);
-  font-size: clamp(.9rem, .95vw, 1rem);
-  line-height: 1.45;
+  margin: 0;
+  font-size: 10.5px;
+  opacity: .6;
+  text-align: right;
+}
+
+/* stage: pieces + portrait. The portrait sits in front of the title (the
+   "portrait en trois plans" of the maquette), the bricks behind everything. */
+.hero__stage { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+
+.hero__portrait {
+  position: absolute;
+  left: 34%;
+  top: 17.9%;
+  height: 56.2%;
+  width: auto;
+  z-index: 4;
+  filter: drop-shadow(0 22px 40px rgba(27, 27, 32, .16));
+}
+
+.piece {
+  position: absolute;
+  z-index: 0;
+  --shift: 0;
+  transform: translate3d(calc(var(--progress, 0) * -1 * var(--shift)), 0, 0);
+  will-change: transform;
+}
+.piece--blue-blur  { left: 18.2%; top: 22.8%; width: 7.8%;  --shift: 8px; }
+.piece--blue       { left: 36.5%; top: 33.4%; width: 4.2%;  --shift: 16px; }
+.piece--yellow     { left: 75%;   top: 24.5%; width: 10.4%; --shift: 28px; }
+.piece--coral      { left: 64.6%; top: 57.8%; width: 10.4%; --shift: 28px; }
+.piece--plate-blue { left: 22%; top: 66.8%; width: 7.3%;  --shift: 8px; opacity: .85; }
+
+/* title: two separate lines, "Je construis" upper right, "le numérique."
+   lower left and much bigger, half outline half solid */
+.hero__title {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -.045em;
+  pointer-events: none;
+}
+.hero__title-top {
+  position: absolute;
+  left: 36%;
+  top: 11.9%;
+  display: block;
+  font-size: clamp(2.6rem, 4.97vw, 5.1rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+.hero__title-main {
+  position: absolute;
+  left: 19.05%;
+  top: 40.8%;
+  display: block;
+  font-size: clamp(3.4rem, 10.4vw, 11rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.05em;
+  color: transparent;
+  -webkit-text-stroke: 3px var(--ink);
+  white-space: nowrap;
+}
+
+/* Second pass of the same line, painted in ivory over the portrait only: the
+   maquette switches the outline colour where the photo starts. The photo alpha
+   channel does the clipping. */
+.hero__title-overlay {
+  position: absolute;
+  left: 19.05%;
+  top: 40.8%;
+  z-index: 5;
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(3.4rem, 10.4vw, 11rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.05em;
+  color: transparent;
+  -webkit-text-stroke: 3px var(--ivory);
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-mask-image: url("medias/portrait.webp");
+  mask-image: url("medias/portrait.webp");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 48.9vh auto;
+  mask-size: 48.9vh auto;
+  -webkit-mask-position: 14.95vw -20.5vh;
+  mask-position: 14.95vw -20.5vh;
+}
+
+/* left column: intro, rhythm, actions */
+.hero__intro {
+  position: absolute;
+  left: 9.5%;
+  top: 55.6%;
+  z-index: 6;
+  max-width: 24%;
+  font-size: clamp(12px, 1.11vw, 17px);
+  line-height: 1.38;
 }
 
 .hero__facts {
-  position: relative;
+  position: absolute;
+  left: 9.5%;
+  top: 63.4%;
   z-index: 6;
-  max-width: 34ch;
-  margin-top: .8rem;
-  padding-top: .55rem;
+  max-width: 25%;
+  padding-top: .5rem;
   border-top: var(--rule) solid rgba(27, 27, 32, .28);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
-  letter-spacing: .05em;
+  font-size: 9px;
+  letter-spacing: .04em;
   text-transform: uppercase;
-  opacity: .78;
+  opacity: .8;
 }
 
 .hero__actions {
-  position: relative;
+  position: absolute;
+  left: 9.5%;
+  top: 68.2%;
   z-index: 6;
   display: flex;
   flex-wrap: wrap;
   gap: .6rem;
-  margin-top: 1.1rem;
 }
 
 .hero__plate {
   position: absolute;
+  left: 38.1%;
+  top: 56.2%;
   z-index: 6;
-  right: var(--gutter);
-  bottom: clamp(8.5rem, 16vh, 11rem);
+}
+
+.plate {
+  display: inline-block;
+  padding: .18em .5em;
+  background: var(--blue);
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(.95rem, 2.5vw, 2.35rem);
+  letter-spacing: -.01em;
 }
 
 .hero__name {
   position: absolute;
-  left: var(--gutter);
-  bottom: clamp(3.2rem, 7vh, 4.6rem);
+  right: 9.5%;
+  top: 63.2%;
   z-index: 6;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: clamp(1rem, 1.35vw, 1.35rem);
-  letter-spacing: .02em;
+  font-size: clamp(.8rem, .97vw, .97rem);
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
 
 .hero__status {
   position: absolute;
-  right: var(--gutter);
-  bottom: clamp(3.4rem, 7.2vh, 4.8rem);
+  right: 9.5%;
+  top: 66.7%;
   z-index: 6;
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
+  gap: .45rem;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
-  letter-spacing: .08em;
+  font-size: 10.5px;
+  letter-spacing: .05em;
   text-transform: uppercase;
 }
 
 .dot {
   width: 7px; height: 7px; border-radius: 50%;
-  background: var(--coral);
+  background: var(--blue);
   display: inline-block;
   flex: 0 0 auto;
 }
 
-.plate {
-  display: inline-block;
-  padding: .5rem .85rem;
-  background: var(--blue);
-  color: #fff;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-size: clamp(.85rem, 1.05vw, 1.05rem);
-}
-
-/* bandeau outils */
+/* ------------------------------------------------------------------ TRAIL */
 .tools {
-  position: relative;
-  z-index: 8;
-  margin-bottom: 4.8rem;
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 74.1%;
+  z-index: 7;
   display: flex;
   align-items: center;
-  gap: 2.2rem;
-  padding: .7rem 0;
+  gap: 1.2rem;
+  padding: 1.02rem 0;
   background: var(--ink);
   color: var(--ivory);
   overflow: hidden;
-  margin-top: auto;
 }
+
 .tools__label {
   position: relative;
   z-index: 2;
   flex: 0 0 auto;
+  padding-left: 4.5rem;
+  padding-right: 2rem;
   background: var(--ink);
-  padding-left: var(--gutter);
-  padding-right: 2.6rem;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: .14em;
   text-transform: uppercase;
   white-space: nowrap;
-  opacity: .75;
+  opacity: .8;
 }
+
 .tools__track {
   display: flex;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2%, #000 96%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 2%, #000 96%, transparent);
-  gap: 1.4rem;
+  gap: 3.4rem;
   white-space: nowrap;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: .1em;
   text-transform: uppercase;
-  animation: marquee 26s linear infinite;
+  animation: marquee 34s linear infinite;
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 90%, transparent 99%);
+  mask-image: linear-gradient(to right, #000 0, #000 90%, transparent 99%);
 }
-.tools__track span::before { content: "+ "; opacity: .5; }
+.tools__track span::before { content: "+ "; opacity: .55; }
 
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
 
-.hero__cue {
+.trail {
   position: absolute;
-  left: var(--gutter);
-  bottom: .9rem;
+  left: 0;
+  right: 0;
+  top: 84.3%;
+  z-index: 7;
+}
+
+.trail__cue {
+  margin-left: 5%;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.trail__cue span { margin-left: .5rem; }
+
+.trail__path {
+  display: flex;
+  align-items: center;
+  margin: 1.15rem 5% 0;
+}
+.trail__start {
+  flex: 0 0 auto;
+  width: 12px; height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.trail__line {
+  flex: 1;
+  height: 0;
+  margin: 0 .6rem;
+  border-top: 1.5px dotted rgba(27, 27, 32, .55);
+}
+.trail__arrow {
+  flex: 0 0 auto;
+  font-size: 16px;
+  line-height: 1;
+  align-self: center;
+  transform: translateY(-.08em);
+  opacity: .85;
+}
+
+.trail__from {
+  margin: .55rem 0 0 5%;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+
+.trail__next {
+  position: absolute;
+  right: 5%;
+  top: 2.1rem;
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  opacity: .7;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 15px;
+  transition: transform var(--fast) var(--ease), background-color var(--fast) linear;
 }
-.cue__arrow { font-size: 13px; }
+.trail__next:hover, .trail__next:focus-visible { background: var(--blue); transform: translateX(3px); }
+
+/* the aligned rule of the header is drawn by .notice::after */
+.notice__rule { display: none; }
+.notice__meta { display: inline-flex; align-items: center; gap: .8rem; }
+.notice__rule--left { order: -1; }
 
 /* --------------------------------------------------------------- BOUTONS */
 .btn {
@@ -857,7 +1029,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .progress {
   position: fixed;
   left: 50%;
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 60;
   display: flex;
@@ -913,6 +1085,38 @@ body[data-section="competences"] .progress__item.is-active { background: var(--i
 .progress__item.is-active .progress__label { max-width: 12rem; opacity: 1; }
 
 /* ================================================================ MOBILE */
+/* Between the phone column and the 1440 maquette the absolute hero needs help:
+   the portrait takes less room, the intro column narrows, and the name/status
+   move under the portrait so nothing lands on the dark suit. */
+@media (max-width: 1250px) and (min-width: 901px) {
+  .hero__portrait { left: 33%; top: 15.5%; height: 48%; }
+  .hero__title-main,
+  .hero__title-overlay { top: 39.5%; font-size: clamp(3.4rem, 9.6vw, 11rem); }
+  .hero__title-overlay {
+    -webkit-mask-size: 41.76vh auto;
+    mask-size: 41.76vh auto;
+    -webkit-mask-position: 13.95vw -24vh;
+    mask-position: 13.95vw -24vh;
+  }
+  .hero__title-top { font-size: clamp(2.2rem, 4.6vw, 5rem); }
+  .hero__intro { max-width: 21.5%; font-size: 12.5px; }
+  .hero__facts { top: 64.4%; max-width: 22%; font-size: 9px; }
+  .hero__actions { top: 69%; }
+  .hero__plate { left: 36%; top: 56%; }
+  .hero__name { top: 67.5%; font-size: 13px; }
+  .hero__status { top: 70.6%; font-size: 10px; }
+  .hero__fig { font-size: 10px; }
+  .tag::after { width: 46vw; }
+}
+
+/* Under 1050px the left column only has room for three lines of intro, so the
+   type tightens a notch. */
+@media (max-width: 1050px) and (min-width: 901px) {
+  .hero__intro { max-width: 23%; font-size: 11.5px; }
+  .hero__facts { top: 64.2%; max-width: 23%; padding-top: .2rem; font-size: 8.5px; letter-spacing: 0; }
+  .hero__actions { top: 68.6%; }
+}
+
 @media (max-width: 900px) {
   body { overflow: visible; height: auto; }
 
@@ -932,50 +1136,114 @@ body[data-section="competences"] .progress__item.is-active { background: var(--i
   /* keeps the fixed progress menu from covering the last line */
   .panel__inner { padding: 4.6rem var(--gutter) 7.5rem; }
 
-  .notice { padding: .9rem var(--gutter); font-size: 9.5px; gap: 1rem; }
-  .notice__name,
+  /* the column scrolls vertically, so the fixed notice needs an opaque skin
+     that follows the section underneath */
+  .notice {
+    padding: .9rem var(--gutter);
+    font-size: 9.5px;
+    gap: .7rem;
+    background: var(--yellow);
+    border-bottom: var(--rule) solid rgba(27, 27, 32, .18);
+  }
+  body[data-section="competences"] .notice { background: var(--ink); border-bottom-color: rgba(249, 246, 238, .18); }
+  body[data-section="parcours"] .notice,
+  body[data-section="apropos"] .notice { background: var(--ivory); }
+  body[data-section="contact"] .notice { background: var(--blue); border-bottom-color: rgba(249, 246, 238, .22); }
+  .notice__name { display: inline; }
   .notice__tail { display: none; }
+  .notice__rule { display: block; width: auto; flex: 1 1 auto; }
 
   .fig--right, .fig--left { display: none; }
 
-  .hero { display: block; padding-top: 3.4rem; }
+  /* Hero: the maquette stacks the blocks vertically (badge, title, portrait
+     with its plate, tool band, intro, status, buttons). The desktop layout is
+     absolute, so on mobile the box dissolves and its children are re-ordered
+     directly inside the panel column. */
+  .panel { padding: 3rem var(--gutter) 7.5rem; }
+  .panel__inner { padding: 0; }
+  .hero { display: contents; }
+
+  .cross { display: none; }
+
+  .tag { position: static; order: 1; align-self: flex-start; margin: 0; }
+  .tag::after { display: none; }
+
+  .hero__fig,
+  .hero__title-overlay { display: none; }
+  .hero__title { position: static; inset: auto; order: 2; margin: 1.1rem 0 0; }
+  .hero__title-top {
+    position: static;
+    font-size: clamp(2rem, 10.5vw, 3rem);
+    line-height: 1.05;
+  }
+  .hero__title-main {
+    position: static;
+    margin-left: 0;
+    font-size: clamp(2.6rem, 13vw, 4.2rem);
+    line-height: 1.05;
+    color: var(--ink);
+    -webkit-text-stroke-width: 0;
+    letter-spacing: -.055em;
+  }
+  .hero__title-main::after { display: none; }
+
   .hero__stage {
     position: relative;
     inset: auto;
+    order: 3;
     height: auto;
-    margin: 1.2rem 0 .2rem;
+    margin: 1.5rem 0 0;
   }
   .hero__portrait {
     position: relative;
+    left: auto;
     right: auto;
+    top: auto;
     bottom: auto;
     height: auto;
-    width: min(72%, 300px);
+    width: min(74%, 320px);
     margin: 0 auto;
   }
   .piece { position: absolute; }
-  .piece--blue-blur { top: 6%;  left: 0;   width: 26vw; }
-  .piece--yellow    { top: 2%;  right: 0;  width: 27vw; }
-  .piece--coral     { top: 44%; right: 0;  width: 28vw; }
-  .piece--plate-blue { top: 58%; left: 0;  width: 30vw; }
+  .piece--blue-blur { top: 4%;  left: 0;   width: 24vw; }
+  .piece--yellow    { top: 0;   right: 0;  width: 25vw; }
+  .piece--coral     { top: 46%; right: 0;  width: 26vw; }
+  .piece--plate-blue { top: 62%; left: 0;  width: 28vw; opacity: .8; }
   .piece--blue      { display: none; }
 
-  .hero__content { max-width: none; height: auto; }
-  .tag { margin-top: .9rem; }
-  .hero__title { margin-top: 1rem; font-size: clamp(2.2rem, 11vw, 3.2rem); }
-  .hero__title .outline { font-size: clamp(2.6rem, 14vw, 3.8rem); -webkit-text-stroke-width: 1.4px; }
-  .hero__intro { margin-top: 1rem; max-width: none; font-size: .92rem; }
-  .hero__facts { max-width: none; margin-top: .8rem; font-size: 9.5px; }
-  .hero__actions { margin-top: 1rem; }
-  .hero__plate { position: static; margin-top: 1.2rem; }
-  .hero__name { position: static; margin-top: 1.8rem; font-size: 1.05rem; }
-  .hero__status { position: static; margin-top: .4rem; font-size: 9.5px; }
+  .hero__plate { position: static; order: 4; align-self: center; margin: -2.1rem 0 0; }
+  .plate { font-size: 1rem; padding: .55rem .95rem; }
 
-  .tools { margin-top: 1.6rem; }
-  .tools__label { padding-left: 0; }
-  .tools { padding: .7rem var(--gutter); flex-direction: column; align-items: flex-start; gap: .4rem; }
+  .tools {
+    position: static;
+    order: 5;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+    margin: 1.7rem calc(-1 * var(--gutter)) 0;
+    padding: .85rem var(--gutter) .95rem;
+  }
+  .tools__label { padding: 0; }
+  .tools__track {
+    font-size: 9.5px;
+    gap: 2.6rem;
+    animation: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 
-  .hero__cue { display: none; }
+  .hero__intro { position: static; order: 6; max-width: none; margin-top: 1.5rem; font-size: .92rem; }
+  .hero__facts { position: static; order: 7; max-width: none; margin-top: .9rem; font-size: 9.5px; }
+  .hero__status { position: static; order: 8; margin-top: 1.1rem; font-size: 9.5px; }
+  .hero__actions { position: static; order: 9; margin-top: 1.1rem; }
+  /* the fixed notice already carries the name on mobile */
+  .hero__name { display: none; }
+
+  .trail { position: relative; top: auto; left: auto; right: auto; order: 11; margin-top: auto; padding-top: 2.6rem; }
+  .trail__cue { margin-left: 0; }
+  .trail__path { margin-left: 0; margin-right: 0; }
+  .trail__from { margin-left: 0; }
+  .trail__next { top: .1rem; right: 0; }
 
   .title { font-size: clamp(2.1rem, 10vw, 3rem); }
   .lede { font-size: .92rem; max-width: none; }

@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preload" as="font" type="font/woff2" href="medias/polices/space-grotesk-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="medias/polices/inter-latin.woff2" crossorigin>
-    <link rel="preload" as="image" type="image/webp" href="medias/sans_fond.webp" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="medias/portrait.webp" fetchpriority="high">
     <link rel="icon" type="image/png" href="medias/petit_icon.png">
     <link rel="apple-touch-icon" href="medias/petit_icon.png">
 
@@ -117,15 +117,19 @@
     <!-- Fixed notice: the section label on the right is rewritten while scrolling. -->
     <header class="notice">
         <a class="notice__mark" href="#accueil" aria-label="Accueil, Robin Milanini"><span aria-hidden="true">&lt;RM/&gt;</span><span class="notice__name">Robin Milanini</span></a>
-        <p class="notice__meta"><span id="notice-step">00 / DÉPART</span><span class="notice__tail"><span class="notice__dot" aria-hidden="true">·</span> NOTICE RM-01</span></p>
+        <span class="notice__rule" aria-hidden="true"></span>
+        <p class="notice__meta"><span class="notice__rule notice__rule--left" aria-hidden="true"></span><span id="notice-step">00 / DÉPART</span><span class="notice__tail"><span class="notice__dot" aria-hidden="true">·</span> NOTICE RM-01</span></p>
     </header>
 
     <main id="track" class="track">
         <!-- ============================ 00 · ACCUEIL ============================ -->
         <section id="accueil" class="panel panel--yellow" aria-labelledby="accueil-title">
             <div class="panel__inner hero">
-                <p class="mark mark--left"><span aria-hidden="true">00 //</span> Départ</p>
-                <p class="fig fig--right">FIG. 01 / PORTRAIT EN TROIS PLANS</p>
+                <!-- registration marks, decorative -->
+                <span class="cross cross--1" aria-hidden="true">+</span>
+                <span class="cross cross--2" aria-hidden="true">+</span>
+                <span class="cross cross--3" aria-hidden="true">+</span>
+                <span class="cross cross--4" aria-hidden="true">+</span>
 
                 <div class="hero__stage">
                     <img class="piece piece--plate-blue" src="medias/pieces/plate-blue.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -133,34 +137,56 @@
                     <img class="piece piece--coral" src="medias/pieces/brick-coral.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
                     <img class="piece piece--yellow" src="medias/pieces/brick-yellow.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
                     <img class="piece piece--blue" src="medias/pieces/brick-blue.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                    <img class="hero__portrait" src="medias/sans_fond.webp" width="1500" height="1500" fetchpriority="high" decoding="async"
+                    <img class="hero__portrait" src="medias/portrait.webp" width="1198" height="1377" fetchpriority="high" decoding="async"
                          alt="Portrait de Robin Milanini en costume et cravate, bras croisés">
                 </div>
 
-                <div class="hero__content">
-                    <p class="tag">&lt;portfolio&gt; // SÉRIE 01</p>
-                    <h1 id="accueil-title" class="hero__title">Je construis<span class="outline">le numérique.</span></h1>
-                    <p class="hero__intro">Moi, c’est Robin. Étudiant en Pré-MSc à Epitech Strasbourg, j’assemble du code, des interfaces et des systèmes.</p>
-                    <p class="hero__facts">Alternance de 2,5 ans · rythme 2 semaines école / 4 à 6 semaines entreprise</p>
-                    <div class="hero__actions">
-                        <a class="btn btn--outline" href="medias/CV_Robin_Milanini_informatique.pdf" download>Voir mon CV <span class="btn__arrow" aria-hidden="true">↗</span></a>
-                        <a class="btn btn--ghost" href="#contact">Me contacter</a>
-                    </div>
+                <p class="tag"><span class="tag__code" aria-hidden="true">&lt;portfolio&gt;</span> <span aria-hidden="true">//</span> SÉRIE 01</p>
+
+                <h1 id="accueil-title" class="hero__title">
+                    <span class="hero__title-top">Je construis</span>
+                    <span class="hero__title-main" data-text="le numérique.">le numérique.</span>
+                </h1>
+
+                <span class="hero__title-overlay" aria-hidden="true">le numérique.</span>
+
+                <p class="fig hero__fig">FIG. 01 / PORTRAIT EN TROIS PLANS</p>
+
+                <p class="hero__intro">Moi, c’est Robin. Étudiant en Pré-MSc à Epitech Strasbourg, j’assemble du code, des interfaces et des systèmes.</p>
+
+                <p class="hero__facts">Alternance de 2,5 ans · 2 semaines école / 4 à 6 semaines entreprise</p>
+
+                <div class="hero__actions">
+                    <a class="btn btn--outline" href="medias/CV_Robin_Milanini_informatique.pdf" download>Voir mon CV <span class="btn__arrow" aria-hidden="true">↗</span></a>
+                    <a class="btn btn--ghost" href="#contact">Me contacter</a>
                 </div>
 
                 <p class="hero__plate"><span class="plate">Brique par brique.</span></p>
+
                 <p class="hero__name">Robin Milanini</p>
                 <p class="hero__status"><span class="dot" aria-hidden="true"></span>En recherche d’alternance · janvier 2027</p>
             </div>
 
-            <div class="tools" aria-label="Dans ma boîte à outils">
+            <div class="tools">
                 <p class="tools__label">Dans ma boîte à outils</p>
                 <div class="tools__track" aria-hidden="true">
                     <span>Java</span><span>Python</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span><span>Linux</span><span>Bash</span><span>JavaScript</span><span>Git</span><span>GitHub Actions</span><span>Redis</span><span>nftables</span>
                 </div>
             </div>
 
-            <p class="hero__cue"><span class="cue__arrow" aria-hidden="true">→</span> Défile pour suivre le tracé</p>
+            <div class="trail">
+                <p class="trail__cue">Défile pour suivre le tracé <span aria-hidden="true">→</span></p>
+                <div class="trail__path" aria-hidden="true">
+                    <span class="trail__start"></span>
+                    <span class="trail__line"></span>
+                    <span class="trail__arrow">→</span>
+                    <span class="trail__line trail__line--2"></span>
+                    <span class="trail__arrow">→</span>
+                    <span class="trail__line trail__line--3"></span>
+                </div>
+                <p class="trail__from"><span aria-hidden="true">00 //</span> Départ</p>
+                <a class="trail__next" href="#projets" aria-label="Section suivante : Projets"><span aria-hidden="true">→</span></a>
+            </div>
         </section>
 
         <!-- ============================ 01 · PROJETS ============================ -->

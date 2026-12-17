@@ -23,13 +23,15 @@
   const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   /* --------------------------------------------------------- section state */
+  // The wide header has room for the full wording; the narrow one keeps a
+  // short label so the notice stays on a single line.
   const labels = {
-    accueil: '00 / DÉPART',
-    projets: '01 / LES PROJETS',
-    competences: '02 / LES COMPÉTENCES',
-    parcours: '03 / LE PARCOURS',
-    apropos: '04 / LES CENTRES D’INTÉRÊT',
-    contact: '05 / CONTACT',
+    accueil: ['00 / DÉPART', '00 / DÉPART'],
+    projets: ['01 / LES PROJETS', '01 / PROJETS'],
+    competences: ['02 / LES COMPÉTENCES', '02 / COMPÉTENCES'],
+    parcours: ['03 / LE PARCOURS', '03 / PARCOURS'],
+    apropos: ['04 / LES CENTRES D’INTÉRÊT', '04 / INTÉRÊTS'],
+    contact: ['05 / CONTACT', '05 / CONTACT'],
   };
 
   let activeId = 'accueil';
@@ -58,8 +60,16 @@
       if (on) item.setAttribute('aria-current', 'true');
       else item.removeAttribute('aria-current');
     });
-    if (noticeStep) noticeStep.textContent = labels[id] || '';
+    const label = labels[id];
+    if (noticeStep) noticeStep.textContent = label ? label[isWide() ? 0 : 1] : '';
     document.body.dataset.section = id;
+  }
+
+  // Keeps the notice wording in sync with the current breakpoint.
+  function syncLabel() {
+    if (!noticeStep) return;
+    const label = labels[activeId];
+    if (label) noticeStep.textContent = label[isWide() ? 0 : 1];
   }
 
   function refresh() {
@@ -192,7 +202,7 @@
 
   window.addEventListener('scroll', () => { if (!isWide()) refresh(); }, { passive: true });
 
-  window.addEventListener('resize', () => { refresh(); paintParallax(); });
+  window.addEventListener('resize', () => { syncLabel(); refresh(); paintParallax(); });
 
   if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', paintParallax);
 
@@ -267,7 +277,7 @@
   }
 
   /* ---------------------------------------------------------------- boot */
-  if (noticeStep) noticeStep.textContent = labels.accueil;
+  syncLabel();
   document.body.dataset.section = 'accueil';
   refresh();
   paintParallax();
