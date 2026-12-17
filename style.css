@@ -280,11 +280,11 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   top: 10.05%;
   z-index: 6;
   margin: 0;
-  padding: .5rem .8rem;
+  padding: .34rem .72rem;
   border: var(--rule) solid var(--ink);
   background: var(--yellow);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
+  font-size: 10.4px;
   font-weight: 500;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -305,12 +305,22 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .hero__fig {
   position: absolute;
   right: 9.5%;
-  top: 10.4%;
+  top: 10.85%;
   z-index: 6;
   margin: 0;
-  font-size: 10.5px;
+  font-size: 10.4px;
   opacity: .6;
   text-align: right;
+}
+.hero__fig::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: calc(100% + 1.55rem);
+  width: 23.6vw;
+  height: 1px;
+  background: var(--ink);
+  opacity: .35;
 }
 
 /* stage: pieces + portrait. The portrait sits in front of the title (the
@@ -334,11 +344,15 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   transform: translate3d(calc(var(--progress, 0) * -1 * var(--shift)), 0, 0);
   will-change: transform;
 }
-.piece--blue-blur  { left: 18.2%; top: 22.8%; width: 7.8%;  --shift: 8px; }
-.piece--blue       { left: 36.5%; top: 33.4%; width: 4.2%;  --shift: 16px; }
-.piece--yellow     { left: 75%;   top: 24.5%; width: 10.4%; --shift: 28px; }
-.piece--coral      { left: 64.6%; top: 57.8%; width: 10.4%; --shift: 28px; }
-.piece--plate-blue { left: 22%; top: 66.8%; width: 7.3%;  --shift: 8px; opacity: .85; }
+/* Positions and blurs read on the maquette: the back plane is soft, the two
+   bricks in the foreground are sharp. */
+.piece--blue-left     { left: 19.4%; top: 23.5%; width: 6.4%;  --shift: 10px; filter: blur(3px); }
+.piece--blue-shoulder { left: 35.7%; top: 33.5%; width: 4.7%;  --shift: 12px; filter: blur(2.5px); }
+.piece--blue-floor    { left: 28.8%; top: 64.9%; width: 7.4%;  --shift: 6px;  filter: blur(7px); }
+.piece--ivory-top     { left: 65.6%; top: 19.9%; width: 3.6%;  --shift: 8px;  filter: blur(2px); }
+.piece--coral-right   { left: 65.1%; top: 56.4%; width: 10.2%; --shift: 16px; filter: blur(4.5px); }
+.piece--yellow-top    { left: 76.1%; top: 25.1%; width: 7.9%;  --shift: 28px; }
+.piece--blue-end      { left: 86.2%; top: 38.9%; width: 5.5%;  --shift: 22px; }
 
 /* title: two separate lines, "Je construis" upper right, "le numérique."
    lower left and much bigger, half outline half solid */
@@ -407,17 +421,17 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .hero__intro {
   position: absolute;
   left: 9.5%;
-  top: 55.6%;
+  top: 56.7%;
   z-index: 6;
   max-width: 24%;
-  font-size: clamp(12px, 1.11vw, 17px);
+  font-size: clamp(12px, 1.08vw, 16.5px);
   line-height: 1.38;
 }
 
 .hero__facts {
   position: absolute;
   left: 9.5%;
-  top: 63.4%;
+  top: 64.1%;
   z-index: 6;
   max-width: 25%;
   padding-top: .5rem;
@@ -432,7 +446,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .hero__actions {
   position: absolute;
   left: 9.5%;
-  top: 68.2%;
+  top: 68.7%;
   z-index: 6;
   display: flex;
   flex-wrap: wrap;
@@ -448,7 +462,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 
 .plate {
   display: inline-block;
-  padding: .18em .5em;
+  padding: .36em .5em;
   background: var(--blue);
   color: #fff;
   font-family: 'Space Grotesk', sans-serif;
@@ -460,11 +474,11 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .hero__name {
   position: absolute;
   right: 9.5%;
-  top: 63.2%;
+  top: 63.45%;
   z-index: 6;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: clamp(.8rem, .97vw, .97rem);
+  font-size: clamp(.76rem, .93vw, .93rem);
   letter-spacing: .06em;
   text-transform: uppercase;
 }
@@ -472,13 +486,13 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .hero__status {
   position: absolute;
   right: 9.5%;
-  top: 66.7%;
+  top: 67%;
   z-index: 6;
   display: inline-flex;
   align-items: center;
   gap: .45rem;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: .05em;
   text-transform: uppercase;
 }
@@ -546,7 +560,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   position: absolute;
   left: 0;
   right: 0;
-  top: 84.3%;
+  top: 85.1%;
   z-index: 7;
 }
 
@@ -941,6 +955,17 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 
 .contact__links { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-self: start; }
 
+/* Contact: the yellow 1x4 brick that marks the section, as on the frise. */
+.panel--blue .mark::before {
+  content: "";
+  display: inline-block;
+  width: 30px;
+  height: 13px;
+  margin-right: .6rem;
+  vertical-align: -1px;
+  background: url("medias/pieces/brick-yellow-1x4.svg") no-repeat center / contain;
+}
+
 .piece--blue-soft {
   position: absolute;
   left: 4%;
@@ -1165,7 +1190,16 @@ body[data-section="competences"] .progress__item.is-active { background: var(--i
 
   .cross { display: none; }
 
-  .tag { position: static; order: 1; align-self: flex-start; margin: 0; }
+  .tag {
+    position: static;
+    order: 1;
+    align-self: flex-start;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 11px;
+  }
   .tag::after { display: none; }
 
   .hero__fig,
@@ -1205,11 +1239,13 @@ body[data-section="competences"] .progress__item.is-active { background: var(--i
     margin: 0 auto;
   }
   .piece { position: absolute; }
-  .piece--blue-blur { top: 4%;  left: 0;   width: 24vw; }
-  .piece--yellow    { top: 0;   right: 0;  width: 25vw; }
-  .piece--coral     { top: 46%; right: 0;  width: 26vw; }
-  .piece--plate-blue { top: 62%; left: 0;  width: 28vw; opacity: .8; }
-  .piece--blue      { display: none; }
+  .piece--blue-left     { top: 5%;  left: -5%;  width: 19vw; filter: blur(2px); }
+  .piece--blue-shoulder { top: 33%; left: 1%;   width: 14vw; filter: blur(2px); }
+  .piece--ivory-top     { top: 1%;  right: 25%; width: 11vw; }
+  .piece--yellow-top    { top: 0;   right: -4%; width: 19vw; }
+  .piece--blue-end      { top: 50%; right: -2%; width: 15vw; }
+  .piece--coral-right   { top: 63%; right: -8%; width: 26vw; filter: blur(4px); }
+  .piece--blue-floor    { top: 79%; left: -3%;  width: 24vw; filter: blur(5px); }
 
   .hero__plate { position: static; order: 4; align-self: center; margin: -2.1rem 0 0; }
   .plate { font-size: 1rem; padding: .55rem .95rem; }
@@ -1224,6 +1260,7 @@ body[data-section="competences"] .progress__item.is-active { background: var(--i
     padding: .85rem var(--gutter) .95rem;
   }
   .tools__label { padding: 0; }
+  .tools__track span::before { content: "· "; }
   .tools__track {
     font-size: 9.5px;
     gap: 2.6rem;
