@@ -1094,71 +1094,179 @@ body[data-section="competences"] .notice::after { opacity: .22; }
   flex-wrap: wrap;
 }
 
-/* ------------------------------------------------------------ COMPÉTENCES */
+/* ------------------------------------------------------------ COMPÉTENCES
+   Measured on the maquette (1440 x 920): two rows of three cards on a 14 px
+   gutter, the row widths mirrored (411/352/374 then 351/373/413), a 51 px
+   "savoir-être" strip under them, then the yellow trail. The card colours
+   follow their position, not their content. */
+
+.panel--skills .mark {
+  color: var(--yellow);
+  font-size: 12px;
+  letter-spacing: .09em;
+  line-height: 1.15;
+}
+.panel--skills .mark span { opacity: 1; }
+
+.panel--skills .title {
+  margin-top: .65rem;
+  font-size: clamp(2.2rem, 3.95vw, 3.55rem);
+  line-height: .9;
+  letter-spacing: -.055em;
+}
+
+/* the tool block sits lower than the other panels on the maquette: the
+   repère starts at 17.5 % of the height. The title and the intro share the
+   same row, the intro on the right, so they can never overlap. */
+.panel--skills .panel__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  padding-top: clamp(5rem, 17.5vh, 10rem);
+}
+.panel--skills .mark { grid-column: 1 / -1; grid-row: 1; }
+.panel--skills .title { grid-column: 1; grid-row: 2; }
+.panel--skills .modules { grid-column: 1 / -1; grid-row: 3; }
+.panel--skills .soft { grid-column: 1 / -1; grid-row: 4; }
+
+.panel--skills .lede {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  width: 17.1rem;
+  max-width: none;
+  margin: 0;
+  text-align: right;
+  color: rgba(249, 246, 238, .66);
+  font-size: .96rem;
+  line-height: 1.4;
+  opacity: 1;
+}
+
 .modules {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(.7rem, 1.2vw, 1.1rem);
-  margin-top: clamp(1.2rem, 3vh, 2rem);
+  gap: clamp(.8rem, 2.2vh, 1.25rem);
+  margin-top: clamp(1.1rem, 2.9vh, 1.75rem);
 }
+.modules__row { display: grid; gap: clamp(.6rem, 1vw, .875rem); }
+.modules__row:nth-child(1) { grid-template-columns: 36.15fr 30.96fr 32.89fr; }
+.modules__row:nth-child(2) { grid-template-columns: 30.87fr 32.81fr 36.32fr; }
 
 .module {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: .35rem;
-  padding: clamp(.9rem, 1.3vw, 1.2rem);
-  border: var(--rule) solid rgba(249, 246, 238, .25);
-  border-radius: var(--radius);
-  background: #22222a;
+  min-height: clamp(8.6rem, 17.9vh, 10.4rem);
+  padding: .85rem 1.1rem .9rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
 }
-.module--blue   { background: var(--blue);   border-color: var(--blue);   color: #fff; }
-.module--ivory  { background: var(--ivory);  border-color: var(--ivory);  color: var(--ink); }
-.module--yellow { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
-
-.module__picto { width: 30px; height: 30px; margin-bottom: .2rem; }
+.module__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+/* the pictograms of the charte are exported on a plate: only their pixel
+   glyph is kept, drawn as a mask so the card colour can fill it */
+.module__picto {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+          mask-position: center;
+  -webkit-mask-size: contain;
+          mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+}
+.modules__row:nth-child(1) .module:nth-child(1) .module__picto { -webkit-mask-image: url("medias/icons/glyph-terminal.svg"); mask-image: url("medias/icons/glyph-terminal.svg"); }
+.modules__row:nth-child(1) .module:nth-child(2) .module__picto { -webkit-mask-image: url("medias/icons/glyph-web.svg"); mask-image: url("medias/icons/glyph-web.svg"); }
+.modules__row:nth-child(1) .module:nth-child(3) .module__picto { -webkit-mask-image: url("medias/icons/glyph-data.svg"); mask-image: url("medias/icons/glyph-data.svg"); }
+.modules__row:nth-child(2) .module:nth-child(1) .module__picto { -webkit-mask-image: url("medias/icons/glyph-scent.svg"); mask-image: url("medias/icons/glyph-scent.svg"); }
+.modules__row:nth-child(2) .module:nth-child(2) .module__picto { -webkit-mask-image: url("medias/icons/glyph-network.svg"); mask-image: url("medias/icons/glyph-network.svg"); }
+.modules__row:nth-child(2) .module:nth-child(3) .module__picto { -webkit-mask-image: url("medias/icons/glyph-gear.svg"); mask-image: url("medias/icons/glyph-gear.svg"); }
 .module__num {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 9.5px;
+  font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
-  opacity: .7;
+  opacity: .62;
 }
-.module__name { font-size: clamp(1rem, 1.15vw, 1.2rem); }
+.module__name {
+  margin-top: .4rem;
+  font-size: clamp(1.15rem, 1.72vw, 1.5rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
 .module__stack {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9.5px;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  opacity: .8;
+  margin-top: .3rem;
+  font-size: clamp(.8rem, .97vw, .875rem);
+  font-weight: 600;
+  line-height: 1.25;
 }
-.module__text { font-size: .8rem; line-height: 1.4; opacity: .75; }
+.module__text {
+  margin-top: .4rem;
+  font-size: clamp(.8rem, .95vw, .84rem);
+  line-height: 1.5;
+  opacity: .72;
+}
 
+/* blue, ivory, yellow on the first row; ink plates on the second one */
+.modules__row:nth-child(1) .module:nth-child(1) { background: var(--blue); color: #fff; }
+.modules__row:nth-child(1) .module:nth-child(2) { background: var(--ivory); color: var(--ink); }
+.modules__row:nth-child(1) .module:nth-child(3) { background: var(--yellow); color: var(--ink); }
+
+.modules__row:nth-child(2) .module {
+  background: #26262D;
+  border-color: #353541;
+  color: var(--ivory);
+}
+.modules__row:nth-child(2) .module__picto { color: var(--yellow); }
+.modules__row:nth-child(2) .module__num { color: var(--yellow); opacity: .85; }
+
+/* the savoir-être strip: one ruled plate, the label, then the pills */
 .soft {
+  flex: none;
   display: flex;
   align-items: center;
-  gap: 1.4rem;
+  gap: .5rem 1.7rem;
   flex-wrap: wrap;
-  margin-top: clamp(.9rem, 2vh, 1.4rem);
-  padding: .8rem 1.1rem;
-  background: var(--yellow);
-  color: var(--ink);
-  border-radius: var(--radius);
+  min-height: 51px;
+  margin-top: clamp(.9rem, 2.3vh, 1.4rem);
+  padding: .5rem .8rem .5rem 1rem;
+  background: #26262D;
+  border: 1px solid #353541;
+  border-radius: 10px;
 }
 .soft__label {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: .14em;
+  letter-spacing: .12em;
   text-transform: uppercase;
+  color: var(--yellow);
 }
 .soft__list {
   display: flex;
   flex-wrap: wrap;
-  gap: .35rem .8rem;
-  font-size: .84rem;
+  gap: .45rem;
+  font-size: .8rem;
 }
-.soft__list li::before { content: "· "; opacity: .5; }
+.soft__list li {
+  padding: .3rem .7rem;
+  border: 1px solid #41414B;
+  border-radius: 5px;
+  background: #202027;
+}
+
+/* the rope of this panel is yellow, from the curve up to the button */
+.panel--skills .trail--panel { color: var(--yellow); }
+.panel--skills .trail__curve { color: var(--yellow); }
+.panel--skills .trail--panel .trail__next { background: var(--yellow); color: var(--ink); }
+.panel--skills .trail--panel .trail__next:hover,
+.panel--skills .trail--panel .trail__next:focus-visible { background: var(--ivory); }
 
 /* --------------------------------------------------------------- PARCOURS */
 .timelines {
@@ -1493,6 +1601,32 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .card--wide .card__link { font-size: .84rem; }
   .panel__foot-note { font-size: 8.5px; letter-spacing: .1em; }
   .foot-link { font-size: .9rem; }
+
+  /* Compétences: the same two rows, with the cards tightened so the panel
+     still fits a shorter window */
+  .panel--skills .title { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+  .panel--skills .lede { width: 14.5rem; font-size: .84rem; }
+  .module { padding: .8rem .9rem .85rem; border-radius: 8px; }
+  .module__name { font-size: 1.15rem; }
+  .module__stack { font-size: .78rem; }
+  .module__text { font-size: .82rem; }
+  .soft { gap: .45rem 1rem; padding: .45rem .7rem .45rem .8rem; }
+  .soft__list { font-size: .74rem; }
+  .soft__list li { padding: .25rem .55rem; }
+}
+
+/* On a short window the two rows, the strip and the trail no longer share the
+   panel: the type tightens so the rope keeps its place at the bottom. */
+@media (min-width: 901px) and (max-width: 1250px) and (max-height: 820px) {
+  .panel--skills .panel__inner { padding-top: clamp(3.2rem, 13.5vh, 8rem); }
+
+  .module { padding: .7rem .85rem .75rem; }
+  .module__name { font-size: 1.05rem; }
+  .module__stack { font-size: .73rem; }
+  .module__text { font-size: .76rem; }
+  .soft { padding: .35rem .6rem .35rem .8rem; gap: .35rem .9rem; }
+  .soft__list { font-size: .7rem; gap: .35rem; }
+  .soft__list li { padding: .2rem .5rem; }
 }
 
 /* Under 1050px the left column only has room for three lines of intro, so the
@@ -1811,9 +1945,62 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .trail--panel .trail__next:hover,
   .trail--panel .trail__next:focus-visible { background: none; }
 
-  .modules { grid-template-columns: 1fr 1fr; }
-  .module__text { font-size: .74rem; }
-  .soft { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  /* Compétences: stacked cards, the yellow and ivory plates swapped as on the
+     phone maquette, then the savoir-être pills without their plate. */
+  /* the phone gutter lives on the panel itself, as on the other panels */
+  .panel--skills { --pad: 1.25rem; }
+  .panel--skills .panel__inner {
+    display: flex;
+    flex-direction: column;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .panel--skills .title { font-size: clamp(2.2rem, 11.5vw, 3.1rem); }
+  .panel--skills .lede {
+    width: auto;
+    margin: .7rem 0 0;
+    text-align: left;
+    color: rgba(249, 246, 238, .72);
+    font-size: .92rem;
+  }
+  .modules { gap: .8rem; margin-top: 1.35rem; }
+  .modules__row,
+  .modules__row:nth-child(1),
+  .modules__row:nth-child(2) { grid-template-columns: 1fr; gap: .8rem; }
+  .modules__row:nth-child(1) .module:nth-child(2) { background: var(--yellow); }
+  .modules__row:nth-child(1) .module:nth-child(3) { background: var(--ivory); }
+  .module {
+    min-height: 0;
+    padding: 1.05rem 1.15rem 1.15rem;
+    border-radius: 14px;
+  }
+  .module__picto { width: 30px; height: 30px; }
+  .module__num { font-size: 10px; }
+  .module__name { margin-top: .55rem; font-size: 1.5rem; }
+  .module__stack { margin-top: .45rem; font-size: .95rem; }
+  .module__text { margin-top: .5rem; font-size: .95rem; opacity: .78; }
+
+  .soft {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    margin-top: 1.5rem;
+  }
+  .soft__label { display: block; margin-bottom: .8rem; }
+  .soft__list { gap: .6rem; font-size: .85rem; }
+  .soft__list li {
+    padding: .45rem .8rem;
+    border-color: transparent;
+    border-radius: 8px;
+    background: #26262D;
+    color: var(--yellow);
+  }
+  .panel--skills .trail--panel { border-top-color: rgba(249, 246, 238, .22); }
+  .panel--skills .trail--panel .trail__next { background: none; color: var(--ivory); }
+  .panel--skills .trail--panel .trail__next:hover,
+  .panel--skills .trail--panel .trail__next:focus-visible { background: none; }
 
   .timelines { grid-template-columns: 1fr; }
   .timeline__list li { grid-template-columns: 1fr; }
@@ -1839,7 +2026,6 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
 }
 
 @media (max-width: 480px) {
-  .modules { grid-template-columns: 1fr; }
   .interests { grid-template-columns: 1fr; }
   .panel__inner { padding-left: 1.25rem; padding-right: 1.25rem; }
 }
