@@ -41,6 +41,25 @@
     return out;
   }
 
+  // Off the home panel the fixed notice turns into a section head: the index
+  // and the name of the panel replace the signature, the notice moves right.
+  const notice = document.querySelector('.notice');
+  const noticeIndex = document.querySelector('.notice__index');
+  const noticeLabel = document.querySelector('.notice__label');
+
+  function paintNotice(id) {
+    if (!notice || !noticeIndex || !noticeLabel) return;
+    const panel = document.getElementById(id);
+    const index = panel ? panel.dataset.index : '';
+    const label = panel ? panel.dataset.label : '';
+    const section = Boolean(index && label && id !== 'accueil');
+    notice.classList.toggle('notice--section', section);
+    if (section) {
+      noticeIndex.textContent = index;
+      noticeLabel.textContent = label;
+    }
+  }
+
   function setActive(id) {
     if (id === activeId) return;
     activeId = id;
@@ -51,6 +70,7 @@
       else item.removeAttribute('aria-current');
     });
     document.body.dataset.section = id;
+    paintNotice(id);
   }
 
   function refresh() {

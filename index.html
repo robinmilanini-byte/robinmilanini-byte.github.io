@@ -116,9 +116,10 @@
 
     <!-- Fixed notice: the section label on the right is rewritten while scrolling. -->
     <header class="notice">
-        <a class="notice__mark" href="#accueil" aria-label="Accueil, Robin Milanini"><span aria-hidden="true">&lt;RM/&gt;</span><span class="notice__name">Robin Milanini</span></a>
+        <a class="notice__mark" href="#accueil" aria-label="Accueil, Robin Milanini"><span class="notice__code" aria-hidden="true">&lt;RM/&gt;</span><span class="notice__name">Robin Milanini</span><span class="notice__section" aria-hidden="true"><span class="notice__index">01</span> <span class="notice__sep">/</span> <span class="notice__label">Les projets</span></span></a>
         <span class="notice__rule" aria-hidden="true"></span>
         <p class="notice__meta"><span class="notice__short">Notice RM-01</span><span class="notice__long">Notice RM-01 <span aria-hidden="true">/</span> Parcours de gauche à droite</span></p>
+        <span class="notice__plus" aria-hidden="true">+</span>
     </header>
 
     <main id="track" class="track">
@@ -195,78 +196,133 @@
         </section>
 
         <!-- ============================ 01 · PROJETS ============================ -->
-        <section id="projets" class="panel panel--yellow" aria-labelledby="projets-title">
+        <section id="projets" class="panel panel--ivory panel--projects" data-index="01" data-label="Les projets" aria-labelledby="projets-title">
             <div class="panel__inner">
-                <p class="mark"><span aria-hidden="true">01 //</span> Projets</p>
-                <p class="fig fig--right">5 PROJETS / ÉCOLE &amp; PERSONNEL</p>
+                <p class="mark"><img class="mark__brick" src="medias/pieces/brick-blue-2x2.svg" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">01 //</span> Projets</p>
 
                 <h2 id="projets-title" class="title">Projets choisis.</h2>
                 <p class="lede">Trois façons d’assembler du code, des interfaces et des systèmes.</p>
 
-                <div class="project-grid">
-                    <article class="project">
-                        <span class="project__index">/01</span>
-                        <img class="project__shot" src="medias/chocolatine.webp" width="1200" height="600" loading="lazy" decoding="async"
-                             alt="Aperçu du projet Chocolatine : calculatrice en ligne de commande et interface web">
-                        <h3 class="project__name">Chocolatine</h3>
-                        <p class="project__text">Calculatrice de précision arbitraire : une CLI en C, une interface React et une chaîne CI.</p>
-                        <p class="project__tags">C · TypeScript · React · CI</p>
-                        <a class="link" href="https://github.com/robinmilanini-byte/chocolatine" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                <div class="cards">
+                    <article class="card card--rose">
+                        <div class="card__top">
+                            <div class="card__band">
+                                <p class="card__fig">FIG. 01</p>
+                                <span class="card__dots" aria-hidden="true"></span>
+                            </div>
+                            <img class="card__shot" src="medias/chocolatine.webp" width="1200" height="600" loading="lazy" decoding="async"
+                                 alt="Aperçu du projet Chocolatine : calculatrice de précision arbitraire en ligne de commande">
+                        </div>
+                        <div class="card__body">
+                            <div class="card__head">
+                                <h3 class="card__name">Chocolatine</h3>
+                                <p class="card__index">/01</p>
+                            </div>
+                            <p class="card__text">Calculatrice de précision arbitraire&nbsp;: une CLI en C, une interface React et une chaîne CI.</p>
+                            <div class="card__foot">
+                                <p class="card__tags">C · TypeScript · React · CI</p>
+                                <a class="card__link" href="https://github.com/robinmilanini-byte/chocolatine" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="project">
-                        <span class="project__index">/02</span>
-                        <img class="project__shot" src="medias/popeye.webp" width="1200" height="600" loading="lazy" decoding="async"
-                             alt="Aperçu du projet Popeye : page de vote et résultats d’un sondage en direct">
-                        <h3 class="project__name">Popeye</h3>
-                        <p class="project__text">Deux interfaces pour un même sondage : le vote d’un côté, les résultats en direct de l’autre.</p>
-                        <p class="project__tags">Redis · PostgreSQL · Docker</p>
-                        <a class="link" href="https://github.com/robinmilanini-byte/popeye" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <article class="card card--jaune">
+                        <div class="card__top">
+                            <div class="card__band">
+                                <p class="card__fig">FIG. 02</p>
+                                <span class="card__dots" aria-hidden="true"></span>
+                            </div>
+                            <img class="card__shot" src="medias/popeye.webp" width="1200" height="600" loading="lazy" decoding="async"
+                                 alt="Aperçu du projet Popeye : histogramme des résultats d’un sondage en direct">
+                        </div>
+                        <div class="card__body">
+                            <div class="card__head">
+                                <h3 class="card__name">Popeye</h3>
+                                <p class="card__index">/02</p>
+                            </div>
+                            <p class="card__text">Deux interfaces pour un même sondage&nbsp;: le vote d’un côté, les résultats en direct de l’autre.</p>
+                            <div class="card__foot">
+                                <p class="card__tags">Redis · PostgreSQL · Docker</p>
+                                <a class="card__link" href="https://github.com/robinmilanini-byte/popeye" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="project">
-                        <span class="project__index">/03</span>
-                        <img class="project__shot" src="medias/epifight.webp" width="1600" height="720" loading="lazy" decoding="async"
-                             alt="Capture du jeu EpiFight : deux divinités en pixel art s’affrontent">
-                        <h3 class="project__name">EpiFight</h3>
-                        <p class="project__text">Jeu de combat 2D en pixel art. Deux dieux de l’Olympe s’affrontent sur un même clavier.</p>
-                        <p class="project__tags">Java · LibGDX · Pixel art</p>
-                        <a class="link" href="https://github.com/robinmilanini-byte/EpiFight" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <article class="card card--pervenche">
+                        <div class="card__top">
+                            <div class="card__band">
+                                <p class="card__fig">FIG. 03</p>
+                                <span class="card__dots" aria-hidden="true"></span>
+                            </div>
+                            <img class="card__shot" src="medias/epifight.webp" width="1600" height="720" loading="lazy" decoding="async"
+                                 alt="Capture du jeu EpiFight : deux divinités en pixel art s’affrontent">
+                        </div>
+                        <div class="card__body">
+                            <div class="card__head">
+                                <h3 class="card__name">EpiFight</h3>
+                                <p class="card__index">/03</p>
+                            </div>
+                            <p class="card__text">Jeu de combat 2D en pixel art. Deux dieux de l’Olympe s’affrontent sur un même clavier.</p>
+                            <div class="card__foot">
+                                <p class="card__tags">Java · LibGDX · Pixel art</p>
+                                <a class="card__link" href="https://github.com/robinmilanini-byte/EpiFight" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
                     </article>
                 </div>
 
-                <div class="project-row">
-                    <article class="project project--wide">
-                        <span class="project__index">FIG. 04</span>
-                        <img class="project__shot" src="medias/thumbs/k-you.webp" width="800" height="500" loading="lazy" decoding="async"
+                <div class="cards cards--wide">
+                    <article class="card card--wide">
+                        <div class="card__band card__band--wide">
+                            <p class="card__fig">FIG. 04</p>
+                            <span class="card__dots" aria-hidden="true"></span>
+                        </div>
+                        <img class="card__thumb" src="medias/thumbs/k-you.webp" width="800" height="500" loading="lazy" decoding="async"
                              alt="Aperçu du projet K-YOU : liste d’offres d’emploi">
-                        <div>
-                            <h3 class="project__name">K-YOU</h3>
-                            <p class="project__text">Plateforme d’offres d’emploi avec espace d’administration.</p>
-                            <p class="project__tags">Node.js · Express · PostgreSQL</p>
-                            <a class="link" href="https://github.com/robinmilanini-byte/K-YOU" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                        <div class="card__body">
+                            <h3 class="card__name">K-YOU</h3>
+                            <p class="card__text">Plateforme d’offres d’emploi avec espace d’administration.</p>
+                            <p class="card__stack">Node.js · Express · PostgreSQL</p>
+                            <a class="card__link" href="https://github.com/robinmilanini-byte/K-YOU" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </article>
 
-                    <article class="project project--wide">
-                        <span class="project__index">FIG. 05</span>
-                        <img class="project__shot" src="medias/thumbs/portfolio.webp" width="800" height="500" loading="lazy" decoding="async"
-                             alt="Aperçu du portfolio : nom et portrait sur fond jaune">
-                        <div>
-                            <h3 class="project__name">Portfolio [RM]</h3>
-                            <p class="project__text">Ce site, développé à la main, sans framework.</p>
-                            <p class="project__tags">HTML · CSS · JavaScript</p>
-                            <a class="link" href="https://github.com/robinmilanini-byte/robinmilanini-byte.github.io" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <article class="card card--wide">
+                        <div class="card__band card__band--wide">
+                            <p class="card__fig">FIG. 05</p>
+                            <span class="card__dots" aria-hidden="true"></span>
+                        </div>
+                        <img class="card__thumb" src="medias/thumbs/portfolio.webp" width="800" height="500" loading="lazy" decoding="async"
+                             alt="Aperçu du portfolio : nom et portrait de Robin Milanini">
+                        <div class="card__body">
+                            <h3 class="card__name">Portfolio [RM]</h3>
+                            <p class="card__text">Ce site, développé à la main, sans framework.</p>
+                            <p class="card__stack">HTML · CSS · JavaScript</p>
+                            <a class="card__link" href="https://github.com/robinmilanini-byte/robinmilanini-byte.github.io" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </article>
                 </div>
 
-                <p class="panel__foot"><a class="link link--big" href="https://github.com/robinmilanini-byte" target="_blank" rel="noopener">Tous mes projets sur GitHub <span aria-hidden="true">↗</span></a></p>
+                <p class="panel__foot"><span class="panel__foot-note">05 Projets / École &amp; personnel</span><a class="foot-link" href="https://github.com/robinmilanini-byte" target="_blank" rel="noopener">Tous mes projets sur GitHub <span aria-hidden="true">↗</span></a></p>
+            </div>
+
+            <div class="trail trail--panel">
+                <p class="trail__notice" aria-hidden="true">Notice RM-01 <span>/</span> 01</p>
+                <div class="trail__path" aria-hidden="true">
+                    <span class="trail__start"></span>
+                    <span class="trail__line"></span>
+                    <svg class="trail__arrow" viewBox="0 0 15 12"><path d="M.7 6h12.6M8.6 1.3 13.6 6l-5 4.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="trail__line trail__line--2"></span>
+                    <svg class="trail__arrow" viewBox="0 0 15 12"><path d="M.7 6h12.6M8.6 1.3 13.6 6l-5 4.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="trail__line trail__line--3"></span>
+                </div>
+                <p class="trail__from"><span aria-hidden="true">01 //</span> Projets</p>
+                <a class="trail__next" href="#competences" aria-label="Section suivante : Compétences"><span class="trail__next-label" aria-hidden="true">02 / Compétences</span><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M.7 6h11.6M7.6 1.3 12.6 6l-5 4.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
         </section>
 
         <!-- ========================== 02 · COMPÉTENCES ========================== -->
-        <section id="competences" class="panel panel--ink" aria-labelledby="competences-title">
+        <section id="competences" class="panel panel--ink" data-index="02" data-label="Les compétences" aria-labelledby="competences-title">
             <div class="panel__inner">
                 <p class="mark"><span aria-hidden="true">02 //</span> Compétences</p>
                 <p class="fig fig--right">6 MODULES</p>
@@ -340,7 +396,7 @@
         </section>
 
         <!-- =========================== 03 · PARCOURS =========================== -->
-        <section id="parcours" class="panel panel--ivory" aria-labelledby="parcours-title">
+        <section id="parcours" class="panel panel--ivory" data-index="03" data-label="Le parcours" aria-labelledby="parcours-title">
             <div class="panel__inner">
                 <p class="mark"><span aria-hidden="true">03 //</span> Parcours</p>
                 <p class="fig fig--right">FORMATION &amp; EXPÉRIENCES / DEPUIS 2014</p>
@@ -424,7 +480,7 @@
         </section>
 
         <!-- =========================== 04 · À PROPOS =========================== -->
-        <section id="apropos" class="panel panel--ivory" aria-labelledby="apropos-title">
+        <section id="apropos" class="panel panel--ivory" data-index="04" data-label="Les centres d'intérêt" aria-labelledby="apropos-title">
             <div class="panel__inner">
                 <p class="mark"><span aria-hidden="true">04 //</span> À propos</p>
                 <p class="fig fig--right">5 CENTRES D’INTÉRÊT</p>
@@ -465,7 +521,7 @@
         </section>
 
         <!-- ============================ 05 · CONTACT ============================ -->
-        <section id="contact" class="panel panel--blue" aria-labelledby="contact-title">
+        <section id="contact" class="panel panel--blue" data-index="05" data-label="Me contacter" aria-labelledby="contact-title">
             <div class="panel__inner">
                 <img class="piece piece--blue-soft" src="medias/pieces/brick-blue-3x2.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
 

@@ -55,6 +55,14 @@
 
   --step: 11px;          /* mono label size */
   --gutter: clamp(1.5rem, 4vw, 4rem);
+  /* the maquette keeps a 137 px margin on a 1440 panel (9.5 %), whatever the
+     viewport */
+  --pad: clamp(1.5rem, 9.5vw, 9.5%);
+  --card-grey: #58575D;
+  --card-pill: #F5F5F5;
+  --band-rose: #F3D6CD;
+  --band-jaune: #F7E4A0;
+  --band-pervenche: #DFE5FF;
   --rule: 1px;
   --radius: 2px;
 
@@ -156,8 +164,43 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .notice__short { display: none; }
 .notice__dot { opacity: .5; }
 
-body[data-section="contact"] .notice,
-body[data-section="competences"] .notice { color: var(--ivory); }
+/* off the home panel the notice turns into a section head: "01 / Les projets"
+   on the left, "Notice RM-01" on the right and a registration + at the end. */
+.notice__section { display: none; }
+.notice__plus { display: none; }
+.notice--section .notice__code,
+.notice--section .notice__name { display: none; }
+.notice--section .notice__section { display: inline; }
+.notice--section .notice__plus { display: inline; }
+.notice--section .notice__long { display: none; }
+.notice--section .notice__short { display: inline; }
+/* the section head reads as one printed line: index / name / notice */
+.notice--section { justify-content: flex-start; gap: .65rem; }
+.notice--section .notice__meta { gap: 0; }
+.notice--section .notice__meta::before {
+  content: "/";
+  margin-right: .35rem;
+  opacity: .8;
+}
+.notice--section .notice__plus {
+  margin-left: auto;
+  font-size: 17px;
+  line-height: 1;
+}
+.notice__sep { opacity: .55; margin: 0 .2rem; }
+
+/* the maquette tints the head with the panel underneath: blue on the ivory
+   panels, yellow on the ink one, ivory on the blue one */
+body[data-section="projets"] .notice,
+body[data-section="parcours"] .notice,
+body[data-section="apropos"] .notice { color: var(--blue); }
+body[data-section="competences"] .notice { color: var(--yellow); }
+body[data-section="contact"] .notice { color: var(--ivory); }
+/* the hairline reads lighter over the coloured heads of the maquette */
+body[data-section="projets"] .notice::after,
+body[data-section="parcours"] .notice::after,
+body[data-section="apropos"] .notice::after { opacity: .2; }
+body[data-section="competences"] .notice::after { opacity: .22; }
 
 /* ------------------------------------------------------------------ TRACK */
 .track {
@@ -185,16 +228,16 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .panel--ivory  { background: var(--ivory);  color: var(--ink); }
 .panel--blue   { background: var(--blue);   color: var(--ivory); }
 
-.panel + .panel { border-left: var(--rule) solid rgba(27, 27, 32, .9); }
-.panel--ink + .panel,
-.panel--ivory + .panel { border-left-color: var(--ink); }
+/* The maquette never rules the seam between two panels: the paper colour
+   changes and that is all. */
+.panel + .panel { border-left: 0; }
 
 .panel__inner {
   position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: clamp(3.4rem, 6.4vh, 4.4rem) var(--gutter) clamp(4.4rem, 9vh, 6rem);
+  padding: clamp(3.4rem, 7.4vh, 4.25rem) var(--pad) clamp(4.4rem, 9vh, 6rem);
   min-height: 0;
 }
 
@@ -646,7 +689,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   flex: 0 0 auto;
   width: 17px;
   height: 17px;
-  border: 2.5px solid var(--ink);
+  border: 2.5px solid currentColor;
   border-radius: 50%;
 }
 .trail__start::after {
@@ -657,7 +700,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   height: 6px;
   margin: auto;
   border-radius: 50%;
-  background: var(--ink);
+  background: currentColor;
 }
 .trail__line {
   flex: 1.44 1 0;
@@ -665,9 +708,10 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   margin: 0 .55rem;
   background: repeating-linear-gradient(
     to right,
-    rgba(27, 27, 32, .72) 0 4px,
+    currentColor 0 4px,
     transparent 4px 9px
   );
+  opacity: .72;
 }
 .trail__line--2 { flex-grow: 1; }
 .trail__line--3 { flex-grow: .84; }
@@ -767,75 +811,257 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .link span { transition: transform var(--fast) var(--ease); }
 .link:hover span, .link:focus-visible span { transform: translate(2px, -2px); }
 
-.link--big { font-size: 12px; padding-bottom: .2rem; border-bottom-color: currentColor; }
+/* --------------------------------------------------------------- PROJETS
+   Measured on the maquette (1440 x 920): three 376 px cards on an 18 px
+   gutter, each with a 42 px pastel band (FIG. + two window dots), a capture
+   inset by 13 px, then the white body. Two wide cards follow, then the note
+   and the GitHub link on one line. */
 
-/* --------------------------------------------------------------- PROJETS */
-.project-grid {
+.panel--projects .mark {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--blue);
+  font-size: 12px;
+  letter-spacing: .09em;
+  line-height: 1.15;
+}
+.panel--projects .mark span { opacity: 1; }
+.mark__brick { flex: 0 0 auto; width: 24px; height: auto; }
+
+.panel--projects .title {
+  margin-top: 1.5rem;
+  font-size: clamp(2.2rem, 3.95vw, 3.55rem);
+  line-height: .9;
+  letter-spacing: -.055em;
+}
+
+/* the intro sits on the right, aligned with the title's first lines */
+.panel--projects .lede {
+  position: absolute;
+  top: 12.9%;
+  right: var(--pad);
+  width: 18.2rem;
+  max-width: none;
+  margin: 0;
+  text-align: right;
+  color: var(--card-grey);
+  font-size: .96rem;
+  line-height: 1.38;
+  opacity: 1;
+}
+
+.cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(.9rem, 1.6vw, 1.5rem);
-  margin-top: clamp(.8rem, 1.8vh, 1.3rem);
+  gap: clamp(.8rem, 1.25vw, 1.15rem);
+  margin-top: clamp(1.1rem, 2.9vh, 1.75rem);
 }
 
-.project {
+.card {
   position: relative;
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  gap: .5rem;
-  padding-top: 1.3rem;
-  border-top: var(--rule) solid currentColor;
-}
-.project__index {
-  position: absolute;
-  top: .35rem;
-  right: 0;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
-  letter-spacing: .1em;
-  opacity: .55;
-}
-.project__shot {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 178px;
-  object-fit: cover;
+  background: #fff;
   border: var(--rule) solid var(--ink);
-  background: rgba(27, 27, 32, .06);
+  border-radius: 10px;
+  overflow: hidden;
 }
-.project__name {
-  font-size: clamp(1.15rem, 1.5vw, 1.5rem);
-  text-transform: uppercase;
-  letter-spacing: -.01em;
-}
-.project__text { font-size: .86rem; line-height: 1.42; opacity: .82; }
-.project__tags {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9.5px;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  opacity: .6;
-}
-.project .link { margin-top: .2rem; }
+.card--rose      { --band: var(--band-rose); }
+.card--jaune     { --band: var(--band-jaune); }
+.card--pervenche { --band: var(--band-pervenche); }
 
-.project-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.9rem, 1.6vw, 1.5rem);
-  margin-top: clamp(.6rem, 1.2vh, 1rem);
-}
-.project--wide {
+.card__top { padding: 0 13px 10px; background: var(--band); }
+
+.card__band {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  justify-content: space-between;
+  height: 42px;
+  padding-top: 13px;
 }
-.project--wide .project__shot {
-  flex: 0 0 30%;
-  width: 30%;
-  aspect-ratio: 8 / 5;
-  max-height: 86px;
+.card__fig {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
 }
-.project--wide > div { flex: 1; display: flex; flex-direction: column; gap: .3rem; }
-.project--wide .link { margin-top: .15rem; }
+.card__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+.card__dots::before,
+.card__dots::after {
+  content: "";
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.card__shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 351 / 184;
+  /* 184 px on the 920 px maquette: capping it in vh keeps the whole panel on
+     a short laptop screen */
+  max-height: 20vh;
+  object-fit: cover;
+  border-radius: 2px;
+  background: rgba(27, 27, 32, .06);
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 19px 16px 14px;
+}
+.card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.card__name {
+  font-size: clamp(1.35rem, 1.85vw, 1.66rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.card__index {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: var(--blue);
+}
+.card__text {
+  margin-top: .62rem;
+  color: var(--card-grey);
+  font-size: .96rem;
+  line-height: 1.33;
+}
+.card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: auto;
+  padding-top: .35rem;
+}
+.card__tags {
+  padding: .42rem .55rem;
+  border-radius: 6px;
+  background: var(--card-pill);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.card__stack {
+  margin-top: .45rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  color: var(--blue);
+  font-size: .96rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.card__link span { font-size: .9em; }
+.card__link:hover,
+.card__link:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
+
+/* two wide cards: capture on the left, text on the right, FIG. pinned top
+   right like a printed caption */
+.cards--wide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.9rem, 1.4vw, 1.3rem);
+  margin-top: clamp(1rem, 2.8vh, 1.65rem);
+}
+.card--wide {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  gap: 15px;
+  align-items: center;
+  padding: 12px;
+}
+.card__band--wide {
+  position: absolute;
+  top: 17px;
+  right: 14px;
+  left: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+}
+.card--wide .card__fig { color: var(--blue); }
+.card--wide .card__dots { display: none; }
+.card__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 172 / 108;
+  max-height: 11.8vh;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--ivory);
+}
+.card--wide .card__body { padding: 0 12px 0 0; }
+.card--wide .card__name { font-size: 1.48rem; }
+.card--wide .card__text { margin-top: .35rem; font-size: .78rem; }
+.card--wide .card__link { margin-top: .45rem; font-size: .95rem; }
+
+/* closing line: the project count on the left, the GitHub link on the right */
+.panel--projects .panel__inner {
+  padding-top: clamp(3.4rem, 8vh, 4.6rem);
+  padding-bottom: clamp(4.4rem, 16.3vh, 10rem);
+}
+
+.panel--projects .panel__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: auto;
+  padding-top: clamp(.6rem, 1.6vh, 1.15rem);
+}
+.panel__foot-note {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.foot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--blue);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.foot-link span { font-size: .92em; }
+.panel__foot-note { line-height: 1.2; }
+.foot-link { line-height: 1.18; }
+.foot-link:hover,
+.foot-link:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
+
+/* the trail of panels 01+: the rope is blue, the label sits under it */
+.trail--panel { top: 91.2%; color: var(--blue); }
+.trail--panel .trail__path { margin-top: .35rem; }
+.trail--panel .trail__from { margin-top: .6rem; }
+.trail--panel .trail__next { top: .5rem; background: var(--blue); color: #fff; }
+.trail--panel .trail__next:hover,
+.trail--panel .trail__next:focus-visible { background: var(--ink); }
 
 .panel__foot {
   margin-top: auto;
@@ -847,7 +1073,6 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   justify-content: space-between;
   gap: 2rem;
   flex-wrap: wrap;
-  border-top: var(--rule) solid currentColor;
 }
 
 /* ------------------------------------------------------------ COMPÉTENCES */
@@ -1238,6 +1463,28 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .hero__fig { font-size: 10px; }
 }
 
+/* Between 901 and 1250 px the three cards keep their row but lose their air:
+   the type tightens so the wide row and the footer still fit the panel. */
+@media (max-width: 1250px) and (min-width: 901px) {
+  .panel--projects .panel__inner { padding-top: 3.6rem; padding-bottom: 5.6rem; }
+  .panel--projects .title { margin-top: .9rem; font-size: clamp(1.9rem, 3.6vw, 3rem); }
+  .panel--projects .lede { top: 12.2%; width: 15rem; font-size: .84rem; }
+  .cards { margin-top: 1.1rem; }
+  .cards--wide { margin-top: 1rem; }
+  .card__band { height: 34px; padding-top: 10px; }
+  .card__body { padding: 14px 12px 12px; }
+  .card__name { font-size: 1.28rem; }
+  .card__text { margin-top: .45rem; font-size: .82rem; }
+  .card__tags { font-size: 8.5px; letter-spacing: .08em; padding: .35rem .45rem; }
+  .card__link { font-size: .84rem; }
+  .card__thumb { max-height: 9.4vh; }
+  .card--wide .card__name { font-size: 1.2rem; }
+  .card--wide .card__text { font-size: .74rem; }
+  .card--wide .card__link { font-size: .84rem; }
+  .panel__foot-note { font-size: 8.5px; letter-spacing: .1em; }
+  .foot-link { font-size: .9rem; }
+}
+
 /* Under 1050px the left column only has room for three lines of intro, so the
    type tightens a notch. */
 @media (max-width: 1050px) and (min-width: 901px) {
@@ -1258,6 +1505,9 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     width: 100%;
     height: auto;
     min-height: 100svh;
+    /* the hero bricks reach a few pixels past the right edge, and clipping
+       them here keeps the page from scrolling sideways on a 393 px phone */
+    overflow-x: clip;
   }
   .panel + .panel { border-left: 0; border-top: var(--rule) solid var(--ink); }
 
@@ -1274,6 +1524,7 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     border-bottom: var(--rule) solid rgba(27, 27, 32, .18);
   }
   body[data-section="competences"] .notice { background: var(--ink); border-bottom-color: rgba(249, 246, 238, .18); }
+  body[data-section="projets"] .notice { background: var(--ivory); }
   body[data-section="parcours"] .notice,
   body[data-section="apropos"] .notice { background: var(--ivory); }
   body[data-section="contact"] .notice { background: var(--blue); border-bottom-color: rgba(249, 246, 238, .22); }
@@ -1433,11 +1684,120 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .title { font-size: clamp(2.1rem, 10vw, 3rem); }
   .lede { font-size: .92rem; max-width: none; }
 
-  .project-grid { grid-template-columns: 1fr; gap: 1.4rem; }
-  .project-row { grid-template-columns: 1fr; }
-  .project--wide { grid-template-columns: 1fr; }
-  .project--wide .project__shot { grid-row: auto; }
-  .project--wide > div, .project--wide .link { grid-column: 1; }
+  /* Projets: the phone stacks the cards, fills the band with the strong
+     colour of the palette and turns the closing line into a blue button. */
+  .panel--projects .title { font-size: clamp(2.2rem, 11.5vw, 3.1rem); }
+  .panel--projects .lede {
+    position: static;
+    width: auto;
+    margin-top: .7rem;
+    text-align: left;
+  }
+
+  .cards, .cards--wide {
+    grid-template-columns: 1fr;
+    gap: .8rem;
+    margin-top: 1.35rem;
+  }
+  .card {
+    border-color: rgba(27, 27, 32, .16);
+    border-radius: 14px;
+  }
+  .card--rose      { --band: var(--blue); }
+  .card--jaune     { --band: var(--yellow); }
+  .card--pervenche,
+  .card--wide      { --band: var(--ink); }
+  .card__top { padding: 0; }
+  .card__band { height: 30px; padding: 8px 14px 0; }
+  .card__fig { font-size: 9.5px; }
+  /* the blue and ink bands carry light type on the phone */
+  .card--rose .card__top,
+  .card--rose .card__band { color: var(--ivory); }
+  .card__dots { margin-top: 0; }
+  /* the capture keeps its ratio inside an ink frame, as on the phone maquette */
+  .card__shot {
+    aspect-ratio: 338 / 174;
+    padding: 17px 0;
+    object-fit: contain;
+    border-radius: 0;
+    background: var(--ink);
+  }
+  /* the game capture has no margin on the maquette: it bleeds to the frame */
+  .card--pervenche .card__shot { padding: 0; object-fit: cover; }
+  .card__body { padding: 16px 14px 18px; }
+  .card__name { font-size: 1.5rem; }
+  .card__text { margin-top: .5rem; font-size: .85rem; line-height: 1.45; }
+  .card__foot { display: block; padding-top: 0; }
+  .card__tags {
+    display: inline-block;
+    margin-top: .8rem;
+    padding: 0;
+    background: none;
+    color: var(--blue);
+    font-size: 9.5px;
+    letter-spacing: .12em;
+  }
+  .card__link {
+    display: flex;
+    width: fit-content;
+    margin-top: 1.1rem;
+    padding: .7rem 1.15rem;
+    border: var(--rule) solid rgba(27, 27, 32, .16);
+    border-radius: 10px;
+    font-size: 1.02rem;
+  }
+  .card__link span { display: none; }
+  .card--wide {
+    grid-template-columns: 1fr;
+    gap: .9rem;
+    align-items: start;
+    padding: 0 0 22px;
+  }
+  .card__band--wide {
+    position: static;
+    height: 30px;
+    padding: 8px 14px 0;
+    background: var(--ink);
+    color: var(--ivory);
+  }
+  .card--wide .card__dots { display: inline-flex; }
+  .card--pervenche .card__top,
+  .card--pervenche .card__band { color: var(--ivory); }
+  .card__thumb {
+    width: 100%;
+    aspect-ratio: 338 / 174;
+    border-radius: 0;
+  }
+  .card--wide .card__body { padding: 0 18px; }
+  .card--wide .card__text { margin-top: .55rem; }
+  .card--wide .card__link { margin-top: 1.1rem; }
+
+  .panel--projects .panel__foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .55rem;
+    padding-top: 0;
+  }
+  .panel__foot-note { padding: .9rem 0 0; }
+  .foot-link {
+    justify-content: center;
+    padding: 1.05rem 1rem;
+    border-radius: 10px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 1.05rem;
+  }
+  /* the trail is the closing strip of the panel on the phone, so the footer
+     sits right above it */
+  .panel--projects .panel__inner { padding: 0; }
+  .trail--panel { border-top-color: rgba(27, 27, 32, .25); }
+  .trail--panel .trail__from { display: none; }
+  .trail--panel .trail__next {
+    background: none;
+    color: var(--blue);
+  }
+  .trail--panel .trail__next:hover,
+  .trail--panel .trail__next:focus-visible { background: none; }
 
   .modules { grid-template-columns: 1fr 1fr; }
   .module__text { font-size: .74rem; }
