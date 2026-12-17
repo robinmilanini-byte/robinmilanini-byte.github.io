@@ -106,16 +106,19 @@
   /* ------------------------------------------------------ pointer parallax */
   // The bricks and the two title lines lean against the cursor: a light lerp
   // keeps the move fluid without touching the frise scroll itself.
-  const hero = document.querySelector('.hero');
+  // The home stage and the closing panel both read the pointer: the same two
+  // variables drive the bricks of the two sections.
+  const pointerTargets = [document.querySelector('.hero'),
+    document.querySelector('.panel--contact .panel__inner')].filter(Boolean);
   let aimX = 0, aimY = 0, curX = 0, curY = 0, pointerFrame = null;
 
   function stepPointer() {
     curX += (aimX - curX) * 0.16;
     curY += (aimY - curY) * 0.16;
-    if (hero) {
-      hero.style.setProperty('--mx', curX.toFixed(3));
-      hero.style.setProperty('--my', curY.toFixed(3));
-    }
+    pointerTargets.forEach((el) => {
+      el.style.setProperty('--mx', curX.toFixed(3));
+      el.style.setProperty('--my', curY.toFixed(3));
+    });
     const moving = Math.abs(aimX - curX) > 0.001 || Math.abs(aimY - curY) > 0.001;
     pointerFrame = moving ? requestAnimationFrame(stepPointer) : null;
   }
