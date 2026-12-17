@@ -241,8 +241,12 @@ body[data-section="competences"] .notice::after { opacity: .22; }
   min-height: 0;
 }
 
-/* repère et légende de section */
+/* repère et légende de section : a plate whose stud count follows the panel
+   index (1x1 on projects, 1x2 on skills, ...) then the printed label */
 .mark {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
   font-family: 'IBM Plex Mono', monospace;
   font-size: var(--step);
   font-weight: 600;
@@ -250,6 +254,11 @@ body[data-section="competences"] .notice::after { opacity: .22; }
   text-transform: uppercase;
 }
 .mark span { opacity: .55; margin-right: .35rem; }
+.mark__brick {
+  flex: 0 0 auto;
+  height: auto;
+  margin-left: -.15rem;
+}
 
 .fig {
   font-family: 'IBM Plex Mono', monospace;
@@ -738,7 +747,7 @@ body[data-section="competences"] .notice::after { opacity: .22; }
 .trail__next {
   position: absolute;
   right: 2.7%;
-  top: 1.7rem;
+  top: calc(1.1rem - 8.5px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -818,19 +827,15 @@ body[data-section="competences"] .notice::after { opacity: .22; }
    and the GitHub link on one line. */
 
 .panel--projects .mark {
-  display: flex;
-  align-items: center;
-  gap: .7rem;
   color: var(--blue);
   font-size: 12px;
   letter-spacing: .09em;
   line-height: 1.15;
 }
 .panel--projects .mark span { opacity: 1; }
-.mark__brick { flex: 0 0 auto; width: 24px; height: auto; }
 
 .panel--projects .title {
-  margin-top: 1.5rem;
+  margin-top: .6rem;
   font-size: clamp(2.2rem, 3.95vw, 3.55rem);
   line-height: .9;
   letter-spacing: -.055em;
@@ -1022,7 +1027,7 @@ body[data-section="competences"] .notice::after { opacity: .22; }
 
 /* closing line: the project count on the left, the GitHub link on the right */
 .panel--projects .panel__inner {
-  padding-top: clamp(3.4rem, 8vh, 4.6rem);
+  padding-top: clamp(3.8rem, 9.2vh, 5.2rem);
   padding-bottom: clamp(4.4rem, 16.3vh, 10rem);
 }
 
@@ -1058,8 +1063,20 @@ body[data-section="competences"] .notice::after { opacity: .22; }
 /* the trail of panels 01+: the rope is blue, the label sits under it */
 .trail--panel { top: 91.2%; color: var(--blue); }
 .trail--panel .trail__path { margin-top: .35rem; }
+
+/* the rope of the previous panel dips down to the ring on the maquette: the
+   curve is drawn from the panel edge to the ring centre (48/58 of the box) */
+.trail__curve {
+  position: absolute;
+  left: 0;
+  top: calc(.35rem + 8.5px - 42px);
+  width: 5%;
+  height: 58px;
+  color: var(--blue);
+  overflow: visible;
+}
 .trail--panel .trail__from { margin-top: .6rem; }
-.trail--panel .trail__next { top: .5rem; background: var(--blue); color: #fff; }
+.trail--panel .trail__next { top: calc(.35rem - 8.5px); background: var(--blue); color: #fff; }
 .trail--panel .trail__next:hover,
 .trail--panel .trail__next:focus-visible { background: var(--ink); }
 
@@ -1265,15 +1282,6 @@ body[data-section="competences"] .notice::after { opacity: .22; }
 .contact__links { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-self: start; }
 
 /* Contact: the yellow 1x4 brick that marks the section, as on the frise. */
-.panel--blue .mark::before {
-  content: "";
-  display: inline-block;
-  width: 30px;
-  height: 13px;
-  margin-right: .6rem;
-  vertical-align: -1px;
-  background: url("medias/pieces/brick-yellow-1x4.svg") no-repeat center / contain;
-}
 
 .piece--blue-soft {
   position: absolute;
@@ -1792,6 +1800,8 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .panel--projects .panel__inner { padding: 0; }
   .trail--panel { border-top-color: rgba(27, 27, 32, .25); }
   .trail--panel .trail__from { display: none; }
+  /* the phone keeps the closing strip, not the printed rope */
+  .trail__curve { display: none; }
   .trail--panel .trail__next {
     background: none;
     color: var(--blue);
