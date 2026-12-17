@@ -119,9 +119,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   gap: 2rem;
   padding: 2.05rem 5% .95rem;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
-  letter-spacing: .06em;
+  letter-spacing: .05em;
   text-transform: uppercase;
   color: var(--ink);
   pointer-events: none;
@@ -153,6 +153,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   opacity: .55;
 }
 .notice__meta { opacity: .75; }
+.notice__short { display: none; }
 .notice__dot { opacity: .5; }
 
 body[data-section="contact"] .notice,
@@ -280,26 +281,30 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   top: 10.05%;
   z-index: 6;
   margin: 0;
-  padding: .34rem .72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.26rem;
+  padding: .36rem .64rem;
   border: var(--rule) solid var(--ink);
+  border-radius: 3px;
   background: var(--yellow);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 10.4px;
+  font-size: 10px;
   font-weight: 500;
-  letter-spacing: .1em;
+  letter-spacing: .09em;
   text-transform: uppercase;
 }
-.tag__code { color: var(--blue); font-weight: 600; }
-.tag::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: calc(100% + 1.4rem);
-  width: 43.7vw;
-  height: 1px;
-  background: var(--ink);
-  opacity: .35;
+/* the wordmark of the badge is set in the grotesque, lowercase, like the maquette */
+.tag__code {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--blue);
 }
+
 
 /* plate reference sitting at the top right, like on the maquette */
 .hero__fig {
@@ -308,20 +313,28 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   top: 10.85%;
   z-index: 6;
   margin: 0;
-  font-size: 10.4px;
-  opacity: .6;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .07em;
+  opacity: .8;
   text-align: right;
 }
-.hero__fig::after {
+
+
+/* the two mounting rules that flank "Je construis" */
+.hero::before,
+.hero::after {
   content: "";
   position: absolute;
-  right: 0;
-  top: calc(100% + 1.55rem);
-  width: 23.6vw;
+  top: 15%;
+  width: 23.6%;
   height: 1px;
   background: var(--ink);
   opacity: .35;
+  z-index: 5;
 }
+.hero::before { left: 9.5%; }
+.hero::after  { right: 9.5%; }
 
 /* stage: pieces + portrait. The portrait sits in front of the title (the
    "portrait en trois plans" of the maquette), the bricks behind everything. */
@@ -384,8 +397,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.05em;
-  color: transparent;
-  -webkit-text-stroke: 3px var(--ink);
+  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -404,17 +416,19 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   line-height: 1;
   letter-spacing: -.05em;
   color: transparent;
-  -webkit-text-stroke: 3px var(--ivory);
+  -webkit-text-stroke: 1.6px var(--ivory);
   white-space: nowrap;
   pointer-events: none;
-  -webkit-mask-image: url("medias/portrait.webp");
-  mask-image: url("medias/portrait.webp");
+  /* a plain rectangle over the portrait frame: the maquette switches the title
+     to outline as soon as it reaches the photo, not along its silhouette */
+  -webkit-mask-image: linear-gradient(#000, #000);
+  mask-image: linear-gradient(#000, #000);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  -webkit-mask-size: 48.9vh auto;
-  mask-size: 48.9vh auto;
-  -webkit-mask-position: 14.95vw -20.5vh;
-  mask-position: 14.95vw -20.5vh;
+  -webkit-mask-size: 48.9vh 56.2vh;
+  mask-size: 48.9vh 56.2vh;
+  -webkit-mask-position: 14.95vw -22.86vh;
+  mask-position: 14.95vw -22.86vh;
 }
 
 /* left column: intro, rhythm, actions */
@@ -456,15 +470,17 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .hero__plate {
   position: absolute;
   left: 38.1%;
-  top: 56.2%;
+  top: 57.9%;
   z-index: 6;
 }
 
 .plate {
   display: inline-block;
-  padding: .36em .5em;
+  padding: .17em .48em;
+  border-radius: 5px;
   background: var(--blue);
-  color: #fff;
+  color: var(--ivory);
+  line-height: 1.1;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
   font-size: clamp(.95rem, 2.5vw, 2.35rem);
@@ -504,7 +520,9 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   flex: 0 0 auto;
 }
 
-/* ------------------------------------------------------------------ TRAIL */
+/* ---------------------------------------------------------------- OUTILS */
+/* the black strip of the maquette: label on the left, six tools spread evenly
+   across the band, no scroll and no transparency */
 .tools {
   position: absolute;
   left: 5%;
@@ -513,49 +531,31 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   z-index: 7;
   display: flex;
   align-items: center;
-  gap: 1.2rem;
-  padding: 1.02rem 0;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: 1.14rem 4.1rem;
   background: var(--ink);
   color: var(--ivory);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
   overflow: hidden;
 }
 
 .tools__label {
-  position: relative;
-  z-index: 2;
   flex: 0 0 auto;
-  padding-left: 4.5rem;
-  padding-right: 2rem;
-  background: var(--ink);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  opacity: .8;
+  margin: 0;
+  color: var(--yellow);
+  letter-spacing: .02em;
 }
 
-.tools__track {
-  display: flex;
-  gap: 3.4rem;
-  white-space: nowrap;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  animation: marquee 34s linear infinite;
-  -webkit-mask-image: linear-gradient(to right, #000 0, #000 90%, transparent 99%);
-  mask-image: linear-gradient(to right, #000 0, #000 90%, transparent 99%);
-}
-.tools__track span::before { content: "+ "; opacity: .55; }
+.tools__item { flex: 0 0 auto; }
+.tools__item::before { content: "+"; margin-right: 1.15em; opacity: .55; }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
+/* ------------------------------------------------------------------ TRAIL */
 .trail {
   position: absolute;
   left: 0;
@@ -567,62 +567,83 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .trail__cue {
   margin-left: 5%;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 12.5px;
-  letter-spacing: .11em;
+  font-size: 12px;
+  letter-spacing: .09em;
   text-transform: uppercase;
 }
-.trail__cue span { margin-left: .5rem; }
+.trail__cue span { margin-left: .55rem; }
 
 .trail__path {
   display: flex;
   align-items: center;
-  margin: 1.15rem 5% 0;
+  margin: 1.1rem 0 0 5%;
 }
 .trail__start {
+  position: relative;
   flex: 0 0 auto;
-  width: 12px; height: 12px;
-  border: 2px solid var(--ink);
+  width: 17px;
+  height: 17px;
+  border: 2.5px solid var(--ink);
   border-radius: 50%;
 }
-.trail__line {
-  flex: 1;
-  height: 0;
-  margin: 0 .6rem;
-  border-top: 1.5px dotted rgba(27, 27, 32, .55);
+.trail__start::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 6px;
+  height: 6px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--ink);
 }
+.trail__line {
+  flex: 1.44 1 0;
+  height: 2px;
+  margin: 0 .55rem;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(27, 27, 32, .72) 0 4px,
+    transparent 4px 9px
+  );
+}
+.trail__line--2 { flex-grow: 1; }
+.trail__line--3 { flex-grow: .84; }
 .trail__arrow {
   flex: 0 0 auto;
-  font-size: 16px;
-  line-height: 1;
+  width: 15px;
+  height: 12px;
   align-self: center;
-  transform: translateY(-.08em);
   opacity: .85;
 }
 
 .trail__from {
-  margin: .55rem 0 0 5%;
+  margin: .5rem 0 0 5%;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 12.5px;
-  letter-spacing: .11em;
+  font-size: 12px;
+  letter-spacing: .06em;
+  word-spacing: .55em;
   text-transform: uppercase;
-  opacity: .75;
 }
+
+.trail__notice { display: none; }
+.trail__next-label { display: none; }
 
 .trail__next {
   position: absolute;
-  right: 5%;
-  top: 2.1rem;
+  right: 2.7%;
+  top: 1.7rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: var(--ink);
   color: var(--ivory);
-  font-size: 15px;
+  font-size: 14px;
   transition: transform var(--fast) var(--ease), background-color var(--fast) linear;
 }
+.trail__next svg { width: 13px; height: 11px; }
 .trail__next:hover, .trail__next:focus-visible { background: var(--blue); transform: translateX(3px); }
 
 /* the aligned rule of the header is drawn by .notice::after */
@@ -1051,63 +1072,71 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 }
 
 /* -------------------------------------------------------- MENU PROGRESSION */
+/* Six marks, no menu chrome: the current step is a capsule carrying its name,
+   the others are plain dots (7 px target zone, 44 px interaction area). */
 .progress {
   position: fixed;
   left: 50%;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(4.5px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 60;
   display: flex;
   align-items: center;
-  gap: .25rem;
-  padding: .35rem .5rem;
-  border-radius: 999px;
+  gap: 0;
 }
-body[data-section="contact"] .progress,
-body[data-section="competences"] .progress { color: var(--ivory); }
 
 .progress__item {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .4rem;
-  min-width: 44px;
+  width: 44px;
   min-height: 44px;
-  padding: 0 .4rem;
-  color: inherit;
+  color: var(--ink);
 }
+.progress__item:focus-visible { outline-offset: 2px; }
+
 .progress__dot {
-  width: 7px; height: 7px;
+  width: 6px; height: 6px;
   border-radius: 50%;
   background: currentColor;
   opacity: .45;
   transition: opacity var(--capsule) linear, background-color var(--capsule) linear;
 }
-.progress__item:hover .progress__dot { opacity: .85; }
+.progress__item:hover .progress__dot { opacity: .8; }
 
 .progress__label {
+  display: inline-block;
   max-width: 0;
   overflow: hidden;
   white-space: nowrap;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--yellow);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: .04em;
+  text-transform: none;
   opacity: 0;
-  transition: max-width var(--capsule) var(--ease), opacity var(--capsule) linear;
+  transition: max-width var(--capsule) var(--ease), opacity var(--capsule) linear,
+              padding var(--capsule) var(--ease);
 }
 
-.progress__item.is-active {
-  background: rgba(27, 27, 32, .9);
-  color: var(--ivory);
-  border-radius: 999px;
-  padding: 0 .8rem;
-}
-body[data-section="contact"] .progress__item.is-active,
-body[data-section="competences"] .progress__item.is-active { background: var(--ivory); color: var(--ink); }
+.progress__item.is-active { width: auto; }
 .progress__item.is-active .progress__dot { opacity: 0; width: 0; }
-.progress__item.is-active .progress__label { max-width: 12rem; opacity: 1; }
+.progress__item.is-active .progress__label {
+  max-width: 14rem;
+  padding: .32rem .45rem;
+  opacity: 1;
+}
+
+/* on the dark panels the pair inverts: yellow capsule, ink label, ivory dots */
+body[data-section="contact"] .progress__item,
+body[data-section="competences"] .progress__item { color: var(--ivory); }
+body[data-section="contact"] .progress__label,
+body[data-section="competences"] .progress__label { background: var(--yellow); color: var(--ink); }
 
 /* ================================================================ MOBILE */
 /* Between the phone column and the 1440 maquette the absolute hero needs help:
@@ -1118,8 +1147,8 @@ body[data-section="competences"] .progress__item.is-active { background: var(--i
   .hero__title-main,
   .hero__title-overlay { top: 39.5%; font-size: clamp(3.4rem, 9.6vw, 11rem); }
   .hero__title-overlay {
-    -webkit-mask-size: 41.76vh auto;
-    mask-size: 41.76vh auto;
+    -webkit-mask-size: 41.76vh 48vh;
+    mask-size: 41.76vh 48vh;
     -webkit-mask-position: 13.95vw -24vh;
     mask-position: 13.95vw -24vh;
   }
@@ -1198,26 +1227,30 @@ body[data-section="competences"] .progress__item.is-active { background: var(--i
     padding: 0;
     border: 0;
     background: none;
-    font-size: 11px;
+    gap: .5rem;
+    font-size: 10px;
   }
   .tag::after { display: none; }
 
   .hero__fig,
   .hero__title-overlay { display: none; }
-  .hero__title { position: static; inset: auto; order: 2; margin: 1.1rem 0 0; }
+  /* the mounting rules only exist on the wide layout */
+  .hero::before, .hero::after { display: none; }
+  .hero__title { position: static; inset: auto; order: 2; margin: .8rem 0 0; }
   .hero__title-top {
     position: static;
-    font-size: clamp(2rem, 10.5vw, 3rem);
-    line-height: 1.05;
+    font-size: clamp(1.75rem, 12.6vw, 3.5rem);
+    line-height: 1.06;
+    letter-spacing: -.035em;
   }
   .hero__title-main {
     position: static;
     margin-left: 0;
-    font-size: clamp(2.6rem, 13vw, 4.2rem);
-    line-height: 1.05;
+    font-size: clamp(1.75rem, 12.2vw, 3.4rem);
+    line-height: 1.06;
     color: var(--ink);
     -webkit-text-stroke-width: 0;
-    letter-spacing: -.055em;
+    letter-spacing: -.05em;
   }
   .hero__title-main::after { display: none; }
 
@@ -1226,7 +1259,7 @@ body[data-section="competences"] .progress__item.is-active { background: var(--i
     inset: auto;
     order: 3;
     height: auto;
-    margin: 1.5rem 0 0;
+    margin: 1.1rem 0 0;
   }
   .hero__portrait {
     position: relative;
@@ -1235,52 +1268,91 @@ body[data-section="competences"] .progress__item.is-active { background: var(--i
     top: auto;
     bottom: auto;
     height: auto;
-    width: min(74%, 320px);
+    width: min(78%, 300px);
+    /* the phone frame of the maquette crops the portrait into a wide band */
+    aspect-ratio: 1.25;
+    object-fit: cover;
+    object-position: 50% 20%;
     margin: 0 auto;
   }
   .piece { position: absolute; }
-  .piece--blue-left     { top: 5%;  left: -5%;  width: 19vw; filter: blur(2px); }
-  .piece--blue-shoulder { top: 33%; left: 1%;   width: 14vw; filter: blur(2px); }
-  .piece--ivory-top     { top: 1%;  right: 25%; width: 11vw; }
-  .piece--yellow-top    { top: 0;   right: -4%; width: 19vw; }
-  .piece--blue-end      { top: 50%; right: -2%; width: 15vw; }
-  .piece--coral-right   { top: 63%; right: -8%; width: 26vw; filter: blur(4px); }
-  .piece--blue-floor    { top: 79%; left: -3%;  width: 24vw; filter: blur(5px); }
+  .piece--blue-left     { top: 10%; left: 8%;    width: 22vw; filter: blur(2px); }
+  .piece--blue-shoulder { top: 38%; left: 22%;   width: 10vw; filter: blur(1.5px); }
+  .piece--ivory-top     { top: 3%;  right: 28%;  width: 8vw; }
+  .piece--yellow-top    { top: 2%;  right: 2%;   width: 23vw; }
+  .piece--blue-end      { top: 44%; right: 4%;   width: 19vw; }
+  .piece--coral-right   { top: 62%; right: -2%;  width: 18vw; filter: blur(3px); }
+  .piece--blue-floor    { top: 82%; left: 6%;    width: 19vw; filter: blur(4px); }
 
-  .hero__plate { position: static; order: 4; align-self: center; margin: -2.1rem 0 0; }
-  .plate { font-size: 1rem; padding: .55rem .95rem; }
+  .hero__plate { position: static; order: 4; align-self: center; margin: -2.8rem 0 0; }
+  .plate { font-size: 1rem; padding: .45rem .85rem; }
 
   .tools {
     position: static;
     order: 5;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .5rem;
-    margin: 1.7rem calc(-1 * var(--gutter)) 0;
-    padding: .85rem var(--gutter) .95rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: baseline;
+    column-gap: .38rem;
+    row-gap: .72rem;
+    margin: .5rem 0 0;
+    padding: .62rem .82rem .85rem;
+    font-size: 9px;
+    letter-spacing: .03em;
+    overflow: visible;
   }
-  .tools__label { padding: 0; }
-  .tools__track span::before { content: "· "; }
-  .tools__track {
-    font-size: 9.5px;
-    gap: 2.6rem;
-    animation: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
+  .tools__label { flex: 0 0 100%; }
+  .tools__item { flex: 0 0 auto; }
+  .tools__item::before { content: none; }
+  .tools__item:not(:last-child)::after { content: " ·"; opacity: .75; }
 
-  .hero__intro { position: static; order: 6; max-width: none; margin-top: 1.5rem; font-size: .92rem; }
-  .hero__facts { position: static; order: 7; max-width: none; margin-top: .9rem; font-size: 9.5px; }
-  .hero__status { position: static; order: 8; margin-top: 1.1rem; font-size: 9.5px; }
-  .hero__actions { position: static; order: 9; margin-top: 1.1rem; }
+  .hero__intro { position: static; order: 6; max-width: none; margin-top: .7rem; font-size: .95rem; line-height: 1.4; }
+  .hero__facts { display: none; }
+  .hero__status { position: static; order: 8; margin-top: 1rem; font-size: 9.5px; }
+  .hero__status .dot { display: none; }
+  .hero__actions { position: static; order: 9; margin-top: .85rem; }
+  /* the maquette fills the resume button in ink on the phone */
+  .hero__actions .btn--outline {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ivory);
+  }
+  .hero__actions .btn--ghost { display: none; }
   /* the fixed notice already carries the name on mobile */
   .hero__name { display: none; }
 
-  .trail { position: relative; top: auto; left: auto; right: auto; order: 11; margin-top: auto; padding-top: 2.6rem; }
-  .trail__cue { margin-left: 0; }
-  .trail__path { margin-left: 0; margin-right: 0; }
-  .trail__from { margin-left: 0; }
-  .trail__next { top: .1rem; right: 0; }
+  /* the trail becomes the closing strip of the maquette: notice / step on the
+     left, next section on the right, above the fixed marks */
+  .trail {
+    position: relative;
+    top: auto; left: auto; right: auto;
+    order: 11;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.4rem;
+    padding-top: .9rem;
+    border-top: var(--rule) solid rgba(27, 27, 32, .25);
+  }
+  .trail__cue, .trail__path, .trail__from { display: none; }
+  .trail__notice { display: block; font-size: 10.5px; letter-spacing: .06em; }
+  .notice__short { display: inline; }
+  .notice__long { display: none; }
+  .trail__notice span { padding: 0 .3em; }
+  .trail__next-label { display: inline; letter-spacing: .06em; text-transform: uppercase; }
+  .trail__next {
+    position: static;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font-size: 10.5px;
+    gap: .45rem;
+  }
+  .trail__next:hover, .trail__next:focus-visible { background: none; transform: none; }
+  .trail__next svg { width: 11px; height: 11px; transform: rotate(90deg); }
 
   .title { font-size: clamp(2.1rem, 10vw, 3rem); }
   .lede { font-size: .92rem; max-width: none; }
@@ -1315,9 +1387,7 @@ body[data-section="competences"] .progress__item.is-active { background: var(--i
   .form__row { grid-template-columns: 1fr; }
   .piece--blue-soft { display: none; }
 
-  .progress { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); gap: 0; padding: .25rem .35rem; }
-  .progress__item { min-width: 40px; min-height: 40px; }
-  .progress__item.is-active { padding: 0 .7rem; }
+  .progress { bottom: calc(13px + env(safe-area-inset-bottom, 0px)); }
 }
 
 @media (max-width: 480px) {
@@ -1335,7 +1405,6 @@ body[data-section="competences"] .progress__item.is-active { background: var(--i
     scroll-behavior: auto !important;
   }
   .piece { transform: none !important; }
-  .tools__track { animation: none; }
 }
 
 /* ============================================================ PAGES ANNEXES

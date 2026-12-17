@@ -118,7 +118,7 @@
     <header class="notice">
         <a class="notice__mark" href="#accueil" aria-label="Accueil, Robin Milanini"><span aria-hidden="true">&lt;RM/&gt;</span><span class="notice__name">Robin Milanini</span></a>
         <span class="notice__rule" aria-hidden="true"></span>
-        <p class="notice__meta"><span class="notice__rule notice__rule--left" aria-hidden="true"></span><span id="notice-step">00 / DÉPART</span><span class="notice__tail"><span class="notice__dot" aria-hidden="true">·</span> NOTICE RM-01</span></p>
+        <p class="notice__meta"><span class="notice__short">Notice RM-01</span><span class="notice__long">Notice RM-01 <span aria-hidden="true">/</span> Parcours de gauche à droite</span></p>
     </header>
 
     <main id="track" class="track">
@@ -173,9 +173,12 @@
 
             <div class="tools">
                 <p class="tools__label">Dans ma boîte à outils</p>
-                <div class="tools__track" aria-hidden="true">
-                    <span>Java</span><span>Python</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span><span>Linux</span><span>Bash</span><span>JavaScript</span><span>Git</span><span>GitHub Actions</span><span>Redis</span><span>nftables</span>
-                </div>
+                <span class="tools__item">Java</span>
+                <span class="tools__item">Python</span>
+                <span class="tools__item">Node.js</span>
+                <span class="tools__item">PostgreSQL</span>
+                <span class="tools__item">Docker</span>
+                <span class="tools__item">Linux</span>
             </div>
 
             <div class="trail">
@@ -183,13 +186,14 @@
                 <div class="trail__path" aria-hidden="true">
                     <span class="trail__start"></span>
                     <span class="trail__line"></span>
-                    <span class="trail__arrow">→</span>
+                    <svg class="trail__arrow" viewBox="0 0 15 12" aria-hidden="true"><path d="M.7 6h12.6M8.6 1.3 13.6 6l-5 4.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     <span class="trail__line trail__line--2"></span>
-                    <span class="trail__arrow">→</span>
+                    <svg class="trail__arrow" viewBox="0 0 15 12" aria-hidden="true"><path d="M.7 6h12.6M8.6 1.3 13.6 6l-5 4.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     <span class="trail__line trail__line--3"></span>
                 </div>
                 <p class="trail__from"><span aria-hidden="true">00 //</span> Départ</p>
-                <a class="trail__next" href="#projets" aria-label="Section suivante : Projets"><span aria-hidden="true">→</span></a>
+                <p class="trail__notice" aria-hidden="true">Notice RM-01 <span>/</span> 00</p>
+                <a class="trail__next" href="#projets" aria-label="Section suivante : Projets"><span class="trail__next-label" aria-hidden="true">01 / Projets</span><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M.7 6h11.6M7.6 1.3 12.6 6l-5 4.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
         </section>
 

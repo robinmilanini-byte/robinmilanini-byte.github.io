@@ -8,7 +8,6 @@
 
   const track = document.getElementById('track');
   const stage = document.querySelector('.hero__stage');
-  const noticeStep = document.getElementById('notice-step');
   const panels = Array.from(document.querySelectorAll('.panel'));
   const items = Array.from(document.querySelectorAll('.progress__item'));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,15 +24,6 @@
   /* --------------------------------------------------------- section state */
   // The wide header has room for the full wording; the narrow one keeps a
   // short label so the notice stays on a single line.
-  const labels = {
-    accueil: ['00 / DÉPART', '00 / DÉPART'],
-    projets: ['01 / LES PROJETS', '01 / PROJETS'],
-    competences: ['02 / LES COMPÉTENCES', '02 / COMPÉTENCES'],
-    parcours: ['03 / LE PARCOURS', '03 / PARCOURS'],
-    apropos: ['04 / LES CENTRES D’INTÉRÊT', '04 / INTÉRÊTS'],
-    contact: ['05 / CONTACT', '05 / CONTACT'],
-  };
-
   let activeId = 'accueil';
 
   function visibleRatio() {
@@ -60,16 +50,7 @@
       if (on) item.setAttribute('aria-current', 'true');
       else item.removeAttribute('aria-current');
     });
-    const label = labels[id];
-    if (noticeStep) noticeStep.textContent = label ? label[isWide() ? 0 : 1] : '';
     document.body.dataset.section = id;
-  }
-
-  // Keeps the notice wording in sync with the current breakpoint.
-  function syncLabel() {
-    if (!noticeStep) return;
-    const label = labels[activeId];
-    if (label) noticeStep.textContent = label[isWide() ? 0 : 1];
   }
 
   function refresh() {
@@ -202,15 +183,9 @@
 
   window.addEventListener('scroll', () => { if (!isWide()) refresh(); }, { passive: true });
 
-  window.addEventListener('resize', () => { syncLabel(); refresh(); paintParallax(); });
+  window.addEventListener('resize', () => { refresh(); paintParallax(); });
 
   if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', paintParallax);
-
-  /* -------------------------------------------------------- marquee banner */
-  const marquee = document.querySelector('.tools__track');
-  if (marquee) {
-    marquee.innerHTML += marquee.innerHTML;   // two copies => seamless -50% loop
-  }
 
   /* ------------------------------------------------------------- the form */
   const form = document.querySelector('.form');
@@ -277,7 +252,6 @@
   }
 
   /* ---------------------------------------------------------------- boot */
-  syncLabel();
   document.body.dataset.section = 'accueil';
   refresh();
   paintParallax();
