@@ -593,26 +593,36 @@
             </div>
         </section>
         <!-- ============================ 05 · CONTACT ============================ -->
-        <section id="contact" class="panel panel--blue" data-index="05" data-label="Me contacter" aria-labelledby="contact-title">
+        <section id="contact" class="panel panel--blue panel--contact" data-index="" data-label="Fin du parcours" data-notice="RM-01" aria-labelledby="contact-title">
             <div class="panel__inner">
-                <img class="piece piece--blue-soft" src="medias/pieces/brick-blue-3x2.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <!-- pale bricks and registration marks, decorative -->
+                <img class="tile tile--a" src="medias/pieces/brick-ivory-2x2.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <img class="tile tile--b" src="medias/pieces/brick-ivory-2x2.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <img class="tile tile--c" src="medias/pieces/brick-ivory-2x2.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <img class="tile tile--d" src="medias/pieces/brick-ivory-2x2.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <span class="cross cross--contact-1" aria-hidden="true">+</span>
+                <span class="cross cross--contact-2" aria-hidden="true">+</span>
+                <span class="cross cross--contact-3" aria-hidden="true">+</span>
+                <span class="cross cross--contact-4" aria-hidden="true">+</span>
 
                 <p class="mark"><img class="mark__brick" src="medias/pieces/plaque-1x5.svg" width="81" height="33" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">05 //</span> Contact</p>
-                <p class="fig fig--right">FIN DU CHEMIN</p>
 
-                <h2 id="contact-title" class="title">On construit quoi ensemble ?</h2>
+                <h2 id="contact-title" class="title">On construit quoi ensemble&nbsp;?</h2>
                 <p class="lede">Je cherche une alternance en systèmes, réseaux, DevOps ou cybersécurité.</p>
 
-                <p class="contact__badge">Janvier 2027 · Strasbourg</p>
+                <p class="contact__badge"><span class="contact__badge-icon" aria-hidden="true"></span>Janvier 2027 · Strasbourg</p>
 
                 <ul class="contact__links">
                     <li><a class="link" href="medias/CV_Robin_Milanini_informatique.pdf" download>Télécharger le CV <span aria-hidden="true">↗</span></a></li>
-                    <li><a class="link" href="https://www.linkedin.com/in/robin-milanini-22b701175/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+                    <li><a class="link" href="https://www.linkedin.com/in/robin-milanini-22b701175/" target="_blank" rel="noopener">Linkedin <span aria-hidden="true">↗</span></a></li>
                     <li><a class="link" href="https://github.com/robinmilanini-byte" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
                 </ul>
 
                 <form class="form" action="https://formspree.io/f/meaazvnv" method="post">
-                    <h3 class="form__title">Écris-moi.</h3>
+                    <div class="form__head">
+                        <h3 class="form__title">Écris-moi.</h3>
+                        <span class="form__icon" aria-hidden="true"></span>
+                    </div>
 
                     <!-- Honeypot: invisible to visitors, filled by bots, dropped by Formspree. -->
                     <p class="honeypot"><label for="company">Société</label><input type="text" id="company" name="_gotcha" tabindex="-1" autocomplete="off"></p>
@@ -651,10 +661,25 @@
                 </form>
 
                 <footer class="footer">
-                    <p>© 2026 Robin Milanini</p>
+                    <p class="footer__copy">© 2026 Robin Milanini</p>
                     <p><a class="link" href="mentions-legales.html">Mentions légales <span aria-hidden="true">↗</span></a></p>
-                    <p>Construit brique par brique <span aria-hidden="true">&lt;/portfolio&gt;</span></p>
+                    <p class="footer__built">Construit brique par brique <span aria-hidden="true">&lt;/portfolio&gt;</span></p>
                 </footer>
+            </div>
+
+            <div class="trail trail--panel">
+                <p class="trail__notice" aria-hidden="true">Notice RM-01 <span>/</span> 05</p>
+                <svg class="trail__curve" viewBox="0 0 72 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C26 16 30 42 72 42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+                <div class="trail__path" aria-hidden="true">
+                    <span class="trail__start"></span>
+                    <span class="trail__line"></span>
+                    <svg class="trail__arrow" viewBox="0 0 15 12"><path d="M.7 6h12.6M8.6 1.3 13.6 6l-5 4.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="trail__line trail__line--2"></span>
+                    <svg class="trail__arrow" viewBox="0 0 15 12"><path d="M.7 6h12.6M8.6 1.3 13.6 6l-5 4.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="trail__line trail__line--3"></span>
+                </div>
+                <p class="trail__from"><span aria-hidden="true">05 //</span> Contact</p>
+                <a class="trail__next" href="#accueil" aria-label="Fin du parcours, revenir à l’accueil"><span class="trail__next-label" aria-hidden="true">Fin du chemin</span><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M.7 6h11.6M7.6 1.3 12.6 6l-5 4.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
         </section>
     </main>

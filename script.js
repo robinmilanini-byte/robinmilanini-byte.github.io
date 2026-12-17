@@ -46,17 +46,23 @@
   const notice = document.querySelector('.notice');
   const noticeIndex = document.querySelector('.notice__index');
   const noticeLabel = document.querySelector('.notice__label');
+  const noticeShort = document.querySelector('.notice__short');
 
   function paintNotice(id) {
     if (!notice || !noticeIndex || !noticeLabel) return;
     const panel = document.getElementById(id);
     const index = panel ? panel.dataset.index : '';
     const label = panel ? panel.dataset.label : '';
-    const section = Boolean(index && label && id !== 'accueil');
+    const section = Boolean(label && id !== 'accueil');
     notice.classList.toggle('notice--section', section);
+    /* the last panel prints a stamp instead of a section index */
+    notice.classList.toggle('notice--stamp', section && !index);
     if (section) {
       noticeIndex.textContent = index;
       noticeLabel.textContent = label;
+      if (noticeShort) {
+        noticeShort.textContent = (panel && panel.dataset.notice) || 'Notice RM-01';
+      }
     }
   }
 
