@@ -747,7 +747,9 @@ body[data-section="competences"] .notice::after { opacity: .22; }
 .trail__next {
   position: absolute;
   right: 2.7%;
-  top: calc(1.1rem - 8.5px);
+  /* the cue line sits above the rope on the home panel (18 px), then the path
+     starts 1.1rem lower; remove half the button to land on the line */
+  top: calc(1.1rem + 1.125rem - 8.5px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
