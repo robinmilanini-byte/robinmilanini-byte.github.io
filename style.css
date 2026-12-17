@@ -358,22 +358,30 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   --shift: 0;
   --push-x: 0px;
   --push-y: 0px;
+  /* the pointer and the frise drive transform; the idle levitation drives the
+     standalone translate property, so the two add up instead of fighting */
   transform: translate3d(
     calc(var(--progress, 0) * -1 * var(--shift) + var(--mx, 0) * var(--push-x)),
     calc(var(--my, 0) * var(--push-y)),
     0
   );
+  animation: levitate var(--float-dur, 7s) ease-in-out var(--float-delay, 0s) infinite;
   will-change: transform;
+}
+
+@keyframes levitate {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 var(--float, -6px); }
 }
 /* Positions and blurs read on the maquette: the back plane is soft, the two
    bricks in the foreground are sharp. */
-.piece--blue-left     { left: 19.4%; top: 23.5%; width: 6.4%;  --shift: 10px; --push-x: 20px; --push-y: 14px;  filter: blur(3px); }
-.piece--blue-shoulder { left: 35.7%; top: 33.5%; width: 4.7%;  --shift: 12px; --push-x: 26px; --push-y: 17px;  filter: blur(2.5px); }
-.piece--blue-floor    { left: 28.8%; top: 64.9%; width: 7.4%;  --shift: 6px;  --push-x: 16px; --push-y: 12px;  filter: blur(7px); }
-.piece--ivory-top     { left: 65.6%; top: 19.9%; width: 3.6%;  --shift: 8px;  --push-x: 18px; --push-y: 12px;  filter: blur(2px); }
-.piece--coral-right   { left: 65.1%; top: 56.4%; width: 10.2%; --shift: 16px; --push-x: 34px; --push-y: 22px; filter: blur(4.5px); z-index: 6; }
-.piece--yellow-top    { left: 76.1%; top: 25.1%; width: 7.9%;  --shift: 28px; --push-x: 40px; --push-y: 26px; }
-.piece--blue-end      { left: 86.2%; top: 38.9%; width: 5.5%;  --shift: 22px; --push-x: 36px; --push-y: 22px; }
+.piece--blue-left     { left: 19.4%; top: 23.5%; width: 6.4%;  --shift: 10px; --push-x: 20px; --push-y: 14px; --float: -4px; --float-dur: 9s;   --float-delay: -1s;   filter: blur(3px); }
+.piece--blue-shoulder { left: 35.7%; top: 33.5%; width: 4.7%;  --shift: 12px; --push-x: 26px; --push-y: 17px; --float: -5px; --float-dur: 8s;   --float-delay: -2.4s; filter: blur(2.5px); }
+.piece--blue-floor    { left: 28.8%; top: 64.9%; width: 7.4%;  --shift: 6px;  --push-x: 16px; --push-y: 12px; --float: -4px; --float-dur: 10s;  --float-delay: -4s;   filter: blur(7px); }
+.piece--ivory-top     { left: 65.6%; top: 19.9%; width: 3.6%;  --shift: 8px;  --push-x: 18px; --push-y: 12px; --float: -6px; --float-dur: 7.5s; --float-delay: -0.8s; filter: blur(2px); }
+.piece--coral-right   { left: 65.1%; top: 56.4%; width: 10.2%; --shift: 16px; --push-x: 34px; --push-y: 22px; --float: -8px; --float-dur: 6.5s; --float-delay: -1.6s; filter: blur(4.5px); z-index: 6; }
+.piece--yellow-top    { left: 76.1%; top: 25.1%; width: 7.9%;  --shift: 28px; --push-x: 40px; --push-y: 26px; --float: -9px; --float-dur: 7s;   --float-delay: -3.2s; }
+.piece--blue-end      { left: 86.2%; top: 38.9%; width: 5.5%;  --shift: 22px; --push-x: 36px; --push-y: 22px; --float: -8px; --float-dur: 8.5s; --float-delay: -2.2s; }
 
 /* title: two separate lines, "Je construis" upper right, "le numérique."
    lower left and much bigger, half outline half solid */
@@ -428,7 +436,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   inset: 0;
   z-index: 5;
   pointer-events: none;
-  clip-path: inset(17.9% calc(100% - 34% - 48.9vh) 25.9% 34%);
+  clip-path: inset(17.9% calc(100% - 34% - 48.9vh - 4px) 25.9% 34%);
 }
 .hero__title-overlay {
   position: absolute;
@@ -1201,7 +1209,7 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .hero__title-main,
   .hero__title-overlay { top: 39.5%; font-size: clamp(3rem, 8.8vw, 10rem); }
   .hero__title-clip {
-    clip-path: inset(calc(74.1% - 31.6vw) calc(100% - 36% - 27.5vw) 25.9% 36%);
+    clip-path: inset(calc(74.1% - 31.6vw) calc(100% - 36% - 27.5vw - 4px) 25.9% 36%);
   }
   .hero__title-top { font-size: clamp(2.2rem, 4.6vw, 5rem); }
   /* the left column is stacked from the band upwards here: the three blocks
@@ -1354,6 +1362,7 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   /* two lines on the phone: the label, then the list running under it */
   .tools {
     position: relative;
+    inset: auto;
     order: 5;
     flex-direction: column;
     align-items: flex-start;
@@ -1473,6 +1482,7 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .hero__title-main,
   .hero__title-overlay { transform: none !important; }
   .tools__track { animation: none; }
+  .piece { animation: none; translate: 0 0; }
 }
 
 /* ============================================================ PAGES ANNEXES
