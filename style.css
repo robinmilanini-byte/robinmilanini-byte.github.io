@@ -254,7 +254,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   will-change: transform;
 }
 .piece--plate-blue  { top: 70%; left: -9%; width: min(18vw, 270px); --shift: 8px; opacity: .8; }
-.piece--blue-blur   { top: 17%; left: 8%;  width: min(13vw, 190px); --shift: 8px; }
+.piece--blue-blur   { top: 8%;  left: 2%;  width: min(11vw, 165px); --shift: 8px; }
 .piece--coral       { top: 40%; right: 6%; width: min(15vw, 225px); --shift: 28px; }
 .piece--yellow      { top: 11%; right: 5%; width: min(14vw, 205px); --shift: 28px; }
 .piece--blue        { top: 22%; right: 25%; width: min(8vw, 120px); --shift: 16px; }
@@ -273,6 +273,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   margin: .9rem 0 0;
   padding: .45rem .7rem;
   border: var(--rule) solid var(--ink);
+  background: var(--yellow);   /* keeps the floating brick from showing through */
   font-family: 'IBM Plex Mono', monospace;
   font-size: 10.5px;
   font-weight: 500;
@@ -386,7 +387,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   margin-bottom: 4.8rem;
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  gap: 2.2rem;
   padding: .7rem 0;
   background: var(--ink);
   color: var(--ivory);
@@ -399,7 +400,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   flex: 0 0 auto;
   background: var(--ink);
   padding-left: var(--gutter);
-  padding-right: 2.2rem;
+  padding-right: 2.6rem;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 10px;
   font-weight: 500;
