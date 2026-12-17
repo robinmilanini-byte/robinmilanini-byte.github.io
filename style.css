@@ -2247,18 +2247,10 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     border-color: rgba(27, 27, 32, .16);
     border-radius: 14px;
   }
-  .card--rose      { --band: var(--blue); }
-  .card--jaune     { --band: var(--yellow); }
-  .card--pervenche,
-  .card--wide      { --band: var(--ink); }
   .card__top { padding: 0; }
   .card__band { height: 28px; padding: 7px 14px 0; }
   .card__fig { font-size: 10px; }
-  /* the blue and ink bands carry light type on the phone */
-  .card--rose .card__top,
-  .card--rose .card__band { color: var(--ivory); }
   .card__dots { margin-top: 0; }
-  /* the capture keeps its ratio inside an ink frame, as on the phone maquette */
   /* the capture keeps its own ratio inside the ink frame of the maquette */
   .card__shot {
     aspect-ratio: 340 / 167;
@@ -2271,10 +2263,9 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .card--pervenche .card__shot { padding: 0; object-fit: cover; }
   .card__body { padding: 13px 14px 16px; }
   .card__name { font-size: 1.25rem; }
-  .card__text { font-size: .8125rem; line-height: 1.54; }
+  .card__text { margin-top: .55rem; font-size: .8125rem; line-height: 1.54; }
   /* the phone never prints the index beside the project name */
   .card__index { display: none; }
-  .card__text { margin-top: .55rem; }
   .card__foot { display: block; padding-top: 0; }
   .card__tags {
     display: inline-block;
@@ -2309,8 +2300,6 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     color: var(--ivory);
   }
   .card--wide .card__dots { display: inline-flex; }
-  .card--pervenche .card__top,
-  .card--pervenche .card__band { color: var(--ivory); }
   .card__thumb {
     width: 100%;
     /* the two wide cards keep the ratio of the desk: the capture is shown
