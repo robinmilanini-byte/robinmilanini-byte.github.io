@@ -4,92 +4,80 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- GitHub Pages cannot send HTTP headers, so the policy is declared here,
-         before any resource is fetched. The only outbound connection the page
-         needs is the contact form endpoint. -->
+    <!-- Same policy as the home page. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; upgrade-insecure-requests">
-    <title>Mentions Légales | Robin Milanini</title>
+
+    <title>Mentions légales | Robin Milanini</title>
+    <meta name="description" content="Mentions légales du site de Robin Milanini : éditeur, hébergement, propriété intellectuelle et données personnelles.">
     <meta name="robots" content="noindex, follow">
-    
-    <script src="theme-boot.js"></script>
+    <link rel="canonical" href="https://robinmilanini-byte.github.io/mentions-legales.html">
+
+    <meta name="theme-color" content="#ffd539">
 
     <link rel="stylesheet" href="style.css">
-    <link rel="preload" as="font" type="font/woff2" href="medias/polices/jetbrains-mono-latin.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="medias/polices/montserrat-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="medias/polices/space-grotesk-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="medias/polices/inter-latin.woff2" crossorigin>
     <link rel="icon" type="image/png" href="medias/petit_icon.png">
-
+    <link rel="apple-touch-icon" href="medias/petit_icon.png">
 </head>
 <body>
-    <div id="frame">
-        <div id="scroll">
-            <header>
-                <a href="index.html" aria-label="Accueil" id="logo">&lt;RM/&gt;</a>
-                <nav id="menu" aria-label="Menu principal">
-                    <a href="index.html" class="selection"><span>//</span>Retour au Portfolio</a>
-                </nav>
-                <button type="button" class="theme-switch" id="theme-switch"
-                        aria-pressed="false" aria-label="Activer le mode sombre">
-                    <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
-                    </svg>
-                    <span class="theme-label-light">Sombre</span>
-                    <span class="theme-label-dark">Clair</span>
-                </button>
-            </header>
+    <div class="page panel--ivory">
+        <header class="notice">
+            <a class="notice__mark" href="index.html" aria-label="Accueil, Robin Milanini"><span aria-hidden="true">&lt;RM/&gt;</span><span class="notice__name">Robin Milanini</span></a>
+            <p class="notice__meta"><span>MENTIONS LÉGALES</span><span class="notice__tail"><span class="notice__dot" aria-hidden="true">·</span> NOTICE RM-01</span></p>
+        </header>
 
-            <main class="legal-page">
-                <a href="index.html" class="btn-link fill btn-back"><span>//</span>&lt; RETOUR À L'ACCUEIL</a>
+        <main class="page__body">
+            <p class="mark"><span aria-hidden="true">//</span> Informations légales</p>
+            <h1 class="title">Mentions légales</h1>
+            <p class="lede">Éditeur, hébergement, propriété intellectuelle et données personnelles.</p>
 
-                <h1><span>//</span>MENTIONS LÉGALES</h1>
+            <a class="btn btn--outline btn--top" href="index.html">&lt; Retour au portfolio</a>
 
-                <!-- 1. Publisher -->
-                <article class="legal-card">
-                    <h2><span>//</span>1. Éditeur du site</h2>
+            <div class="legal">
+                <article class="legal__card">
+                    <h2>1. Éditeur du site</h2>
                     <p>Le présent site est édité et géré par :</p>
                     <p>
                         <strong>Robin Milanini</strong><br>
                         Étudiant en Informatique (Pré-MSc Epitech Strasbourg)<br>
                         Localisation : Strasbourg, France<br>
-                        Contact Email : <a href="mailto:robin.milanini@gmail.com" class="legal-link">robin.milanini@gmail.com</a>
+                        Contact : <a href="mailto:robin.milanini@gmail.com">robin.milanini@gmail.com</a>
                     </p>
                 </article>
 
-                <!-- 2. Host -->
-                <article class="legal-card">
-                    <h2><span>//</span>2. Hébergement</h2>
+                <article class="legal__card">
+                    <h2>2. Hébergement</h2>
                     <p>Ce site est hébergé à titre gracieux par le service GitHub Pages :</p>
                     <p>
                         <strong>GitHub Inc.</strong><br>
                         88 Colin P. Kelly Jr. St.<br>
                         San Francisco, CA 94107, États-Unis<br>
-                        Site Web : <a href="https://pages.github.com" target="_blank" rel="noopener" class="legal-link">https://pages.github.com</a>
+                        Site web : <a href="https://pages.github.com" target="_blank" rel="noopener">https://pages.github.com</a>
                     </p>
                 </article>
 
-                <!-- 3. Intellectual property -->
-                <article class="legal-card">
-                    <h2><span>//</span>3. Propriété intellectuelle</h2>
-                    <p>L'ensemble du contenu présent sur ce site (textes, éléments graphiques, photographies, icônes, code source) est la propriété exclusive de Robin Milanini, sauf mention contraire.</p>
-                    <p>Toute reproduction, distribution, modification ou publication de ces différents éléments est strictement interdite sans l'accord écrit préalable de l'auteur.</p>
+                <article class="legal__card">
+                    <h2>3. Propriété intellectuelle</h2>
+                    <p>L’ensemble du contenu présent sur ce site (textes, éléments graphiques, photographies, icônes, code source) est la propriété exclusive de Robin Milanini, sauf mention contraire.</p>
+                    <p>Toute reproduction, distribution, modification ou publication de ces différents éléments est strictement interdite sans l’accord écrit préalable de l’auteur.</p>
                 </article>
 
-                <!-- 4. Personal data & Form -->
-                <article class="legal-card">
-                    <h2><span>//</span>4. Données personnelles & Contact</h2>
-                    <p>Les informations recueillies via le formulaire de contact (Nom, Email, Sujet, Message) sont transmises en toute sécurité au service tier <strong>Formspree</strong> afin de permettre la réception des messages dans ma boîte e-mail personnelle.</p>
+                <article class="legal__card">
+                    <h2>4. Données personnelles &amp; contact</h2>
+                    <p>Les informations recueillies via le formulaire de contact (nom, e-mail, sujet, message) sont transmises en toute sécurité au service tiers <strong>Formspree</strong> afin de permettre la réception des messages dans ma boîte e-mail personnelle.</p>
                     <ul>
-                        <li>Aucune donnée personnelle n'est vendue, cédée ou utilisée à des fins commerciales.</li>
-                        <li>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de rectification et de suppression des données vous concernant en me contactant directement par e-mail.</li>
+                        <li>Aucune donnée personnelle n’est vendue, cédée ou utilisée à des fins commerciales.</li>
+                        <li>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d’un droit d’accès, de rectification et de suppression des données vous concernant en me contactant directement par e-mail.</li>
                     </ul>
                 </article>
-            </main>
-        </div>
-    </div>
+            </div>
+        </main>
 
-    <footer>
-        <p>@2026 - Robin Milanini · Mentions Légales</p>
-    </footer>
+        <footer class="page__foot">
+            <p>© 2026 Robin Milanini</p>
+            <p>Construit brique par brique <span aria-hidden="true">&lt;/portfolio&gt;</span></p>
+        </footer>
+    </div>
 </body>
 </html>

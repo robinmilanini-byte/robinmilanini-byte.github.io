@@ -1,452 +1,274 @@
-// --- Theme switch (dark / light) ---
-// The initial attribute is already set by the inline script in <head>, so this
-// only handles user interaction and keeps the button state in sync.
-const themeSwitch = document.getElementById("theme-switch");
+/* ==========================================================================
+   ROBIN MILANINI — IDENTITÉ V2
+   Horizontal timeline on desktop, vertical stack on mobile.
+   No dependency, no inline style (the CSP keeps style-src on 'self').
+   ========================================================================== */
+(() => {
+  'use strict';
 
-const applyTheme = (theme, { persist = false } = {}) => {
-  document.documentElement.setAttribute("data-theme", theme);
+  const track = document.getElementById('track');
+  const stage = document.querySelector('.hero__stage');
+  const noticeStep = document.getElementById('notice-step');
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  const items = Array.from(document.querySelectorAll('.progress__item'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (persist) {
-    try {
-      localStorage.setItem("theme", theme);
-    } catch (e) {
-      /* storage blocked (private mode): the theme still applies for this page */
+  const isWide = () => window.matchMedia('(min-width: 901px)').matches;
+
+  /* ------------------------------------------------------------ utilities */
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+  // easeInOutCubic is within a hair of the (0.42, 0, 0.58, 1) curve asked for
+  // by the spec, and needs no bezier solver.
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  /* --------------------------------------------------------- section state */
+  const labels = {
+    accueil: '00 / DÉPART',
+    projets: '01 / LES PROJETS',
+    competences: '02 / LES COMPÉTENCES',
+    parcours: '03 / LE PARCOURS',
+    apropos: '04 / LES CENTRES D’INTÉRÊT',
+    contact: '05 / CONTACT',
+  };
+
+  let activeId = 'accueil';
+
+  function visibleRatio() {
+    const wide = isWide();
+    const start = wide ? track.scrollLeft : window.scrollY;
+    const size = wide ? track.clientWidth : window.innerHeight;
+    const end = start + size;
+    const out = [];
+    panels.forEach((panel) => {
+      const from = wide ? panel.offsetLeft : panel.offsetTop;
+      const to = from + (wide ? panel.offsetWidth : panel.offsetHeight);
+      const overlap = Math.min(to, end) - Math.max(from, start);
+      out.push({ id: panel.id, ratio: overlap > 0 ? overlap / size : 0, from, to });
+    });
+    return out;
+  }
+
+  function setActive(id) {
+    if (id === activeId) return;
+    activeId = id;
+    items.forEach((item) => {
+      const on = item.getAttribute('href') === `#${id}`;
+      item.classList.toggle('is-active', on);
+      if (on) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
+    });
+    if (noticeStep) noticeStep.textContent = labels[id] || '';
+    document.body.dataset.section = id;
+  }
+
+  function refresh() {
+    const rows = visibleRatio();
+    let best = rows[0];
+    let tie = false;
+    rows.forEach((row) => {
+      if (row.ratio > best.ratio + 0.0005) { best = row; tie = false; }
+      else if (Math.abs(row.ratio - best.ratio) <= 0.0005 && row.id !== best.id) tie = true;
+    });
+    // At the very end of the run, contact must win even on a rounding tie.
+    const atEnd = isWide()
+      ? track.scrollLeft + track.clientWidth >= track.scrollWidth - 2
+      : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atEnd) best = rows[rows.length - 1];
+    else if (tie && best.id !== activeId) best = rows.find((r) => r.id === activeId) || best;
+    setActive(best.id);
+  }
+
+  /* --------------------------------------------------------------- parallax */
+  function paintParallax() {
+    if (!stage) return;
+    const p = reduceMotion.matches ? 0 : clamp(track.scrollLeft / 300, 0, 1);
+    stage.style.setProperty('--progress', p.toFixed(3));
+  }
+
+  /* ------------------------------------------------------------ section jump */
+  let jumpFrame = null;
+
+  function cancelJump() {
+    if (jumpFrame) cancelAnimationFrame(jumpFrame);
+    jumpFrame = null;
+  }
+
+  function jumpTo(panel) {
+    cancelJump();
+    const duration = reduceMotion.matches ? 0 : 400;
+    if (isWide()) {
+      const max = track.scrollWidth - track.clientWidth;
+      const target = clamp(panel.offsetLeft, 0, max);
+      const from = track.scrollLeft;
+      const delta = target - from;
+      if (duration === 0 || Math.abs(delta) < 2) {
+        track.scrollLeft = target;
+        return;
+      }
+      const start = performance.now();
+      const step = (now) => {
+        const t = clamp((now - start) / duration, 0, 1);
+        track.scrollLeft = from + delta * easeInOut(t);
+        if (t < 1) jumpFrame = requestAnimationFrame(step);
+        else jumpFrame = null;
+      };
+      jumpFrame = requestAnimationFrame(step);
+    } else {
+      const from = window.scrollY;
+      const target = panel.offsetTop;
+      if (duration === 0) { window.scrollTo(0, target); return; }
+      const start = performance.now();
+      const step = (now) => {
+        const t = clamp((now - start) / duration, 0, 1);
+        window.scrollTo(0, from + (target - from) * easeInOut(t));
+        if (t < 1) jumpFrame = requestAnimationFrame(step);
+        else jumpFrame = null;
+      };
+      jumpFrame = requestAnimationFrame(step);
     }
   }
 
-  if (themeSwitch) {
-    const isDark = theme === "dark";
-    themeSwitch.setAttribute("aria-pressed", String(isDark));
-    themeSwitch.setAttribute(
-      "aria-label",
-      isDark ? "Activer le mode clair" : "Activer le mode sombre",
-    );
-  }
-};
-
-// Sync the button with the theme chosen before paint.
-applyTheme(document.documentElement.getAttribute("data-theme") || "light");
-
-if (themeSwitch) {
-  themeSwitch.addEventListener("click", () => {
-    const current = document.documentElement.getAttribute("data-theme");
-    applyTheme(current === "dark" ? "light" : "dark", { persist: true });
+  items.forEach((item) => {
+    item.addEventListener('click', (event) => {
+      const id = item.getAttribute('href').slice(1);
+      const panel = document.getElementById(id);
+      if (!panel) return;
+      event.preventDefault();
+      jumpTo(panel);
+      // After an explicit jump the focus goes to the section heading, without
+      // scrolling again.
+      const heading = panel.querySelector('h1, h2');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+      if (history.replaceState) history.replaceState(null, '', `#${id}`);
+    });
   });
-}
 
-// Follow the OS preference as long as the visitor has not chosen explicitly.
-const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-systemTheme.addEventListener("change", (e) => {
-  let hasChoice = false;
-  try {
-    hasChoice = localStorage.getItem("theme") !== null;
-  } catch (err) {
-    hasChoice = true; // cannot read the choice, do not override the page
+  /* --------------------------------------------------- wheel to horizontal */
+  const isScrollable = (el) => {
+    if (!el || el === track) return false;
+    const style = getComputedStyle(el);
+    const oy = style.overflowY;
+    return (oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 4;
+  };
+
+  const inFormOrMenu = (el) =>
+    !!(el.closest('input, textarea, select, .form, .progress'));
+
+  track.addEventListener('wheel', (event) => {
+    if (!isWide()) return;
+    if (event.ctrlKey) return;                       // let browser zoom alone
+    if (inFormOrMenu(event.target) || isScrollable(event.target)) return;
+
+    const max = track.scrollWidth - track.clientWidth;
+    if (max <= 0) return;
+
+    const { deltaX, deltaY } = event;
+    // Horizontal dominates: keep the native behaviour, never double-apply it.
+    if (Math.abs(deltaX) > Math.abs(deltaY)) return;
+
+    const atStart = track.scrollLeft <= 0 && deltaY < 0;
+    const atEnd = track.scrollLeft >= max - 0.5 && deltaY > 0;
+    if (atStart || atEnd) return;                    // do not swallow the gesture
+
+    cancelJump();
+    track.scrollLeft = track.scrollLeft + deltaY;
+    event.preventDefault();
+  }, { passive: false });
+
+  // Any free gesture interrupts an ongoing jump, without a snap.
+  ['wheel', 'touchstart', 'pointerdown'].forEach((type) => {
+    track.addEventListener(type, () => cancelJump(), { passive: true });
+  });
+
+  /* ------------------------------------------------------------ listeners */
+  track.addEventListener('scroll', () => {
+    refresh();
+    paintParallax();
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => { if (!isWide()) refresh(); }, { passive: true });
+
+  window.addEventListener('resize', () => { refresh(); paintParallax(); });
+
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', paintParallax);
+
+  /* -------------------------------------------------------- marquee banner */
+  const marquee = document.querySelector('.tools__track');
+  if (marquee) {
+    marquee.innerHTML += marquee.innerHTML;   // two copies => seamless -50% loop
   }
-  if (!hasChoice) applyTheme(e.matches ? "dark" : "light");
-});
 
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.querySelector(".contact-form");
-  const submitBtn = document.querySelector(".btn-submit");
+  /* ------------------------------------------------------------- the form */
+  const form = document.querySelector('.form');
+  if (form) {
+    const status = form.querySelector('.form__status');
+    const submit = form.querySelector('button[type="submit"]');
+    const submitLabel = submit ? submit.innerHTML : '';
 
-  if (form && submitBtn) {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    const say = (message, isError) => {
+      if (!status) return;
+      status.textContent = message;
+      status.classList.toggle('is-error', !!isError);
+    };
 
-      // Honeypot: a visitor never sees this field, so a filled one is a bot.
-      // Drop the message here instead of spending a request on it.
-      if (form.elements._gotcha && form.elements._gotcha.value.trim() !== "") {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      if (form.querySelector('[name="_gotcha"]')?.value) {
+        say('Merci, message envoyé.');
+        form.reset();
         return;
       }
 
-      // Swap the label while sending
-      const originalBtnText = submitBtn.innerHTML;
-      submitBtn.innerHTML = "<span>//</span>ENVOI EN COURS...";
-      submitBtn.disabled = true;
+      const invalid = Array.from(form.querySelectorAll('[required]')).find((field) => !field.value.trim());
+      if (invalid) {
+        say('Un champ obligatoire est vide.', true);
+        invalid.focus();
+        return;
+      }
 
-      const formData = new FormData(form);
+      const email = form.querySelector('#email');
+      if (email && email.validity.typeMismatch) {
+        say('Cet e-mail n’a pas l’air valide.', true);
+        email.focus();
+        return;
+      }
 
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          body: formData,
-          headers: {
-            Accept: "application/json",
-          },
+      if (submit) {
+        submit.disabled = true;
+        submit.innerHTML = 'Envoi…';
+      }
+      say('Envoi en cours…');
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      })
+        .then((response) => {
+          if (!response.ok) throw new Error('http ' + response.status);
+          form.reset();
+          say('Message envoyé, merci.');
+        })
+        .catch(() => {
+          say('L’envoi a échoué, réessaie ou écris-moi par e-mail.', true);
+        })
+        .finally(() => {
+          if (submit) {
+            submit.disabled = false;
+            submit.innerHTML = submitLabel;
+          }
         });
-
-        if (response.ok) {
-          submitBtn.innerHTML = "<span>//</span>MESSAGE ENVOYÉ !";
-          submitBtn.style.background = "#00ff00"; // Green to indicate success
-          form.reset(); // Reset the form fields
-        } else {
-          throw new Error("Erreur lors de l’envoi");
-        }
-      } catch (error) {
-        submitBtn.innerHTML = "<span>//</span>ERREUR, RÉESSAYEZ";
-        submitBtn.style.background = "#ff0000"; // Red on error
-      } finally {
-        // Restore the button to its initial state after 4 seconds
-        setTimeout(() => {
-          submitBtn.innerHTML = originalBtnText;
-          submitBtn.style.background = "";
-          submitBtn.disabled = false;
-        }, 4000);
-      }
     });
   }
 
-  // Project modal
-  const modal = document.getElementById("project-modal");
-  const modalTitle = document.getElementById("modal-title");
-  const modalTitleText = document.getElementById("modal-title-text");
-  const modalImg = document.getElementById("modal-img");
-  const modalDesc = document.getElementById("modal-desc");
-  const modalTags = document.getElementById("modal-tags");
-  const modalLink = document.getElementById("modal-link");
-  const closeBtn = document.querySelector(".modal-close");
-  const backdrop = document.querySelector(".modal-backdrop");
-  const cards = document.querySelectorAll(".project-card");
-
-  // Any value read from the markup is untrusted in principle, so a link has to
-  // be http(s) and an image has to stay on this origin.
-  const safeUrl = (value) => {
-    try {
-      const url = new URL(value, window.location.href);
-      // The original value is returned, not the resolved URL, so the markup
-      // keeps the path it was written with.
-      return url.protocol === "https:" || url.protocol === "http:" ? value : null;
-    } catch (e) {
-      return null;
-    }
-  };
-
-  const safeImageUrl = (value) => {
-    if (!safeUrl(value)) return null;
-    // Same origin only: a remote image would hand the visitor IP to a third party.
-    const resolved = new URL(value, window.location.href);
-    return resolved.origin === window.location.origin ? value : null;
-  };
-
-  if (modal) {
-    cards.forEach((card) => {
-      card.addEventListener("click", () => {
-        const title = card.getAttribute("data-title") || "";
-        const desc = card.getAttribute("data-desc");
-        const tags = card.getAttribute("data-tags");
-        const link = card.getAttribute("data-link");
-        const imgSrc = card.getAttribute("data-img");
-
-        // textContent, not innerHTML: the title can never be parsed as markup.
-        // The decorative "//" stays in the static markup, untouched.
-        if (modalTitleText) {
-          modalTitleText.textContent = title;
-        } else {
-          modalTitle.textContent = title;
-        }
-
-        // Image display inside the modal
-        const imgUrl = safeImageUrl(imgSrc);
-        if (imgUrl && modalImg) {
-          modalImg.src = imgUrl;
-          modalImg.alt = `Aperçu du projet ${title}`;
-          modalImg.style.display = "block";
-        } else if (modalImg) {
-          modalImg.style.display = "none"; // Hide the image when the project has none
-        }
-
-        modalDesc.textContent = desc;
-        modalTags.textContent = tags;
-
-        // Hide the button rather than letting an unexpected scheme through.
-        const projectUrl = safeUrl(link);
-        if (modalLink) {
-          modalLink.style.display = projectUrl ? "" : "none";
-          if (projectUrl) modalLink.href = projectUrl;
-        }
-
-        modal.classList.add("active");
-      });
-    });
-
-    const closeModal = () => {
-      modal.classList.remove("active");
-    };
-
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
-    if (backdrop) backdrop.addEventListener("click", closeModal);
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("active")) {
-        closeModal();
-      }
-    });
-  }
-
-  // Mobile menu (hamburger): the panel is position fixed, so it never
-  // takes part in the desktop layout. The guard below keeps the block
-  // inert on pages without the button (legal notice).
-  const menuToggle = document.getElementById("menu-toggle");
-  const menuPanel = document.querySelector(".menu-panel");
-  const desktopQuery = window.matchMedia("(min-width: 1100px)");
-
-  if (menuToggle && menuPanel) {
-    const isMenuOpen = () => menuPanel.classList.contains("is-open");
-
-    const setMenuOpen = (open) => {
-      menuPanel.classList.toggle("is-open", open);
-      document.body.classList.toggle("menu-open", open);
-      menuToggle.setAttribute("aria-expanded", String(open));
-      menuToggle.setAttribute(
-        "aria-label",
-        open ? "Fermer le menu" : "Ouvrir le menu",
-      );
-
-      if (open) {
-        const firstLink = menuPanel.querySelector("a");
-        if (firstLink) firstLink.focus();
-      }
-    };
-
-    menuToggle.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
-
-    // Picking a destination closes the panel; the anchor still scrolls
-    // because the scroll lock is released during the same click.
-    menuPanel.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMenuOpen(false));
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && isMenuOpen()) {
-        setMenuOpen(false);
-        menuToggle.focus();
-      }
-    });
-
-    // Going back to the desktop layout must never leave the overlay open.
-    desktopQuery.addEventListener("change", (e) => {
-      if (e.matches) setMenuOpen(false);
-    });
-  }
-
-  // Active nav & dynamic ScrollSpy
-  const btnContainer = document.getElementById("menu");
-
-  if (btnContainer) {
-    const btns = btnContainer.getElementsByClassName("selection");
-
-    // Click handling
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].addEventListener("click", function () {
-        var current = btnContainer.getElementsByClassName("active");
-        if (current.length > 0) {
-          current[0].className = current[0].className.replace(" active", "");
-        }
-        this.className += " active";
-      });
-    }
-
-    // Dynamic handling on scroll (IntersectionObserver)
-    const sections = document.querySelectorAll("main section[id]");
-
-    const observerOptions = {
-      root: null,
-      // Switches when the section reaches the upper third of the viewport
-      rootMargin: "-30% 0px -50% 0px",
-      threshold: 0,
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute("id");
-
-          // Loop over every menu button
-          Array.from(btns).forEach((btn) => {
-            btn.classList.remove("active");
-            // If the button href matches the id of the section in view
-            if (btn.getAttribute("href") === `#${id}`) {
-              btn.classList.add("active");
-            }
-          });
-        }
-      });
-    }, observerOptions);
-
-    // Observe every section of the main page
-    sections.forEach((section) => {
-      observer.observe(section);
-    });
-  }
-
-  // Skills banner, built and looped from JS
-  const skillsBanner = document.querySelector(".skills-banner");
-  const skillsTrack = document.querySelector(".skills-track");
-
-  if (skillsBanner && skillsTrack) {
-    // Skills to display in the banner
-    const skills = [
-      "JavaScript",
-      "HTML5 / CSS3",
-      "Node.js / Express",
-      "API REST",
-      "PostgreSQL",
-      "Redis",
-      "Python",
-      "Java",
-      "Docker / Compose",
-      "GitHub Actions",
-      "Linux",
-      "nftables / UFW",
-      "Git / GitHub",
-      "Agents IA",
-      "Prompting",
-    ];
-
-    // Build one group of skills
-    const createSkillsGroup = () => {
-      const group = document.createElement("div");
-      group.className = "skills-group";
-      skills.forEach((skill) => {
-        const span = document.createElement("span");
-        span.innerHTML = `<span class="dot"></span><span>//</span>${skill}`;
-        group.appendChild(span);
-      });
-      return group;
-    };
-
-    // 4 groups are generated so the track is wide enough for a smooth loop
-    for (let i = 0; i < 4; i++) {
-      skillsTrack.appendChild(createSkillsGroup());
-    }
-
-    let currentX = 0;
-    const speed = 3; // Scroll speed
-    let isPaused = false;
-
-    // Pause on mouse hover
-    skillsBanner.addEventListener("mouseenter", () => {
-      isPaused = true;
-    });
-
-    skillsBanner.addEventListener("mouseleave", () => {
-      isPaused = false;
-    });
-
-    function animateBanner() {
-      if (!isPaused) {
-        currentX -= speed;
-        const halfWidth = skillsTrack.scrollWidth / 2;
-
-        // Past the halfway point, jump back to 0 smoothly
-        if (Math.abs(currentX) >= halfWidth) {
-          currentX = 0;
-        }
-
-        skillsTrack.style.transform = `translateX(${currentX}px)`;
-      }
-      requestAnimationFrame(animateBanner);
-    }
-    animateBanner();
-  }
-});
-
-// --- Typing animation ---
-const $ = (s, r = document) => [...r.querySelectorAll(s)],
-  sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Setup: reserve the full text (invisible) to avoid layout jumps
-$(".tw").forEach((e) => {
-  const t = e.textContent.trim();
-  e.textContent = "";
-  const sr = document.createElement("span");
-  sr.className = "sr";
-  sr.textContent = t;
-  const w = document.createElement("span"),
-    v = document.createElement("span"),
-    c = document.createElement("i"),
-    h = document.createElement("span");
-  w.setAttribute("aria-hidden", "true");
-  c.className = "cur";
-  h.className = "h";
-  h.textContent = t;
-  w.append(v, c, h);
-  e.append(sr, w);
-  e._ = { t, v, c, h };
-});
-
-async function type(e) {
-  const { t, v, c, h } = e._,
-    keep = e.hasAttribute("data-keep");
-  if (reduce || !e.offsetParent) {
-    v.textContent = t;
-    h.textContent = "";
-    if (keep) {
-      c.style.display = "inline-block";
-      e.classList.add("done");
-    } else c.remove();
-    return;
-  }
-  const sp = +e.dataset.speed || 8,
-    n = +e.dataset.n || 2;
-  c.style.display = "inline-block";
-  for (let i = n; ; i += n) {
-    const k = Math.min(i, t.length);
-    v.textContent = t.slice(0, k);
-    h.textContent = t.slice(k);
-    if (k >= t.length) break;
-    await sleep(sp);
-  }
-  if (keep) e.classList.add("done");
-  else c.remove(); // only the name keeps a blinking cursor
-}
-
-const sc = $("#scroll")[0],
-  secs = $("section"),
-  links = $("nav a");
-const io = new IntersectionObserver(
-  (es) =>
-    es.forEach(async (en) => {
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target);
-      const targets = $(".tw", en.target);
-      // Content-heavy sections opt into a staggered wave: every line starts
-      // almost at once instead of waiting for the previous one to finish, so
-      // the whole block is readable in about a second.
-      const stagger = +en.target.dataset.twStagger || 0;
-      if (stagger > 0) {
-        await Promise.all(
-          targets.map((el, i) => sleep(i * stagger).then(() => type(el))),
-        );
-      } else {
-        for (const e of targets) await type(e);
-      }
-    }),
-  { root: sc, threshold: 0.05 },
-);
-
-document.querySelectorAll("main section").forEach((s) => io.observe(s));
-
-// --- IntersectionObserver for the Fade In Up animations ---
-  const fadeInUpElements = document.querySelectorAll('.fade-in-up');
-
-  if (fadeInUpElements.length > 0) {
-    const fadeObserverOptions = {
-      root: document.getElementById('scroll'), // Use the portfolio scroll container
-      rootMargin: '0px 0px -50px 0px',
-      threshold: 0.15
-    };
-
-    const fadeObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target); // Do not fire again once animated
-        }
-      });
-    }, fadeObserverOptions);
-
-    fadeInUpElements.forEach((el) => fadeObserver.observe(el));
-  }
+  /* ---------------------------------------------------------------- boot */
+  if (noticeStep) noticeStep.textContent = labels.accueil;
+  document.body.dataset.section = 'accueil';
+  refresh();
+  paintParallax();
+})();

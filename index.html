@@ -8,8 +8,7 @@
          before any resource is fetched. The only outbound connection the page
          needs is the contact form endpoint. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; upgrade-insecure-requests">
-    <!-- Title under ~60 characters and description under ~155, so neither is
-         truncated in the results. The share card is the 1200x630 cover. -->
+
     <title>Robin Milanini | Alternance développeur à Strasbourg</title>
 
     <meta name="description" content="Portfolio de Robin Milanini, étudiant en Pré-MSc à Epitech Strasbourg. Projets Java, Python, Node.js et Linux. Recherche une alternance dès janvier 2027.">
@@ -36,19 +35,14 @@
     <meta name="twitter:image" content="https://robinmilanini-byte.github.io/medias/og-cover.jpg">
     <meta name="twitter:image:alt" content="Robin Milanini, étudiant à Epitech Strasbourg, en recherche d'alternance">
 
-    <!-- Mobile browser chrome, following the theme in use. -->
-    <meta name="theme-color" content="#0000ff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1d1d1d" media="(prefers-color-scheme: dark)">
-
-    <!-- External rather than inline, so the CSP can keep script-src on self. -->
-    <script src="theme-boot.js"></script>
+    <meta name="theme-color" content="#ffd539">
 
     <link rel="stylesheet" href="style.css">
-    <link rel="preload" as="font" type="font/woff2" href="medias/polices/jetbrains-mono-latin.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="medias/polices/montserrat-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="medias/polices/space-grotesk-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="medias/polices/inter-latin.woff2" crossorigin>
+    <link rel="preload" as="image" type="image/webp" href="medias/sans_fond.webp" fetchpriority="high">
     <link rel="icon" type="image/png" href="medias/petit_icon.png">
     <link rel="apple-touch-icon" href="medias/petit_icon.png">
-    <link rel="preload" as="image" type="image/webp" href="medias/sans_fond.webp" fetchpriority="high">
 
     <script type="application/ld+json">
     {
@@ -71,54 +65,21 @@
             "addressCountry": "FR"
           },
           "alumniOf": [
-            {
-              "@type": "CollegeOrUniversity",
-              "name": "Epitech Strasbourg"
-            },
-            {
-              "@type": "CollegeOrUniversity",
-              "name": "IUT de Saint-Dié-des-Vosges"
-            }
+            { "@type": "CollegeOrUniversity", "name": "Epitech Strasbourg" },
+            { "@type": "CollegeOrUniversity", "name": "IUT de Saint-Dié-des-Vosges" }
           ],
           "knowsLanguage": [
-            {
-              "@type": "Language",
-              "name": "Français"
-            },
-            {
-              "@type": "Language",
-              "name": "Anglais"
-            }
+            { "@type": "Language", "name": "Français" },
+            { "@type": "Language", "name": "Anglais" }
           ],
-          "knowsAbout": [
-            "Java",
-            "Python",
-            "SQL",
-            "Bash",
-            "JavaScript",
-            "HTML",
-            "CSS",
-            "Node.js",
-            "Express",
-            "PostgreSQL",
-            "Docker",
-            "Linux",
-            "Réseaux",
-            "Git"
-          ],
+          "knowsAbout": ["Java", "Python", "SQL", "Bash", "JavaScript", "HTML", "CSS", "Node.js", "Express", "PostgreSQL", "Docker", "Linux", "Réseaux", "Git"],
           "seeks": {
             "@type": "Demand",
             "name": "Alternance développeur informatique",
             "availability": "https://schema.org/InStock",
-            "eligibleRegion": {
-              "@type": "Place",
-              "name": "Strasbourg, France"
-            }
+            "eligibleRegion": { "@type": "Place", "name": "Strasbourg, France" }
           },
-          "sameAs": [
-            "https://www.linkedin.com/in/robin-milanini-22b701175/",
-            "https://github.com/robinmilanini-byte"
-          ]
+          "sameAs": ["https://www.linkedin.com/in/robin-milanini-22b701175/", "https://github.com/robinmilanini-byte"]
         },
         {
           "@type": "WebSite",
@@ -126,9 +87,7 @@
           "url": "https://robinmilanini-byte.github.io/",
           "name": "Robin Milanini — Portfolio",
           "inLanguage": "fr-FR",
-          "publisher": {
-            "@id": "https://robinmilanini-byte.github.io/#person"
-          },
+          "publisher": { "@id": "https://robinmilanini-byte.github.io/#person" },
           "dateModified": "2026-12-16"
         },
         {
@@ -136,463 +95,421 @@
           "@id": "https://robinmilanini-byte.github.io/#webpage",
           "url": "https://robinmilanini-byte.github.io/",
           "name": "Robin Milanini | Alternance développeur à Strasbourg",
-          "isPartOf": {
-            "@id": "https://robinmilanini-byte.github.io/#website"
-          },
-          "about": {
-            "@id": "https://robinmilanini-byte.github.io/#person"
-          },
+          "isPartOf": { "@id": "https://robinmilanini-byte.github.io/#website" },
+          "about": { "@id": "https://robinmilanini-byte.github.io/#person" },
+          "mainEntity": { "@id": "https://robinmilanini-byte.github.io/#person" },
           "inLanguage": "fr-FR",
+          "dateModified": "2026-12-16",
           "primaryImageOfPage": {
             "@type": "ImageObject",
             "url": "https://robinmilanini-byte.github.io/medias/og-cover.jpg",
             "width": 1200,
             "height": 630
-          },
-          "mainEntity": {
-            "@id": "https://robinmilanini-byte.github.io/#person"
-          },
-          "dateModified": "2026-12-16"
+          }
         }
       ]
     }
     </script>
 </head>
 <body>
-    <div id="frame">
-        <div id="scroll">
-            <header>
-                <a href="#presentation" aria-label="Accueil" id="logo">&lt;RM/&gt;</a>
-               
-                <nav id="menu" class="menu-panel" aria-label="Menu principal">
-                    <a href="#presentation" class="selection"><span>//</span>Présentation</a>
-                    <a href="#apropos" class="selection"><span>//</span>À propos</a>
-                    <a href="#competences" class="selection"><span>//</span>Compétences</a>
-                    <a href="#parcours" class="selection"><span>//</span>Parcours</a>
-                    <a href="#projets" class="selection"><span>//</span>Projets</a>
-                    <a href="#contact" class="selection"><span>//</span>Contact</a>
-                </nav>
-                <button type="button" class="theme-switch" id="theme-switch"
-                        aria-pressed="false" aria-label="Activer le mode sombre">
-                    <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
-                    </svg>
-                    <span class="theme-label-light">Sombre</span>
-                    <span class="theme-label-dark">Clair</span>
-                </button>
-                <button type="button" class="menu-toggle" id="menu-toggle"
-                        aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
-                    <span class="menu-toggle-bar" aria-hidden="true"></span>
-                    <span class="menu-toggle-bar" aria-hidden="true"></span>
-                    <span class="menu-toggle-bar" aria-hidden="true"></span>
-                </button>
-            </header>
-            <main>
-                <section id="presentation">
-                    <div><span class="dot"></span><span class="badge tw"><span>//</span>En Recherche d'Alternance</span></div>
-                    <h1><span class="tw" data-keep data-speed="110" data-n="1">ROBIN MILANINI</span></h1>
-                    <div class="description">
-                        <p class="tw"><span>//</span>Étudiant en Informatique</p>
-                        <p class="tw">Pré-Master Epitech à Strasbourg</p>
-                        <p class="tw">Recherche d'une alternance à partir de janvier 2027</p>
-                    </div>
-                    <div class="presentation-tags project-tags tw">
-                        Alternance : 2.5 ans · Rythme : 2 sem. école / 4-6 sem. pro
-                    </div>
-                    <div class="cta-buttons">
-                        <a href="medias/CV_Robin_Milanini_informatique.pdf" download><span>//</span>TÉLÉCHARGER LE CV</a>
-                        <a href="#contact"><span>//</span>ME CONTACTER</a>
-                    </div>
-                    <div class="hero-bottom-group">
-                        <div class="hero-img-container">
-                            <div class="hero-img-frame">
-                                <span class="deco fade-in-up" aria-hidden="true">//</span>
-                                <img src="medias/sans_fond.webp" class="fade-in-up" width="1500" height="1500" fetchpriority="high" decoding="async" alt="Portrait de Robin Milanini en costume et cravate, bras croisés">
-                            </div>
-                        </div>
-                        <div class="skills-banner">
-                            <div class="skills-track">
-                                
-                            
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <div aria-hidden="true">
-                <div>
-                    <div></div>
-                    <div></div>
+    <a class="skip" href="#accueil">Aller au contenu</a>
+
+    <!-- Fixed notice: the section label on the right is rewritten while scrolling. -->
+    <header class="notice">
+        <a class="notice__mark" href="#accueil" aria-label="Accueil, Robin Milanini"><span aria-hidden="true">&lt;RM/&gt;</span><span class="notice__name">Robin Milanini</span></a>
+        <p class="notice__meta"><span id="notice-step">00 / DÉPART</span><span class="notice__tail"><span class="notice__dot" aria-hidden="true">·</span> NOTICE RM-01</span></p>
+    </header>
+
+    <main id="track" class="track">
+        <!-- ============================ 00 · ACCUEIL ============================ -->
+        <section id="accueil" class="panel panel--yellow" aria-labelledby="accueil-title">
+            <div class="panel__inner hero">
+                <p class="mark mark--left"><span aria-hidden="true">00 //</span> Départ</p>
+                <p class="fig fig--right">FIG. 01 / PORTRAIT EN TROIS PLANS</p>
+
+                <div class="hero__stage">
+                    <img class="piece piece--plate-blue" src="medias/pieces/plate-blue.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <img class="piece piece--blue-blur" src="medias/pieces/brick-blue-blur.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <img class="piece piece--coral" src="medias/pieces/brick-coral.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <img class="piece piece--yellow" src="medias/pieces/brick-yellow.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <img class="piece piece--blue" src="medias/pieces/brick-blue.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <img class="hero__portrait" src="medias/sans_fond.webp" width="1500" height="1500" fetchpriority="high" decoding="async"
+                         alt="Portrait de Robin Milanini en costume et cravate, bras croisés">
                 </div>
-                </div>
-                <section id="apropos">
-                    <span class="deco-about" aria-hidden="true">//</span>
-                    <h2 class="tw" data-keep data-speed="110" data-n="1"><span>//</span>À propos<span class="cursor" aria-hidden="true"></span></h2>
-                    
-                    <div class="about-container">
-                        <div class="about-text">
-                            <p class="tw"><span>//</span>Au-delà du code et de la technique, je suis quelqu'un de profondément curieux, méthodique. J'aime explorer en profondeur les sujets qui m'intéressent, qu'ils touchent à l'informatique ou à mes multiples passions.</p>
-                            <p class="tw">Mon parcours atypique m'a permis de développer une grande adaptabilité, un sens aigu du détail et une ouverture d'esprit transversale.</p>
-                        </div>
-                        
-                        <div class="hobbies-grid">
-                            <!-- Card 1: Tech & AI -->
-                            <div class="hobby-card">
-                                <div class="hobby-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
-                                </div>
-                                <h3 class="tw"><span>//</span>Tech & IA</h3>
-                                <p class="tw">Veille sur les nouvelles technologies et les intelligences artificielles.</p>
-                            </div>
 
-                            <!-- Card 2: Automotive -->
-                            <div class="hobby-card">
-                                <div class="hobby-icon">
-                                    <svg width="40" height="20" viewBox="0 0 512 332" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
-                                        <!-- Body shell (roof, bonnet, wheel arches, sills) -->
-                                        <path d="M22 216 C100 200 180 188 250 188 C315 188 350 208 392 230 C432 232 468 248 490 266 C498 274 502 290 497 304 L468 308 L438 308 A50 50 0 1 0 352 308 L151 308 A50 50 0 1 0 65 308 C35 298 15 275 12 255 C10 245 15 230 22 216 Z" />
-                                        <!-- Wheels with rims -->
-                                        <circle cx="108" cy="283" r="40" />
-                                        <circle cx="108" cy="283" r="18" />
-                                        <circle cx="395" cy="283" r="40" />
-                                        <circle cx="395" cy="283" r="18" />
-                                        <!-- Side window -->
-                                        <path d="M148 218 C175 205 230 198 290 205 C330 212 355 225 358 232 C300 245 220 238 165 228 C148 226 142 221 148 218 Z" />
-                                        <!-- Side air intake -->
-                                        <path d="M160 243 L185 240 L198 284 L180 270 Z" />
-                                        <!-- Tail light -->
-                                        <path d="M30 237 L55 240 L50 262 L28 258 Z" />
-                                        <!-- Headlight -->
-                                        <path d="M435 253 C452 255 468 260 478 267" />
-                                        <path d="M478 280 L492 295 L475 300" />
-                                    </svg>
-                                </div>
-                                <h3 class="tw"><span>//</span>Automobile</h3>
-                                <p class="tw">Passion pour la mécanique, le design et l'univers automobile & deux-roues.</p>
-                            </div>
-
-                            <!-- Card 3: Fashion & Perfumery -->
-                            <div class="hobby-card">
-                                <div class="hobby-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2h4v3h-4zM6 7h12v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7z"/><path d="M10 12h4m-2-2v4"/></svg>
-                                </div>
-                                <h3 class="tw"><span>//</span>Style & Parfums</h3>
-                                <p class="tw">Monde de la parfumerie et univers vestimentaire (matières, fabrication, style).</p>
-                            </div>
-
-                            <!-- Card 4: Music -->
-                            <div class="hobby-card">
-                                <div class="hobby-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                                </div>
-                                <h3 class="tw"><span>//</span>Musique (FL Studio)</h3>
-                                <p class="tw">Création musicale et composition sonore assistée par ordinateur.</p>
-                            </div>
-
-                            <!-- Card 5: Astronomy -->
-                            <div class="hobby-card">
-                                <div class="hobby-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
-                                </div>
-                                <h3 class="tw"><span>//</span>Astronomie</h3>
-                                <p class="tw">Astrophilie, contemplation et observation en astronome amateur.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section id="competences" data-tw-stagger="20">
-                    <!-- Big decorative // in the background -->
-                    <span class="deco-skills" aria-hidden="true">//</span>
-
-                    <h2 class="tw" data-keep data-speed="110" data-n="1"><span>//</span>Compétences<span class="cursor" aria-hidden="true"></span></h2>
-
-                    <h3 class="skills-label"><span aria-hidden="true">//</span>Hard skills — technique</h3>
-
-                    <div class="skills-grid">
-                        <div class="skill-card">
-                            <h3 class="tw"><span>//</span>Langages & Programmation</h3>
-                            <h4 class="tw">Java · Python · SQL · Bash</h4>
-                            <ul>
-                                <li><span>&gt;</span><span class="tw"> Java : POO, génériques, Maven & Gradle</span></li>
-                                <li><span>&gt;</span><span class="tw"> Python : scripts CLI, traitement de fichiers</span></li>
-                                <li><span>&gt;</span><span class="tw"> SQL : modèle relationnel, contraintes, jointures</span></li>
-                                <li><span>&gt;</span><span class="tw"> Bash : scripts d'automatisation</span></li>
-                                <li><span>&gt;</span><span class="tw"> Algorithmique : structures de données, récursivité</span></li>
-                            </ul>
-                        </div>
-                        <div class="skill-card">
-                            <h3 class="tw"><span>//</span>Web Frontend</h3>
-                            <h4 class="tw">HTML5 · CSS3 · JavaScript</h4>
-                            <ul>
-                                <li><span>&gt;</span><span class="tw"> HTML sémantique & accessibilité (ARIA, focus, clavier)</span></li>
-                                <li><span>&gt;</span><span class="tw"> CSS : responsive mobile-first, Flexbox, Grid, container queries</span></li>
-                                <li><span>&gt;</span><span class="tw"> JavaScript : DOM, fetch / async, modules, IntersectionObserver</span></li>
-                                <li><span>&gt;</span><span class="tw"> Thème clair/sombre, CSS écrit à la main, zéro framework</span></li>
-                            </ul>
-                        </div>
-                        <div class="skill-card">
-                            <h3 class="tw"><span>//</span>Web Backend & Données</h3>
-                            <h4 class="tw">Node.js · Express · PostgreSQL · Redis</h4>
-                            <ul>
-                                <li><span>&gt;</span><span class="tw"> API REST Express, architecture 3-tier</span></li>
-                                <li><span>&gt;</span><span class="tw"> PostgreSQL : schéma, CRUD complet, scripts de seed</span></li>
-                                <li><span>&gt;</span><span class="tw"> Authentification : JWT + hachage bcrypt</span></li>
-                                <li><span>&gt;</span><span class="tw"> Redis : file de messages entre services</span></li>
-                                <li><span>&gt;</span><span class="tw"> Service Java (Maven) intégré à la chaîne</span></li>
-                            </ul>
-                        </div>
-                        <div class="skill-card">
-                            <h3 class="tw"><span>//</span>Conteneurs & CI/CD</h3>
-                            <h4 class="tw">Docker · Compose · GitHub Actions</h4>
-                            <ul>
-                                <li><span>&gt;</span><span class="tw"> Dockerfile multi-stage, images Node et Java</span></li>
-                                <li><span>&gt;</span><span class="tw"> Compose : 5 services (poll, worker, result, Redis, PostgreSQL)</span></li>
-                                <li><span>&gt;</span><span class="tw"> Secrets, variables d'environnement & .dockerignore</span></li>
-                                <li><span>&gt;</span><span class="tw"> GitHub Actions : lint, build, tests unitaires, couverture</span></li>
-                                <li><span>&gt;</span><span class="tw"> Actions épinglées par SHA, CI reproductible</span></li>
-                            </ul>
-                        </div>
-                        <div class="skill-card">
-                            <h3 class="tw"><span>//</span>Systèmes & Réseau</h3>
-                            <h4 class="tw">Linux · TCP/IP · nftables · UFW</h4>
-                            <ul>
-                                <li><span>&gt;</span><span class="tw"> Administration Linux : paquets, services, permissions</span></li>
-                                <li><span>&gt;</span><span class="tw"> Réseau : TCP/IP, DHCP, DNS, filtrage nftables</span></li>
-                                <li><span>&gt;</span><span class="tw"> Durcissement d'un poste : UFW, fail2ban, ClamAV, Lynis</span></li>
-                            </ul>
-                        </div>
-                        <div class="skill-card">
-                            <h3 class="tw"><span>//</span>IA & Agents</h3>
-                            <h4 class="tw">Vibe CLI · Mistral · DeepSeek</h4>
-                            <ul>
-                                <li><span>&gt;</span><span class="tw"> Pilotage d'un agent de code en CLI, modèles Mistral et DeepSeek</span></li>
-                                <li><span>&gt;</span><span class="tw"> Prompts structurés : contexte, contraintes, critères d'acceptation</span></li>
-                                <li><span>&gt;</span><span class="tw"> Vérification systématique : relecture du diff, du rendu, des tests</span></li>
-                                <li><span>&gt;</span><span class="tw"> Permissions & hooks : garde-fous et co-authoring des commits</span></li>
-                                <li><span>&gt;</span><span class="tw"> Connecteurs MCP : fichiers, GitHub, notifications</span></li>
-                                <li><span>&gt;</span><span class="tw"> Capitalisation : skills, sous-agents, notes de session</span></li>
-                            </ul>
-                        </div>
-                        <div class="skill-card">
-                            <h3 class="tw"><span>//</span>Outils & Méthode</h3>
-                            <h4 class="tw">Git · Documentation · Obsidian</h4>
-                            <ul>
-                                <li><span>&gt;</span><span class="tw"> Git & GitHub : branches, pull requests, worktrees, conventions</span></li>
-                                <li><span>&gt;</span><span class="tw"> Documentation technique : README, notes de conception</span></li>
-                                <li><span>&gt;</span><span class="tw"> Diagnostic & débogage : console, logs, lecture de diff</span></li>
-                                <li><span>&gt;</span><span class="tw"> Capitalisation : second cerveau PARA (Obsidian)</span></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <h3 class="skills-label"><span aria-hidden="true">//</span>Soft skills — savoir-être</h3>
-
-                    <div class="skills-grid">
-                        <div class="skill-card is-soft">
-                            <ul>
-                                <li><span>&gt;</span><span class="tw"> Communication & travail en équipe — binôme EpiFight, groupe K-YOU</span></li>
-                                <li><span>&gt;</span><span class="tw"> Autonomie — conception, développement et mise en ligne en solo</span></li>
-                                <li><span>&gt;</span><span class="tw"> Adaptabilité — parcours pharma, communication, puis informatique</span></li>
-                                <li><span>&gt;</span><span class="tw"> Rigueur & méthode — conventions, commits explicites, relecture</span></li>
-                                <li><span>&gt;</span><span class="tw"> Résolution de problèmes — hypothèses, logs, vérification systématique</span></li>
-                                <li><span>&gt;</span><span class="tw"> Gestion du temps — EpiFight livré en trois semaines à deux</span></li>
-                                <li><span>&gt;</span><span class="tw"> Curiosité technique — veille, notes, second cerveau Obsidian</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-                <section id="parcours" data-tw-stagger="20">
-                <!-- Big decorative // in the background (same size as the skills one) -->
-                <span class="deco-career" aria-hidden="true">//</span>
-
-                <h2 class="tw" data-keep data-speed="110" data-n="1"><span>//</span>Parcours<span class="cursor" aria-hidden="true"></span></h2>
-
-                <p class="career-intro tw"><span>//</span>Un parcours atypique, de l'industrie pharmaceutique à la communication, qui m'a appris à m'adapter vite, à travailler avec méthode et à garder mon sang-froid.</p>
-
-                <div class="career-grid">
-                    <!-- Experience column -->
-                    <div class="career-column">
-                        <h3 class="tw"><span>//</span>Expériences</h3>
-                        <div class="timeline">
-                            <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="accent-square"></span>Mai 2024 à juin 2025 · Molsheim</div>
-                                <h4 class="tw"><span>//</span>Opérateur de production et formateur, Merck Group</h4>
-                                <p class="tw">Conduite de ligne en salle blanche, contrôle qualité et formation des nouveaux arrivants, dans un environnement à procédures strictes.</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="accent-square"></span>Nov. à déc. 2022 · Brumath</div>
-                                <h4 class="tw"><span>//</span>Chargé de communication et marketing, Losberger De Boer</h4>
-                                <p class="tw">Veille concurrentielle, plan de communication, newsletter et nouveau document RSE.</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="accent-square"></span>Mai à juin 2022 · Schirmeck</div>
-                                <h4 class="tw"><span>//</span>Chargé de communication, Office de Tourisme de la vallée de la Bruche</h4>
-                                <p class="tw">Benchmarking TikTok et Instagram, affiches, événements et vidéos de promotion.</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="accent-square"></span>2020 à 2022</div>
-                                <h4 class="tw"><span>//</span>Stages en communication, Studio7 et Centre équestre des deux rives</h4>
-                                <p class="tw">Chartes graphiques, refonte de site internet et supports de communication.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Education column -->
-                    <div class="career-column">
-                        <h3 class="tw"><span>//</span>Formation</h3>
-                        <div class="timeline">
-                            <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="accent-square"></span>2026 à 2029</div>
-                                <h4 class="tw"><span>//</span>Pré-Master of science/Master of science Cybersécurité Epitech, Strasbourg</h4>
-                                <p class="tw">Pédagogie par projets avant une spécialisation en cybersécurité. Au programme : site JobBoard en architecture 3-tier, application Redditech avec OAuth2 et API REST, CI/CD avec Jenkins.</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="accent-square"></span>2021 à 2023</div>
-                                <h4 class="tw"><span>//</span>BTS Communication, Lycée René Cassin, Strasbourg</h4>
-                                <p class="tw">Analyse de marché et de la concurrence, gestion de projets, de budgets et de délais.</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="accent-square"></span>2018 à 2020</div>
-                                <h4 class="tw"><span>//</span>DUT MMI, IUT Saint-Dié</h4>
-                                <p class="tw">Cahiers des charges, conception de sites et d'applications (HTML, CSS, JavaScript, PHP), première approche des réseaux.</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="accent-square"></span>Avril 2019</div>
-                                <h4 class="tw"><span>//</span>5 jours pour entreprendre, CCI Campus Alsace</h4>
-                                <p class="tw">Business plan, financement, stratégie commerciale et obligations légales.</p>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-date tw"><span class="accent-square"></span>2014 à 2017</div>
-                                <h4 class="tw"><span>//</span>Bac Pro RPIP, Lycée Gutenberg</h4>
-                                <p class="tw">Chaîne graphique print et web, mention assez bien.</p>
-                            </div>
-                        </div>
+                <div class="hero__content">
+                    <p class="tag">&lt;portfolio&gt; // SÉRIE 01</p>
+                    <h1 id="accueil-title" class="hero__title">Je construis<span class="outline">le numérique.</span></h1>
+                    <p class="hero__intro">Moi, c’est Robin. Étudiant en Pré-MSc à Epitech Strasbourg, j’assemble du code, des interfaces et des systèmes.</p>
+                    <p class="hero__facts">Alternance de 2,5 ans · rythme 2 semaines école / 4 à 6 semaines entreprise</p>
+                    <div class="hero__actions">
+                        <a class="btn btn--outline" href="medias/CV_Robin_Milanini_informatique.pdf" download>Voir mon CV <span class="btn__arrow" aria-hidden="true">↗</span></a>
+                        <a class="btn btn--ghost" href="#contact">Me contacter</a>
                     </div>
                 </div>
-                </section>
-                <section id="projets">
-                    <!-- Big decorative // in the background -->
-                    <span class="deco-projects" aria-hidden="true">//</span>
 
-                    <h2 class="tw" data-keep data-speed="110" data-n="1"><span>//</span>Projets<span class="cursor" aria-hidden="true"></span></h2>
+                <p class="hero__plate"><span class="plate">Brique par brique.</span></p>
+                <p class="hero__name">Robin Milanini</p>
+                <p class="hero__status"><span class="dot" aria-hidden="true"></span>En recherche d’alternance · janvier 2027</p>
+            </div>
 
-                    <!-- Divider / category header -->
-                    <div class="projects-divider">
-                        <span>Projets scolaires</span>
+            <div class="tools" aria-label="Dans ma boîte à outils">
+                <p class="tools__label">Dans ma boîte à outils</p>
+                <div class="tools__track" aria-hidden="true">
+                    <span>Java</span><span>Python</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span><span>Linux</span><span>Bash</span><span>JavaScript</span><span>Git</span><span>GitHub Actions</span><span>Redis</span><span>nftables</span>
+                </div>
+            </div>
+
+            <p class="hero__cue"><span class="cue__arrow" aria-hidden="true">→</span> Défile pour suivre le tracé</p>
+        </section>
+
+        <!-- ============================ 01 · PROJETS ============================ -->
+        <section id="projets" class="panel panel--yellow" aria-labelledby="projets-title">
+            <div class="panel__inner">
+                <p class="mark"><span aria-hidden="true">01 //</span> Projets</p>
+                <p class="fig fig--right">5 PROJETS / ÉCOLE &amp; PERSONNEL</p>
+
+                <h2 id="projets-title" class="title">Projets choisis.</h2>
+                <p class="lede">Trois façons d’assembler du code, des interfaces et des systèmes.</p>
+
+                <div class="project-grid">
+                    <article class="project">
+                        <span class="project__index">/01</span>
+                        <img class="project__shot" src="medias/chocolatine.webp" width="1200" height="600" loading="lazy" decoding="async"
+                             alt="Aperçu du projet Chocolatine : calculatrice en ligne de commande et interface web">
+                        <h3 class="project__name">Chocolatine</h3>
+                        <p class="project__text">Calculatrice de précision arbitraire : une CLI en C, une interface React et une chaîne CI.</p>
+                        <p class="project__tags">C · TypeScript · React · CI</p>
+                        <a class="link" href="https://github.com/robinmilanini-byte/chocolatine" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    </article>
+
+                    <article class="project">
+                        <span class="project__index">/02</span>
+                        <img class="project__shot" src="medias/popeye.webp" width="1200" height="600" loading="lazy" decoding="async"
+                             alt="Aperçu du projet Popeye : page de vote et résultats d’un sondage en direct">
+                        <h3 class="project__name">Popeye</h3>
+                        <p class="project__text">Deux interfaces pour un même sondage : le vote d’un côté, les résultats en direct de l’autre.</p>
+                        <p class="project__tags">Redis · PostgreSQL · Docker</p>
+                        <a class="link" href="https://github.com/robinmilanini-byte/popeye" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    </article>
+
+                    <article class="project">
+                        <span class="project__index">/03</span>
+                        <img class="project__shot" src="medias/epifight.webp" width="1600" height="720" loading="lazy" decoding="async"
+                             alt="Capture du jeu EpiFight : deux divinités en pixel art s’affrontent">
+                        <h3 class="project__name">EpiFight</h3>
+                        <p class="project__text">Jeu de combat 2D en pixel art. Deux dieux de l’Olympe s’affrontent sur un même clavier.</p>
+                        <p class="project__tags">Java · LibGDX · Pixel art</p>
+                        <a class="link" href="https://github.com/robinmilanini-byte/EpiFight" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    </article>
+                </div>
+
+                <div class="project-row">
+                    <article class="project project--wide">
+                        <span class="project__index">FIG. 04</span>
+                        <img class="project__shot" src="medias/thumbs/k-you.webp" width="800" height="500" loading="lazy" decoding="async"
+                             alt="Aperçu du projet K-YOU : liste d’offres d’emploi">
+                        <div>
+                            <h3 class="project__name">K-YOU</h3>
+                            <p class="project__text">Plateforme d’offres d’emploi avec espace d’administration.</p>
+                            <p class="project__tags">Node.js · Express · PostgreSQL</p>
+                            <a class="link" href="https://github.com/robinmilanini-byte/K-YOU" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project project--wide">
+                        <span class="project__index">FIG. 05</span>
+                        <img class="project__shot" src="medias/thumbs/portfolio.webp" width="800" height="500" loading="lazy" decoding="async"
+                             alt="Aperçu du portfolio : nom et portrait sur fond jaune">
+                        <div>
+                            <h3 class="project__name">Portfolio [RM]</h3>
+                            <p class="project__text">Ce site, développé à la main, sans framework.</p>
+                            <p class="project__tags">HTML · CSS · JavaScript</p>
+                            <a class="link" href="https://github.com/robinmilanini-byte/robinmilanini-byte.github.io" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="panel__foot"><a class="link link--big" href="https://github.com/robinmilanini-byte" target="_blank" rel="noopener">Tous mes projets sur GitHub <span aria-hidden="true">↗</span></a></p>
+            </div>
+        </section>
+
+        <!-- ========================== 02 · COMPÉTENCES ========================== -->
+        <section id="competences" class="panel panel--ink" aria-labelledby="competences-title">
+            <div class="panel__inner">
+                <p class="mark"><span aria-hidden="true">02 //</span> Compétences</p>
+                <p class="fig fig--right">6 MODULES</p>
+
+                <h2 id="competences-title" class="title">Ma boîte à outils.</h2>
+                <p class="lede">Des outils pour coder, déployer et comprendre ce qui se passe sous le capot.</p>
+
+                <div class="modules">
+                    <article class="module module--blue">
+                        <img class="module__picto" src="medias/icons/picto-07.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
+                        <p class="module__num">MOD. 01</p>
+                        <h3 class="module__name">Langages</h3>
+                        <p class="module__stack">Java · Python · SQL · Bash</p>
+                        <p class="module__text">POO, scripts et automatisation.</p>
+                    </article>
+
+                    <article class="module module--ivory">
+                        <img class="module__picto" src="medias/icons/picto-02.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
+                        <p class="module__num">MOD. 02</p>
+                        <h3 class="module__name">Interfaces web</h3>
+                        <p class="module__stack">HTML · CSS · JavaScript</p>
+                        <p class="module__text">Responsive, accessibilité et interfaces sans framework.</p>
+                    </article>
+
+                    <article class="module module--yellow">
+                        <img class="module__picto" src="medias/icons/picto-11.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
+                        <p class="module__num">MOD. 03</p>
+                        <h3 class="module__name">API &amp; données</h3>
+                        <p class="module__stack">Node.js · Express · PostgreSQL · Redis</p>
+                        <p class="module__text">API REST, bases relationnelles et files de messages.</p>
+                    </article>
+
+                    <article class="module">
+                        <img class="module__picto" src="medias/icons/picto-04.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
+                        <p class="module__num">MOD. 04</p>
+                        <h3 class="module__name">Conteneurs &amp; CI/CD</h3>
+                        <p class="module__stack">Docker · Compose · GitHub Actions</p>
+                        <p class="module__text">Des services conteneurisés et des tests automatisés.</p>
+                    </article>
+
+                    <article class="module">
+                        <img class="module__picto" src="medias/icons/picto-05.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
+                        <p class="module__num">MOD. 05</p>
+                        <h3 class="module__name">Systèmes &amp; réseaux</h3>
+                        <p class="module__stack">Linux · TCP/IP · DNS · nftables · UFW</p>
+                        <p class="module__text">Administration Linux, diagnostic et filtrage réseau.</p>
+                    </article>
+
+                    <article class="module">
+                        <img class="module__picto" src="medias/icons/picto-03.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
+                        <p class="module__num">MOD. 06</p>
+                        <h3 class="module__name">Outils, méthode &amp; IA</h3>
+                        <p class="module__stack">Git · Obsidian · Vibe CLI</p>
+                        <p class="module__text">Documentation, relecture et tests de changements assistés par IA.</p>
+                    </article>
+                </div>
+
+                <div class="soft">
+                    <p class="soft__label">Savoir-être</p>
+                    <ul class="soft__list">
+                        <li>Communication</li>
+                        <li>Autonomie</li>
+                        <li>Adaptabilité</li>
+                        <li>Rigueur</li>
+                        <li>Résolution de problèmes</li>
+                        <li>Gestion du temps</li>
+                        <li>Curiosité</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================== 03 · PARCOURS =========================== -->
+        <section id="parcours" class="panel panel--ivory" aria-labelledby="parcours-title">
+            <div class="panel__inner">
+                <p class="mark"><span aria-hidden="true">03 //</span> Parcours</p>
+                <p class="fig fig--right">FORMATION &amp; EXPÉRIENCES / DEPUIS 2014</p>
+
+                <h2 id="parcours-title" class="title">Un parcours qui s’assemble.</h2>
+                <p class="lede">La communication, l’industrie pharmaceutique, puis l’informatique.</p>
+
+                <div class="timelines">
+                    <div class="timeline timeline--blue">
+                        <h3 class="timeline__head"><img src="medias/icons/picto-06.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy">Formation</h3>
+                        <ol class="timeline__list">
+                            <li>
+                                <p class="timeline__date">2026 – 2029</p>
+                                <p class="timeline__name">Epitech Strasbourg</p>
+                                <p class="timeline__text">Pré-MSc / MSc Cybersécurité</p>
+                                <p class="timeline__text">Apprentissage par projets</p>
+                            </li>
+                            <li>
+                                <p class="timeline__date">2021 – 2023</p>
+                                <p class="timeline__name">BTS Communication</p>
+                                <p class="timeline__text">Lycée René Cassin · Strasbourg</p>
+                                <p class="timeline__text">Gestion de projets et analyse de marché</p>
+                            </li>
+                            <li>
+                                <p class="timeline__date">2018 – 2020</p>
+                                <p class="timeline__name">DUT MMI</p>
+                                <p class="timeline__text">IUT de Saint-Dié-des-Vosges</p>
+                                <p class="timeline__text">Conception web et premiers réseaux</p>
+                            </li>
+                            <li>
+                                <p class="timeline__date">Avr. 2019</p>
+                                <p class="timeline__name">5 jours pour entreprendre</p>
+                                <p class="timeline__text">CCI Campus Alsace</p>
+                                <p class="timeline__text">Business plan et stratégie commerciale</p>
+                            </li>
+                            <li>
+                                <p class="timeline__date">2014 – 2017</p>
+                                <p class="timeline__name">Bac pro RPIP</p>
+                                <p class="timeline__text">Lycée Gutenberg</p>
+                                <p class="timeline__text">Chaîne graphique print et web</p>
+                            </li>
+                        </ol>
                     </div>
 
-                    <!-- Academic project grid -->
-                    <div class="projects-grid">
-                        <div class="project-card" data-title="CHOCLATINE" data-img="medias/chocolatine.webp" data-desc="Calculatrice d'entiers de taille arbitraire, écrite deux fois : une CLI en C et une interface web en TypeScript/React. Un pipeline GitHub Actions construit, teste et lint les deux versions, puis ne miroite vers un second dépôt que le code qui passe tous les contrôles." data-tags="C · TypeScript · React · GitHub Actions" data-link="https://github.com/robinmilanini-byte/chocolatine">
-                            <img class="project-thumb" src="medias/thumbs/chocolatine.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aperçu du projet Chocolatine : calculatrice en ligne de commande et interface web">
-                            <h3 class="tw"><span>//</span>CHOCLATINE</h3>
-                            <p class="tw">Calculatrice de précision arbitraire : CLI en C et interface React, derrière une CI qui ne miroite que le code vert.</p>
-                            <div class="project-tags tw">C · TypeScript · GitHub Actions</div>
-                        </div>
-
-                        <div class="project-card" data-title="POPEYE" data-img="medias/popeye.webp" data-desc="Sondage en ligne en temps réel, en trois services chaînés. Le premier reçoit les votes et les pousse dans Redis, un worker les consomme et les enregistre dans PostgreSQL, le troisième affiche les résultats qui se mettent à jour en direct." data-tags="Redis · PostgreSQL · Docker · Temps réel" data-link="https://github.com/robinmilanini-byte/popeye">
-                            <img class="project-thumb" src="medias/thumbs/popeye.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aperçu du projet Popeye : page de vote et résultats d'un sondage en direct">
-                            <h3 class="tw"><span>//</span>POPEYE</h3>
-                            <p class="tw">Sondage en direct : on vote sur une page, les résultats s'actualisent en temps réel sur une autre.</p>
-                            <div class="project-tags tw">Redis · PostgreSQL · Docker</div>
-                        </div>
-
-                        <div class="project-card" data-title="EPIFIGHT" data-img="medias/epifight.webp" data-desc="Jeu de combat 2D en Java et LibGDX, réalisé à deux en trois semaines. Des divinités de l'Olympe s'affrontent en rounds, deux joueurs sur un même clavier, avec écran titre et écran de victoire. Direction artistique en pixel art inspirée du moteur M.U.G.E.N." data-tags="Java · LibGDX · Pixel art · Game design" data-link="https://github.com/robinmilanini-byte/EpiFight">
-                            <img class="project-thumb" src="medias/thumbs/epifight.webp" width="800" height="500" loading="lazy" decoding="async" alt="Capture du jeu EpiFight : deux divinités en pixel art s'affrontent">
-                            <h3 class="tw"><span>//</span>EPIFIGHT</h3>
-                            <p class="tw">Jeu de combat 2D en pixel art : deux dieux de l'Olympe s'affrontent à deux joueurs sur un même clavier.</p>
-                            <div class="project-tags tw">Java · LibGDX · Pixel art</div>
-                        </div>
-
-                        <div class="project-card" data-title="K-YOU" data-img="medias/Jobboard.webp" data-desc="Site d'offres d'emploi réalisé en équipe sur deux semaines : une API Express et une base PostgreSQL, servies par la même application que le front JavaScript. J'ai pris en charge la conception du schéma SQL et les scripts de seed, le CRUD sur l'ensemble des tables, l'espace d'administration et la rédaction du README technique." data-tags="Node.js · Express · PostgreSQL · JavaScript" data-link="https://github.com/robinmilanini-byte/K-YOU">
-                            <img class="project-thumb" src="medias/thumbs/k-you.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aperçu du projet K-YOU : liste d'offres d'emploi">
-                            <h3 class="tw"><span>//</span>K-YOU</h3>
-                            <p class="tw">Plateforme d'offres d'emploi : API Express/PostgreSQL, CRUD complet et espace d'administration.</p>
-                            <div class="project-tags tw">Node.js · Express · PostgreSQL</div>
-                        </div>
-
-                        <div class="project-card" data-title="PORTFOLIO [RM]" data-img="medias/Portfolio_RM.webp" data-desc="Ce portfolio, codé à la main en HTML, CSS et JavaScript sans aucun framework. Typographie animée, mode sombre persistant, mise en page responsive et charte graphique minimaliste construite autour du bleu et du gris." data-tags="HTML · CSS · JavaScript" data-link="https://github.com/robinmilanini-byte/robinmilanini-byte.github.io">
-                            <img class="project-thumb" src="medias/thumbs/portfolio.webp" width="800" height="500" loading="lazy" decoding="async" alt="Aperçu du portfolio : nom et portrait sur fond bleu">
-                            <h3 class="tw"><span>//</span>PORTFOLIO [RM]</h3>
-                            <p class="tw">Ce site : codé à la main, animations de frappe, mode sombre et charte minimaliste.</p>
-                            <div class="project-tags tw">HTML · CSS · JavaScript</div>
-                        </div>
+                    <div class="timeline timeline--coral">
+                        <h3 class="timeline__head"><img src="medias/icons/picto-09.svg" alt="" aria-hidden="true" width="28" height="28" loading="lazy">Expériences</h3>
+                        <ol class="timeline__list">
+                            <li>
+                                <p class="timeline__date">Mai 2024 – juin 2025</p>
+                                <p class="timeline__name">Merck Group</p>
+                                <p class="timeline__text">Opérateur de production et formateur · Molsheim</p>
+                                <p class="timeline__text">Salle blanche, contrôle qualité et formation</p>
+                            </li>
+                            <li>
+                                <p class="timeline__date">Nov. – déc. 2022</p>
+                                <p class="timeline__name">Losberger De Boer</p>
+                                <p class="timeline__text">Communication et marketing · Brumath</p>
+                                <p class="timeline__text">Veille, newsletter et document RSE</p>
+                            </li>
+                            <li>
+                                <p class="timeline__date">Mai – juin 2022</p>
+                                <p class="timeline__name">Office de Tourisme</p>
+                                <p class="timeline__text">Vallée de la Bruche · Schirmeck</p>
+                                <p class="timeline__text">Réseaux sociaux, affiches et événements</p>
+                            </li>
+                            <li>
+                                <p class="timeline__date">2020 – 2022</p>
+                                <p class="timeline__name">Stages en communication</p>
+                                <p class="timeline__text">Studio7 · Centre équestre des deux rives</p>
+                                <p class="timeline__text">Identité visuelle, site web et supports</p>
+                            </li>
+                        </ol>
                     </div>
-                </section>
-                <section id="contact">
-                    <!-- Big white decorative // in the background -->
-                    <span class="deco-contact" aria-hidden="true">//</span>
+                </div>
 
-                    <h2 class="tw" data-keep data-speed="110" data-n="1"><span>//</span>CONTACT<span class="cursor cursor-white" aria-hidden="true"></span></h2>
+                <div class="panel__foot panel__foot--split">
+                    <p class="thread"><span>Fil conducteur</span> Créer, travailler avec méthode et transmettre.</p>
+                    <a class="btn btn--outline" href="medias/CV_Robin_Milanini_informatique.pdf" download>Télécharger le CV <span class="btn__arrow" aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
 
-                    <p class="contact-intro tw"><span>//</span>Disponible pour une alternance à partir de janvier 2027, aux domaines des systèmes, réseaux, DevOps et cybersécurité. Écris-moi ou télécharge mon CV.</p>
+        <!-- =========================== 04 · À PROPOS =========================== -->
+        <section id="apropos" class="panel panel--ivory" aria-labelledby="apropos-title">
+            <div class="panel__inner">
+                <p class="mark"><span aria-hidden="true">04 //</span> À propos</p>
+                <p class="fig fig--right">5 CENTRES D’INTÉRÊT</p>
 
-                    <form action="https://formspree.io/f/meaazvnv" method="post" class="contact-form">
-                        <!-- Honeypot: invisible to visitors, filled by bots, dropped by Formspree. -->
-                        <input type="text" name="_gotcha" id="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        
-                        <div class="form-group">
-                            <label for="name"><span>//</span>Nom</label>
-                            <input id="name" name="name" autocomplete="name" maxlength="100" required>
-                        </div>
+                <h2 id="apropos-title" class="title">Quand je ne code pas.</h2>
+                <p class="lede">J’aime comprendre comment les choses fonctionnent, du moteur d’une voiture au ciel qu’on observe la nuit.</p>
 
-                        <div class="form-group">
-                            <label for="email"><span>//</span>Email</label>
-                            <input id="email" type="email" name="email" autocomplete="email" maxlength="254" required>
-                        </div>
+                <p class="about__text">Au-delà du code et de la technique, je suis quelqu’un de profondément curieux et méthodique. Mon parcours atypique m’a permis de développer une grande adaptabilité, un sens aigu du détail et une ouverture d’esprit transversale.</p>
 
-                        <div class="form-group">
-                            <label for="subject"><span>//</span>Sujet</label>
-                            <select id="subject" name="subject" required>
-                                <option value="" disabled selected>Sélectionner un sujet</option>
-                                <option value="Alternance">Proposition d'alternance</option>
-                                <option value="Projet">Collaboration / Projet</option>
-                                <option value="Autre">Autre</option>
-                            </select>
-                        </div>
+                <ul class="interests">
+                    <li class="interest">
+                        <img src="medias/icons/picto-08.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
+                        <h3>Tech &amp; IA</h3>
+                        <p>Veille et nouvelles technologies.</p>
+                    </li>
+                    <li class="interest">
+                        <img src="medias/icons/picto-12.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
+                        <h3>Automobile</h3>
+                        <p>Mécanique et design.</p>
+                    </li>
+                    <li class="interest">
+                        <img src="medias/icons/picto-16.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
+                        <h3>Musique</h3>
+                        <p>Composition sur FL Studio.</p>
+                    </li>
+                    <li class="interest">
+                        <img src="medias/icons/picto-14.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
+                        <h3>Astronomie</h3>
+                        <p>Observation du ciel.</p>
+                    </li>
+                    <li class="interest">
+                        <img src="medias/icons/picto-13.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy">
+                        <h3>Style &amp; parfums</h3>
+                        <p>Matières et parfumerie.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
-                        <div class="form-group">
-                            <label for="message"><span>//</span>Message</label>
-                            <textarea id="message" name="message" rows="5" maxlength="2000" required></textarea>
-                        </div>
+        <!-- ============================ 05 · CONTACT ============================ -->
+        <section id="contact" class="panel panel--blue" aria-labelledby="contact-title">
+            <div class="panel__inner">
+                <img class="piece piece--blue-soft" src="medias/pieces/brick-blue-soft.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
 
-                        <button type="submit" class="btn-submit"><span>//</span>ENVOYER</button>
-                    </form>
+                <p class="mark"><span aria-hidden="true">05 //</span> Contact</p>
+                <p class="fig fig--right">FIN DU CHEMIN</p>
 
-                    <div class="contact-links">
-                        <a href="medias/CV_Robin_Milanini_informatique.pdf" download class="btn-link fill"><span>//</span>TÉLÉCHARGER LE CV</a>
-                        <a href="https://www.linkedin.com/in/robin-milanini-22b701175/" target="_blank" rel="noopener" class="btn-link outline"><span>//</span>LINKEDIN</a>
-                        <a href="https://github.com/robinmilanini-byte" target="_blank" rel="noopener" class="btn-link outline"><span>//</span>GITHUB</a>
+                <h2 id="contact-title" class="title">On construit quoi ensemble ?</h2>
+                <p class="lede">Je cherche une alternance en systèmes, réseaux, DevOps ou cybersécurité.</p>
+
+                <p class="contact__badge">Janvier 2027 · Strasbourg</p>
+
+                <ul class="contact__links">
+                    <li><a class="link" href="medias/CV_Robin_Milanini_informatique.pdf" download>Télécharger le CV <span aria-hidden="true">↗</span></a></li>
+                    <li><a class="link" href="https://www.linkedin.com/in/robin-milanini-22b701175/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+                    <li><a class="link" href="https://github.com/robinmilanini-byte" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+                </ul>
+
+                <form class="form" action="https://formspree.io/f/meaazvnv" method="post">
+                    <h3 class="form__title">Écris-moi.</h3>
+
+                    <!-- Honeypot: invisible to visitors, filled by bots, dropped by Formspree. -->
+                    <p class="honeypot"><label for="company">Société</label><input type="text" id="company" name="_gotcha" tabindex="-1" autocomplete="off"></p>
+
+                    <div class="form__row">
+                        <p class="field">
+                            <label for="name">Nom</label>
+                            <input type="text" id="name" name="name" required autocomplete="name" placeholder="Ton nom">
+                        </p>
+                        <p class="field">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required autocomplete="email" placeholder="ton@email.fr">
+                        </p>
                     </div>
-                </section>
-            </main>
-        </div>
-    </div>
-    <footer>
-        <p>@2026 - Robin Milanini · <a href="mentions-legales.html" class="footer-link">Mentions Légales</a></p>
-    </footer>
-    <!-- Modal window for the project details -->
-    <div id="project-modal" class="modal" aria-hidden="true">
-        <div class="modal-backdrop"></div>
-        <div class="modal-content">
-            <button class="modal-close" aria-label="Fermer la fenêtre">&times;</button>
-            <h3 id="modal-title"><span aria-hidden="true">//</span><span id="modal-title-text">Titre du projet</span></h3>
-            <img id="modal-img" src="" alt="Aperçu du projet" class="modal-img">
-            <p id="modal-desc">Description détaillée...</p>
-            <div id="modal-tags" class="project-tags">Tags</div>
-            <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn-link fill"><span>//</span>VOIR LE PROJET</a>
-        </div>
-    </div>
 
-    <!-- External script -->
+                    <p class="field">
+                        <label for="subject">Sujet</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Sélectionner un sujet</option>
+                            <option value="Proposition d'alternance">Proposition d’alternance</option>
+                            <option value="Collaboration / Projet">Collaboration / Projet</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </p>
+
+                    <p class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="3" required placeholder="Parle-moi de ton projet ou de ton offre…"></textarea>
+                    </p>
+
+                    <p class="form__foot">
+                        <button type="submit" class="btn btn--ink">Envoyer le message <span class="btn__arrow" aria-hidden="true">→</span></button>
+                        <span class="form__hint">Tous les champs sont requis.</span>
+                    </p>
+                    <p class="form__status" role="status" aria-live="polite"></p>
+                </form>
+
+                <footer class="footer">
+                    <p>© 2026 Robin Milanini</p>
+                    <p><a class="link" href="mentions-legales.html">Mentions légales <span aria-hidden="true">↗</span></a></p>
+                    <p>Construit brique par brique <span aria-hidden="true">&lt;/portfolio&gt;</span></p>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- Progress menu: a capsule with the current label, dots for the others. -->
+    <nav class="progress" id="progress" aria-label="Sections du parcours">
+        <a class="progress__item is-active" href="#accueil" aria-current="true"><span class="progress__dot" aria-hidden="true"></span><span class="progress__label">Accueil</span></a>
+        <a class="progress__item" href="#projets"><span class="progress__dot" aria-hidden="true"></span><span class="progress__label">Projets</span></a>
+        <a class="progress__item" href="#competences"><span class="progress__dot" aria-hidden="true"></span><span class="progress__label">Compétences</span></a>
+        <a class="progress__item" href="#parcours"><span class="progress__dot" aria-hidden="true"></span><span class="progress__label">Parcours</span></a>
+        <a class="progress__item" href="#apropos"><span class="progress__dot" aria-hidden="true"></span><span class="progress__label">À propos</span></a>
+        <a class="progress__item" href="#contact"><span class="progress__dot" aria-hidden="true"></span><span class="progress__label">Contact</span></a>
+    </nav>
+
     <script src="script.js"></script>
 </body>
 </html>
