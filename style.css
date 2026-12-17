@@ -251,6 +251,8 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   inset: 0;
   padding: 0;
   z-index: 1;
+  --mx: 0;
+  --my: 0;
 }
 
 .mark--left {
@@ -338,7 +340,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 
 /* stage: pieces + portrait. The portrait sits in front of the title (the
    "portrait en trois plans" of the maquette), the bricks behind everything. */
-.hero__stage { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.hero__stage { position: absolute; inset: 0; pointer-events: none; }
 
 .hero__portrait {
   position: absolute;
@@ -346,33 +348,39 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   top: 17.9%;
   height: 56.2%;
   width: auto;
-  z-index: 4;
+  z-index: 3;
   filter: drop-shadow(0 22px 40px rgba(27, 27, 32, .16));
 }
 
 .piece {
   position: absolute;
-  z-index: 0;
+  z-index: 1;
   --shift: 0;
-  transform: translate3d(calc(var(--progress, 0) * -1 * var(--shift)), 0, 0);
+  --push-x: 0px;
+  --push-y: 0px;
+  transform: translate3d(
+    calc(var(--progress, 0) * -1 * var(--shift) + var(--mx, 0) * var(--push-x)),
+    calc(var(--my, 0) * var(--push-y)),
+    0
+  );
   will-change: transform;
 }
 /* Positions and blurs read on the maquette: the back plane is soft, the two
    bricks in the foreground are sharp. */
-.piece--blue-left     { left: 19.4%; top: 23.5%; width: 6.4%;  --shift: 10px; filter: blur(3px); }
-.piece--blue-shoulder { left: 35.7%; top: 33.5%; width: 4.7%;  --shift: 12px; filter: blur(2.5px); }
-.piece--blue-floor    { left: 28.8%; top: 64.9%; width: 7.4%;  --shift: 6px;  filter: blur(7px); }
-.piece--ivory-top     { left: 65.6%; top: 19.9%; width: 3.6%;  --shift: 8px;  filter: blur(2px); }
-.piece--coral-right   { left: 65.1%; top: 56.4%; width: 10.2%; --shift: 16px; filter: blur(4.5px); }
-.piece--yellow-top    { left: 76.1%; top: 25.1%; width: 7.9%;  --shift: 28px; }
-.piece--blue-end      { left: 86.2%; top: 38.9%; width: 5.5%;  --shift: 22px; }
+.piece--blue-left     { left: 19.4%; top: 23.5%; width: 6.4%;  --shift: 10px; --push-x: 10px; --push-y: 7px;  filter: blur(3px); }
+.piece--blue-shoulder { left: 35.7%; top: 33.5%; width: 4.7%;  --shift: 12px; --push-x: 14px; --push-y: 9px;  filter: blur(2.5px); }
+.piece--blue-floor    { left: 28.8%; top: 64.9%; width: 7.4%;  --shift: 6px;  --push-x: 8px;  --push-y: 6px;  filter: blur(7px); }
+.piece--ivory-top     { left: 65.6%; top: 19.9%; width: 3.6%;  --shift: 8px;  --push-x: 9px;  --push-y: 6px;  filter: blur(2px); }
+.piece--coral-right   { left: 65.1%; top: 56.4%; width: 10.2%; --shift: 16px; --push-x: 16px; --push-y: 10px; filter: blur(4.5px); }
+.piece--yellow-top    { left: 76.1%; top: 25.1%; width: 7.9%;  --shift: 28px; --push-x: 20px; --push-y: 13px; }
+.piece--blue-end      { left: 86.2%; top: 38.9%; width: 5.5%;  --shift: 22px; --push-x: 18px; --push-y: 11px; }
 
 /* title: two separate lines, "Je construis" upper right, "le numérique."
    lower left and much bigger, half outline half solid */
 .hero__title {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 2;
   margin: 0;
   line-height: 1;
   letter-spacing: -.045em;
@@ -382,6 +390,11 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   position: absolute;
   left: 36%;
   top: 11.9%;
+  transform: translate3d(
+    calc(var(--mx, 0) * -7px - var(--progress, 0) * 16px),
+    calc(var(--my, 0) * -5px),
+    0
+  );
   display: block;
   font-size: clamp(2.6rem, 4.97vw, 5.1rem);
   font-weight: 700;
@@ -392,6 +405,11 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   position: absolute;
   left: 19.05%;
   top: 40.8%;
+  transform: translate3d(
+    calc(var(--mx, 0) * -7px - var(--progress, 0) * 16px),
+    calc(var(--my, 0) * -5px),
+    0
+  );
   display: block;
   font-size: clamp(3.4rem, 10.4vw, 11rem);
   font-weight: 700;
@@ -402,33 +420,34 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 }
 
 /* Second pass of the same line, painted in ivory over the portrait only: the
-   maquette switches the outline colour where the photo starts. The photo alpha
-   channel does the clipping. */
+   maquette switches the outline colour where the photo starts, and the ink line
+   stays hidden behind the photo. The wrapper owns the window, the inner span
+   owns the type, so the layer can drift without moving its frame. */
+.hero__title-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  clip-path: inset(17.9% calc(100% - 34% - 48.9vh) 25.9% 34%);
+}
 .hero__title-overlay {
   position: absolute;
   left: 19.05%;
   top: 40.8%;
-  z-index: 5;
   display: block;
+  transform: translate3d(
+    calc(var(--mx, 0) * -7px - var(--progress, 0) * 16px),
+    calc(var(--my, 0) * -5px),
+    0
+  );
   font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(3.4rem, 10.4vw, 11rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.05em;
   color: transparent;
-  -webkit-text-stroke: 1.6px var(--ivory);
+  -webkit-text-stroke: 1.4px var(--ivory);
   white-space: nowrap;
-  pointer-events: none;
-  /* a plain rectangle over the portrait frame: the maquette switches the title
-     to outline as soon as it reaches the photo, not along its silhouette */
-  -webkit-mask-image: linear-gradient(#000, #000);
-  mask-image: linear-gradient(#000, #000);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: 48.9vh 56.2vh;
-  mask-size: 48.9vh 56.2vh;
-  -webkit-mask-position: 14.95vw -22.86vh;
-  mask-position: 14.95vw -22.86vh;
 }
 
 /* left column: intro, rhythm, actions */
@@ -523,6 +542,8 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 /* ---------------------------------------------------------------- OUTILS */
 /* the black strip of the maquette: label on the left, six tools spread evenly
    across the band, no scroll and no transparency */
+/* the black strip of the maquette: a fixed yellow label, then the tools
+   running under it on a loop */
 .tools {
   position: absolute;
   left: 5%;
@@ -531,8 +552,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   z-index: 7;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: .8rem;
+  gap: 0;
   padding: 1.14rem 4.1rem;
   background: var(--ink);
   color: var(--ivory);
@@ -544,16 +564,43 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   white-space: nowrap;
   overflow: hidden;
 }
+/* the list runs under this veil so items leave instead of being chopped */
+.tools::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 3.6rem;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(27, 27, 32, 0), var(--ink));
+}
 
 .tools__label {
+  position: relative;
+  z-index: 2;
   flex: 0 0 auto;
   margin: 0;
   color: var(--yellow);
   letter-spacing: .02em;
+  padding-right: 4rem;
+  background: var(--ink);
 }
 
-.tools__item { flex: 0 0 auto; }
-.tools__item::before { content: "+"; margin-right: 1.15em; opacity: .55; }
+.tools__track {
+  display: flex;
+  gap: 3.4rem;
+  white-space: nowrap;
+  animation: marquee 46s linear infinite;
+  will-change: transform;
+}
+.tools__track span::before { content: "+"; margin-right: 1.15em; opacity: .55; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
 
 /* ------------------------------------------------------------------ TRAIL */
 .trail {
@@ -1146,11 +1193,8 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .hero__portrait { left: 33%; top: 15.5%; height: 48%; }
   .hero__title-main,
   .hero__title-overlay { top: 39.5%; font-size: clamp(3.4rem, 9.6vw, 11rem); }
-  .hero__title-overlay {
-    -webkit-mask-size: 41.76vh 48vh;
-    mask-size: 41.76vh 48vh;
-    -webkit-mask-position: 13.95vw -24vh;
-    mask-position: 13.95vw -24vh;
+  .hero__title-clip {
+    clip-path: inset(15.5% calc(100% - 33% - 41.76vh) 36.5% 33%);
   }
   .hero__title-top { font-size: clamp(2.2rem, 4.6vw, 5rem); }
   .hero__intro { max-width: 21.5%; font-size: 12.5px; }
@@ -1233,7 +1277,8 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .tag::after { display: none; }
 
   .hero__fig,
-  .hero__title-overlay { display: none; }
+  .hero__title-clip { display: none; }
+  .hero__title-top, .hero__title-main { transform: none; }
   /* the mounting rules only exist on the wide layout */
   .hero::before, .hero::after { display: none; }
   .hero__title { position: static; inset: auto; order: 2; margin: .8rem 0 0; }
@@ -1287,24 +1332,23 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .hero__plate { position: static; order: 4; align-self: center; margin: -2.8rem 0 0; }
   .plate { font-size: 1rem; padding: .45rem .85rem; }
 
+  /* two lines on the phone: the label, then the list running under it */
   .tools {
-    position: static;
+    position: relative;
     order: 5;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: baseline;
-    column-gap: .38rem;
-    row-gap: .72rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .55rem;
     margin: .5rem 0 0;
     padding: .62rem .82rem .85rem;
     font-size: 9px;
     letter-spacing: .03em;
-    overflow: visible;
+    width: 100%;
   }
-  .tools__label { flex: 0 0 100%; }
-  .tools__item { flex: 0 0 auto; }
-  .tools__item::before { content: none; }
-  .tools__item:not(:last-child)::after { content: " ·"; opacity: .75; }
+  .tools__label { flex: 0 0 auto; }
+  .tools__track { gap: 2.2rem; max-width: 100%; }
+  .tools__track span::before { content: none; }
+  .tools__track span::after { content: "·"; margin-left: 1em; opacity: .55; }
 
   .hero__intro { position: static; order: 6; max-width: none; margin-top: .7rem; font-size: .95rem; line-height: 1.4; }
   .hero__facts { display: none; }
@@ -1404,7 +1448,11 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     transition-duration: .001ms !important;
     scroll-behavior: auto !important;
   }
-  .piece { transform: none !important; }
+  .piece,
+  .hero__title-top,
+  .hero__title-main,
+  .hero__title-overlay { transform: none !important; }
+  .tools__track { animation: none; }
 }
 
 /* ============================================================ PAGES ANNEXES

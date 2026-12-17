@@ -73,9 +73,41 @@
   /* --------------------------------------------------------------- parallax */
   function paintParallax() {
     if (!stage) return;
-    const p = reduceMotion.matches ? 0 : clamp(track.scrollLeft / 300, 0, 1);
+    const p = reduceMotion.matches || !isWide() ? 0 : clamp(track.scrollLeft / 300, 0, 1);
     stage.style.setProperty('--progress', p.toFixed(3));
   }
+
+  /* ------------------------------------------------------ pointer parallax */
+  // The bricks and the two title lines lean against the cursor: a light lerp
+  // keeps the move fluid without touching the frise scroll itself.
+  const hero = document.querySelector('.hero');
+  let aimX = 0, aimY = 0, curX = 0, curY = 0, pointerFrame = null;
+
+  function stepPointer() {
+    curX += (aimX - curX) * 0.12;
+    curY += (aimY - curY) * 0.12;
+    if (hero) {
+      hero.style.setProperty('--mx', curX.toFixed(3));
+      hero.style.setProperty('--my', curY.toFixed(3));
+    }
+    const moving = Math.abs(aimX - curX) > 0.001 || Math.abs(aimY - curY) > 0.001;
+    pointerFrame = moving ? requestAnimationFrame(stepPointer) : null;
+  }
+
+  function nudgePointer(x, y) {
+    aimX = reduceMotion.matches || !isWide() ? 0 : x;
+    aimY = reduceMotion.matches || !isWide() ? 0 : y;
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(stepPointer);
+  }
+
+  window.addEventListener('mousemove', (event) => {
+    nudgePointer(
+      (event.clientX / window.innerWidth) * 2 - 1,
+      (event.clientY / window.innerHeight) * 2 - 1
+    );
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => nudgePointer(0, 0));
 
   /* ------------------------------------------------------------ section jump */
   let jumpFrame = null;
@@ -183,9 +215,15 @@
 
   window.addEventListener('scroll', () => { if (!isWide()) refresh(); }, { passive: true });
 
-  window.addEventListener('resize', () => { refresh(); paintParallax(); });
+  window.addEventListener('resize', () => { refresh(); paintParallax(); nudgePointer(aimX, aimY); });
 
-  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', paintParallax);
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', () => { paintParallax(); nudgePointer(aimX, aimY); });
+
+  /* --------------------------------------------------------- tool marquee */
+  const marquee = document.querySelector('.tools__track');
+  if (marquee) {
+    marquee.innerHTML += marquee.innerHTML;   // two copies => seamless -50% loop
+  }
 
   /* ------------------------------------------------------------- the form */
   const form = document.querySelector('.form');
