@@ -1183,7 +1183,7 @@ body[data-section="competences"] .notice::after { opacity: .22; }
 .modules__row:nth-child(1) .module:nth-child(1) .module__picto { -webkit-mask-image: url("medias/icons/glyph-terminal.svg"); mask-image: url("medias/icons/glyph-terminal.svg"); }
 .modules__row:nth-child(1) .module:nth-child(2) .module__picto { -webkit-mask-image: url("medias/icons/glyph-web.svg"); mask-image: url("medias/icons/glyph-web.svg"); }
 .modules__row:nth-child(1) .module:nth-child(3) .module__picto { -webkit-mask-image: url("medias/icons/glyph-data.svg"); mask-image: url("medias/icons/glyph-data.svg"); }
-.modules__row:nth-child(2) .module:nth-child(1) .module__picto { -webkit-mask-image: url("medias/icons/glyph-scent.svg"); mask-image: url("medias/icons/glyph-scent.svg"); }
+.modules__row:nth-child(2) .module:nth-child(1) .module__picto { -webkit-mask-image: url("medias/icons/glyph-box.svg"); mask-image: url("medias/icons/glyph-box.svg"); }
 .modules__row:nth-child(2) .module:nth-child(2) .module__picto { -webkit-mask-image: url("medias/icons/glyph-network.svg"); mask-image: url("medias/icons/glyph-network.svg"); }
 .modules__row:nth-child(2) .module:nth-child(3) .module__picto { -webkit-mask-image: url("medias/icons/glyph-gear.svg"); mask-image: url("medias/icons/glyph-gear.svg"); }
 .module__num {
@@ -1262,7 +1262,7 @@ body[data-section="competences"] .notice::after { opacity: .22; }
 }
 
 /* the rope of this panel is yellow, from the curve up to the button */
-.panel--skills .trail--panel { color: var(--yellow); }
+.panel--skills .trail--panel { top: 88.25%; color: var(--yellow); }
 .panel--skills .trail__curve { color: var(--yellow); }
 .panel--skills .trail--panel .trail__next { background: var(--yellow); color: var(--ink); }
 .panel--skills .trail--panel .trail__next:hover,
@@ -1997,7 +1997,7 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     background: #26262D;
     color: var(--yellow);
   }
-  .panel--skills .trail--panel { border-top-color: rgba(249, 246, 238, .22); }
+  .panel--skills .trail--panel { top: auto; border-top-color: rgba(249, 246, 238, .22); }
   .panel--skills .trail--panel .trail__next { background: none; color: var(--ivory); }
   .panel--skills .trail--panel .trail__next:hover,
   .panel--skills .trail--panel .trail__next:focus-visible { background: none; }
