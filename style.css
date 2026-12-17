@@ -2018,7 +2018,9 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     flex: none;
     width: 100%;
     height: auto;
-    min-height: 100svh;
+    /* the phone maquette lets each section end with its content instead of
+       filling the viewport: only the home panel nearly does */
+    min-height: 0;
     /* the hero bricks reach a few pixels past the right edge, and clipping
        them here keeps the page from scrolling sideways on a 393 px phone */
     overflow-x: clip;
@@ -2031,8 +2033,8 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   /* the column scrolls vertically, so the fixed notice needs an opaque skin
      that follows the section underneath */
   .notice {
-    padding: .9rem var(--gutter);
-    font-size: 9.5px;
+    padding: .85rem var(--gutter);
+    font-size: 11.5px;
     gap: .7rem;
     background: var(--yellow);
     border-bottom: var(--rule) solid rgba(27, 27, 32, .18);
@@ -2052,11 +2054,17 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
      with its plate, tool band, intro, status, buttons). The desktop layout is
      absolute, so on mobile the box dissolves and its children are re-ordered
      directly inside the panel column. */
-  .panel { padding: 3rem var(--gutter) 7.5rem; }
+  /* the phone maquette keeps a short breath under the closing strip: the
+     fixed progress capsule sits in that gap on the real device */
+  .panel { padding: 3rem var(--gutter) 2.6rem; }
   .panel__inner { padding: 0; }
   .hero { display: contents; }
 
   .cross { display: none; }
+
+  /* the marker of the phone: 13 px mono, the plate glued to the label */
+  .mark { gap: .5rem; font-size: 13px; letter-spacing: .1em; }
+  .mark span { margin-right: .25rem; }
 
   .tag {
     position: static;
@@ -2067,9 +2075,11 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     border: 0;
     background: none;
     gap: .5rem;
-    font-size: 10px;
+    font-size: 12px;
   }
   .tag::after { display: none; }
+  /* the code keeps the ink of the maquette on the yellow field */
+  .tag__code { color: var(--ink); font-size: 13px; }
 
   .hero__fig,
   .hero__title-clip { display: none; }
@@ -2108,24 +2118,27 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     top: auto;
     bottom: auto;
     height: auto;
-    width: min(78%, 300px);
+    width: min(70%, 280px);
+    /* the maquette nudges the portrait 15 px left of the column centre */
+    left: -15px;
     /* the phone frame of the maquette crops the portrait into a wide band */
-    aspect-ratio: 1.25;
+    aspect-ratio: 1.35;
     object-fit: cover;
     object-position: 50% 20%;
     margin: 0 auto;
   }
+  /* the five bricks of the phone frame, measured on the maquette (390 px) */
   .piece { position: absolute; }
-  .piece--blue-left     { top: 10%; left: 8%;    width: 22vw; filter: blur(2px); }
-  .piece--blue-shoulder { top: 38%; left: 22%;   width: 10vw; filter: blur(1.5px); }
-  .piece--ivory-top     { top: 3%;  right: 28%;  width: 8vw; }
-  .piece--yellow-top    { top: 2%;  right: 2%;   width: 23vw; }
-  .piece--blue-end      { top: 44%; right: 4%;   width: 19vw; }
-  .piece--coral-right   { top: 62%; right: -2%;  width: 18vw; filter: blur(3px); }
-  .piece--blue-floor    { top: 82%; left: 6%;    width: 19vw; filter: blur(4px); }
+  .piece--blue-left     { top: 14%; left: 5.6%;  width: 18.4vw; filter: blur(1.2px); }
+  .piece--blue-shoulder { top: 58%; left: 17.8%; width: 17.5vw; filter: blur(.8px); }
+  .piece--ivory-top     { display: none; }
+  .piece--yellow-top    { top: 0;   right: 6.1%; width: 19vw; }
+  .piece--blue-end      { display: none; }
+  .piece--coral-right   { top: 69%; right: -1.8%; width: 28.4vw; filter: blur(2.4px); }
+  .piece--blue-floor    { top: 86%; left: 4.7%;  width: 16vw; filter: blur(3.2px); }
 
-  .hero__plate { position: static; order: 4; align-self: center; margin: -2.8rem 0 0; }
-  .plate { font-size: 1rem; padding: .45rem .85rem; }
+  .hero__plate { position: static; order: 4; align-self: center; margin: -1.3rem 0 0; }
+  .plate { font-size: 1.2rem; padding: .42rem .8rem; }
 
   /* two lines on the phone: the label, then the list running under it */
   .tools {
@@ -2137,26 +2150,37 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     --pad: .82rem;
     gap: .55rem;
     margin: .5rem 0 0;
-    padding: .62rem var(--pad) .85rem;
-    font-size: 9px;
+    padding: .4rem calc(var(--gutter) + .7rem) .55rem;
+    font-size: 11.5px;
     letter-spacing: .03em;
-    width: 100%;
+    width: auto;
+    /* the band bleeds to both edges of the phone screen */
+    margin: .85rem calc(var(--gutter) * -1) 0;
+    border-radius: 0;
+    overflow: hidden;
   }
-  .tools__label { flex: 0 0 auto; padding-right: 1.6rem; }
-  .tools__track { gap: 2.2rem; max-width: 100%; }
+  .tools__label { flex: 0 0 auto; padding-right: 1.6rem; font-size: 10px; }
+  .tools__track { gap: .35rem; max-width: 100%; }
   .tools__track span::before { content: none; }
-  .tools__track span::after { content: "·"; margin-left: 1em; opacity: .55; }
+  .tools__track span::after { content: "·"; margin-left: .35em; opacity: .55; }
 
-  .hero__intro { position: static; order: 6; max-width: none; margin-top: .7rem; font-size: .95rem; line-height: 1.4; }
+  .hero__intro { position: static; order: 6; max-width: none; margin-top: .5rem; font-size: .875rem; line-height: 1.43; }
   .hero__facts { display: none; }
-  .hero__status { position: static; order: 8; margin-top: 1rem; font-size: 9.5px; }
+  .hero__status { position: static; order: 8; margin-top: .75rem; font-size: 10.5px; }
   .hero__status .dot { display: none; }
-  .hero__actions { position: static; order: 9; margin-top: .85rem; }
-  /* the maquette fills the resume button in ink on the phone */
+  .hero__actions { position: static; order: 9; margin-top: 1.2rem; }
+  /* the maquette fills the resume button in ink on the phone, in sentence case
+     and in the text face rather than the mono of the wide layout */
   .hero__actions .btn--outline {
     background: var(--ink);
     border-color: var(--ink);
     color: var(--ivory);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: .62rem .95rem;
   }
   .hero__actions .btn--ghost { display: none; }
   /* the fixed notice already carries the name on mobile */
@@ -2172,14 +2196,14 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 1.4rem;
+    margin-top: 1.1rem;
     padding-top: .9rem;
     border-top: var(--rule) solid rgba(27, 27, 32, .25);
   }
   .trail__cue, .trail__path, .trail__from { display: none; }
   .trail__notice {
     display: block;
-    font-size: 10.5px;
+    font-size: 11.5px;
     letter-spacing: .06em;
     text-transform: uppercase;
   }
@@ -2194,18 +2218,19 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     border-radius: 0;
     background: none;
     color: inherit;
-    font-size: 10.5px;
+    font-size: 11.5px;
     gap: .45rem;
   }
   .trail__next:hover, .trail__next:focus-visible { background: none; transform: none; }
   .trail__next svg { width: 11px; height: 11px; transform: rotate(90deg); }
 
-  .title { font-size: clamp(2.1rem, 10vw, 3rem); }
-  .lede { font-size: .92rem; max-width: none; }
+  /* the phone maquette draws the section titles almost as large as the hero
+     line, then a 15 px lede */
+  .title { margin-top: .9rem; font-size: clamp(2.1rem, 11vw, 2.75rem); line-height: 1.05; }
+  .lede { margin-top: 1.25rem; font-size: .9375rem; line-height: 1.375; max-width: none; }
 
   /* Projets: the phone stacks the cards, fills the band with the strong
      colour of the palette and turns the closing line into a blue button. */
-  .panel--projects .title { font-size: clamp(2.2rem, 11.5vw, 3.1rem); }
   .panel--projects .lede {
     position: static;
     width: auto;
@@ -2227,25 +2252,29 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .card--pervenche,
   .card--wide      { --band: var(--ink); }
   .card__top { padding: 0; }
-  .card__band { height: 30px; padding: 8px 14px 0; }
-  .card__fig { font-size: 9.5px; }
+  .card__band { height: 28px; padding: 7px 14px 0; }
+  .card__fig { font-size: 10px; }
   /* the blue and ink bands carry light type on the phone */
   .card--rose .card__top,
   .card--rose .card__band { color: var(--ivory); }
   .card__dots { margin-top: 0; }
   /* the capture keeps its ratio inside an ink frame, as on the phone maquette */
+  /* the capture keeps its own ratio inside the ink frame of the maquette */
   .card__shot {
-    aspect-ratio: 338 / 174;
-    padding: 17px 0;
+    aspect-ratio: 340 / 167;
+    padding: 0;
     object-fit: contain;
     border-radius: 0;
     background: var(--ink);
   }
   /* the game capture has no margin on the maquette: it bleeds to the frame */
   .card--pervenche .card__shot { padding: 0; object-fit: cover; }
-  .card__body { padding: 16px 14px 18px; }
-  .card__name { font-size: 1.5rem; }
-  .card__text { margin-top: .5rem; font-size: .85rem; line-height: 1.45; }
+  .card__body { padding: 13px 14px 16px; }
+  .card__name { font-size: 1.25rem; }
+  .card__text { font-size: .8125rem; line-height: 1.54; }
+  /* the phone never prints the index beside the project name */
+  .card__index { display: none; }
+  .card__text { margin-top: .55rem; }
   .card__foot { display: block; padding-top: 0; }
   .card__tags {
     display: inline-block;
@@ -2259,11 +2288,11 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .card__link {
     display: flex;
     width: fit-content;
-    margin-top: 1.1rem;
-    padding: .7rem 1.15rem;
+    margin-top: 1rem;
+    padding: .55rem 1rem;
     border: var(--rule) solid rgba(27, 27, 32, .16);
-    border-radius: 10px;
-    font-size: 1.02rem;
+    border-radius: 8px;
+    font-size: .8125rem;
   }
   .card__link span { display: none; }
   .card--wide {
@@ -2304,7 +2333,7 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     border-radius: 10px;
     background: var(--blue);
     color: #fff;
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
   /* the trail is the closing strip of the panel on the phone, so the footer
      sits right above it */
@@ -2327,18 +2356,18 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .panel--skills .panel__inner {
     display: flex;
     flex-direction: column;
-    padding-left: 0;
-    padding-right: 0;
+    /* the wide layout centres the column with a padding-top of its own; the
+       phone keeps the panel padding only */
+    padding: 0;
   }
-  .panel--skills .title { font-size: clamp(2.2rem, 11.5vw, 3.1rem); }
+  .panel--skills .mark { font-size: 13px; }
   .panel--skills .lede {
     width: auto;
     margin: .7rem 0 0;
     text-align: left;
     color: rgba(249, 246, 238, .72);
-    font-size: .92rem;
   }
-  .modules { gap: .8rem; margin-top: 1.35rem; }
+  .modules { gap: .55rem; margin-top: 1.15rem; }
   .modules__row,
   .modules__row:nth-child(1),
   .modules__row:nth-child(2) { grid-template-columns: 1fr; gap: .8rem; }
@@ -2346,14 +2375,14 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .modules__row:nth-child(1) .module:nth-child(3) { background: var(--ivory); }
   .module {
     min-height: 0;
-    padding: 1.05rem 1.15rem 1.15rem;
+    padding: .7rem .9rem .75rem;
     border-radius: 14px;
   }
   .module__picto { width: 30px; height: 30px; }
   .module__num { font-size: 10px; }
-  .module__name { margin-top: .55rem; font-size: 1.5rem; }
-  .module__stack { margin-top: .45rem; font-size: .95rem; }
-  .module__text { margin-top: .5rem; font-size: .95rem; opacity: .78; }
+  .module__name { margin-top: .4rem; font-size: 1.375rem; }
+  .module__stack { margin-top: .35rem; font-size: .875rem; }
+  .module__text { margin-top: .4rem; font-size: .875rem; line-height: 1.43; opacity: .78; }
 
   .soft {
     display: block;
@@ -2361,12 +2390,12 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     padding: 0;
     border: 0;
     background: none;
-    margin-top: 1.5rem;
+    margin-top: 1.15rem;
   }
-  .soft__label { display: block; margin-bottom: .8rem; }
-  .soft__list { gap: .6rem; font-size: .85rem; }
+  .soft__label { display: block; margin-bottom: .6rem; }
+  .soft__list { gap: .4rem; font-size: .6875rem; }
   .soft__list li {
-    padding: .45rem .8rem;
+    padding: .25rem .5rem;
     border-color: transparent;
     border-radius: 8px;
     background: #26262D;
@@ -2382,16 +2411,14 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .panel--path .panel__inner {
     display: flex;
     flex-direction: column;
-    padding-left: 0;
-    padding-right: 0;
+    padding: 0;
   }
-  .panel--path .title { font-size: clamp(2rem, 10.5vw, 2.9rem); }
+  .panel--path .mark { font-size: 13px; }
   .panel--path .lede {
     width: auto;
     margin: .7rem 0 0;
     text-align: left;
     color: rgba(27, 27, 32, .7);
-    font-size: .92rem;
   }
   .paths { grid-template-columns: 1fr; gap: .9rem; margin-top: 1.35rem; }
   .path { border: 0; border-radius: 14px; }
@@ -2399,28 +2426,30 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .path--work { background: #FFEAE4; }
   .path__head {
     min-height: 0;
-    padding: 1.3rem 1.15rem .5rem;
+    padding: .7rem 1rem .45rem;
     border-radius: 0;
     background: none;
-    font-size: 1.75rem;
+    font-size: 1.25rem;
   }
   .path--study .path__head { background: none; color: var(--blue); }
   .path--work .path__head { background: none; color: var(--ink); }
   .path__icon { display: none; }
   .path__item {
     display: block;
-    padding: .85rem 1.15rem 1rem;
+    padding: .7rem 1rem .8rem;
     border-top-color: rgba(27, 27, 32, .12);
   }
-  .path__item--current { padding: .85rem 1.15rem 1rem; }
+  .path__item--current { padding: .7rem 1rem .8rem; }
   .path--study .path__item--current,
   .path--work .path__item--current { background: none; }
-  .path__date { padding-top: 0; margin-bottom: .5rem; }
+  /* the phone frame prints the date alone, without the bullet of the desk */
+  .path__date { padding-top: 0; margin-bottom: .35rem; font-size: 11.5px; gap: 0; }
+  .path__date::before { content: none; }
   .path__name { font-size: 1.4rem; }
-  .path__role, .path__text { font-size: .9rem; }
+  .path__role, .path__text { font-size: .8125rem; line-height: 1.4; }
   .path__thread {
-    margin-top: .9rem;
-    padding: 1.05rem 1.15rem;
+    margin-top: .8rem;
+    padding: .85rem 1rem;
     border: 0;
     border-radius: 14px;
     background: var(--ink);
@@ -2439,25 +2468,23 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .panel--about .panel__inner {
     display: flex;
     flex-direction: column;
-    padding-left: 0;
-    padding-right: 0;
+    padding: 0;
   }
-  .panel--about .title { font-size: clamp(2rem, 11vw, 3rem); }
+  .panel--about .mark { font-size: 13px; }
   .panel--about .lede {
     width: auto;
     margin: .7rem 0 0;
     text-align: left;
     color: rgba(27, 27, 32, .7);
-    font-size: .92rem;
   }
-  .interests { display: flex; flex-direction: column; gap: .7rem; margin-top: 1.35rem; }
+  .interests { display: flex; flex-direction: column; gap: .35rem; margin-top: 1.2rem; }
   .interest {
     display: grid;
     grid-template-columns: 26px minmax(0, 1fr);
     column-gap: .85rem;
     row-gap: .1rem;
     min-height: 0;
-    padding: 1rem 1.15rem;
+    padding: .8rem 1rem;
     border-radius: 14px;
   }
   .interest__icon {
@@ -2468,7 +2495,7 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     height: 26px;
   }
   .interest__name { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.25rem; }
-  .interest__text { grid-column: 2; grid-row: 2; margin: 0; font-size: .9rem; }
+  .interest__text { grid-column: 2; grid-row: 2; margin: 0; font-size: .875rem; }
   .panel--about .trail--panel { top: auto; }
 
   /* Contact: the editorial column, the three pills, the form plate standing in
@@ -2477,14 +2504,15 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     display: flex;
     flex-direction: column;
     gap: 0;
-    padding: 4.6rem 0 0;
+    padding: 0;
   }
-  .panel--blue .title { max-width: none; margin-top: .5rem; font-size: clamp(2rem, 10.5vw, 3rem); }
-  .panel--blue .lede { max-width: none; margin-top: .9rem; font-size: .95rem; }
-  .panel--blue .contact__badge { margin-top: 1.15rem; }
+  .panel--blue .mark { font-size: 13px; }
+  .panel--blue .title { max-width: none; margin-top: .5rem; }
+  .panel--blue .lede { max-width: none; margin-top: .9rem; font-size: .9375rem; }
+  .panel--blue .contact__badge { margin-top: 1.15rem; font-size: 11.5px; }
   .panel--blue .contact__links { margin-top: 1rem; }
 
-  .contact__links { display: flex; gap: .45rem; font-size: .78rem; }
+  .contact__links { display: flex; gap: .45rem; font-size: .875rem; }
   .contact__links li { flex: 0 1 auto; }
   .contact__links .link {
     justify-content: center;
@@ -2492,7 +2520,7 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     padding: .62rem .55rem;
     border: 1px solid rgba(249, 246, 238, .55);
     border-radius: 8px;
-    font-size: .78rem;
+    font-size: .875rem;
     white-space: nowrap;
   }
 
@@ -2504,7 +2532,7 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     border-radius: 14px;
     gap: .8rem;
   }
-  .form__title { font-size: 1.9rem; }
+  .form__title { font-size: 1.5rem; }
   .form__icon { width: 24px; height: 24px; }
   .form__row { grid-template-columns: 1fr; gap: .8rem; }
   .field label {
@@ -2514,11 +2542,11 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     letter-spacing: 0;
   }
   .field input,
-  .field select { height: 42px; font-size: .95rem; }
-  .field textarea { min-height: 84px; font-size: .95rem; }
+  .field select { height: 44px; font-size: 1rem; }
+  .field textarea { min-height: 96px; font-size: 1rem; }
   .form__foot { display: block; }
-  .form .btn { width: 100%; justify-content: center; padding: .8rem; font-size: .95rem; }
-  .form__hint { display: block; margin-top: .7rem; text-align: left; font-size: 9.5px; }
+  .form .btn { width: 100%; justify-content: center; padding: .85rem; font-size: 1rem; }
+  .form__hint { display: block; margin-top: .7rem; text-align: left; font-size: .75rem; }
 
   .footer {
     display: grid;
@@ -2526,7 +2554,7 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     gap: .6rem 1rem;
     margin-top: 2rem;
     padding-top: 1rem;
-    font-size: 9.5px;
+    font-size: 12px;
   }
   .footer__copy { grid-column: 1; grid-row: 1; }
   .footer p:nth-child(2) { grid-column: 2; grid-row: 1; text-align: right; }
@@ -2553,13 +2581,15 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     position: static;
     right: auto;
     top: auto;
-    font-size: 10.5px;
+    font-size: 11.5px;
     letter-spacing: .06em;
   }
   /* the last step closes on a word only: the maquette draws no arrow here */
   .panel--contact .trail--panel .trail__next svg { display: none; }
 
   .progress { bottom: calc(13px + env(safe-area-inset-bottom, 0px)); }
+  .progress__item { width: 38px; }
+  .progress__item.is-active .progress__label { padding: .35rem .75rem; font-size: 12px; }
 }
 
 @media (max-width: 480px) {
