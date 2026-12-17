@@ -371,7 +371,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .piece--blue-shoulder { left: 35.7%; top: 33.5%; width: 4.7%;  --shift: 12px; --push-x: 26px; --push-y: 17px;  filter: blur(2.5px); }
 .piece--blue-floor    { left: 28.8%; top: 64.9%; width: 7.4%;  --shift: 6px;  --push-x: 16px; --push-y: 12px;  filter: blur(7px); }
 .piece--ivory-top     { left: 65.6%; top: 19.9%; width: 3.6%;  --shift: 8px;  --push-x: 18px; --push-y: 12px;  filter: blur(2px); }
-.piece--coral-right   { left: 65.1%; top: 56.4%; width: 10.2%; --shift: 16px; --push-x: 34px; --push-y: 22px; filter: blur(4.5px); z-index: 3; }
+.piece--coral-right   { left: 65.1%; top: 56.4%; width: 10.2%; --shift: 16px; --push-x: 34px; --push-y: 22px; filter: blur(4.5px); z-index: 6; }
 .piece--yellow-top    { left: 76.1%; top: 25.1%; width: 7.9%;  --shift: 28px; --push-x: 40px; --push-y: 26px; }
 .piece--blue-end      { left: 86.2%; top: 38.9%; width: 5.5%;  --shift: 22px; --push-x: 36px; --push-y: 22px; }
 
@@ -1195,29 +1195,43 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
    the portrait takes less room, the intro column narrows, and the name/status
    move under the portrait so nothing lands on the dark suit. */
 @media (max-width: 1250px) and (min-width: 901px) {
-  .hero__portrait { left: 33%; top: 15.5%; height: 48%; }
+  /* the portrait is anchored on the tool band (bottom = 74.1%), as on the wide
+     layout, so it can never drift away from it when the window shrinks */
+  .hero__portrait { left: 36%; top: auto; bottom: 25.9%; height: auto; width: 27.5vw; }
   .hero__title-main,
-  .hero__title-overlay { top: 39.5%; font-size: clamp(3.4rem, 9.6vw, 11rem); }
+  .hero__title-overlay { top: 39.5%; font-size: clamp(3rem, 8.8vw, 10rem); }
   .hero__title-clip {
-    clip-path: inset(15.5% calc(100% - 33% - 41.76vh) 36.5% 33%);
+    clip-path: inset(calc(74.1% - 31.6vw) calc(100% - 36% - 27.5vw) 25.9% 36%);
   }
   .hero__title-top { font-size: clamp(2.2rem, 4.6vw, 5rem); }
-  .hero__intro { max-width: 21.5%; font-size: 12.5px; }
-  .hero__facts { top: 64.4%; max-width: 22%; font-size: 9px; }
-  .hero__actions { top: 69%; }
-  .hero__plate { left: 36%; top: 56%; }
-  .hero__name { top: 67.5%; font-size: 13px; }
-  .hero__status { top: 70.6%; font-size: 10px; }
+  /* the left column is stacked from the band upwards here: the three blocks
+     keep their gaps whatever the window height, so nothing overlaps */
+  .hero__intro {
+    top: auto;
+    bottom: calc(25.9% + 96px);
+    max-width: 19%;
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  .hero__facts {
+    top: auto;
+    bottom: calc(25.9% + 56px);
+    max-width: 19%;
+    font-size: 8.5px;
+  }
+  .hero__actions { top: auto; bottom: calc(25.9% + 12px); }
+  .hero__actions .btn { padding: .5rem .7rem; letter-spacing: .06em; }
+  .hero__plate { left: 36%; top: 60%; }
+  .hero__name { top: 67.5%; font-size: 12px; }
+  .hero__status { top: 70.6%; font-size: 9px; }
   .hero__fig { font-size: 10px; }
-  .tag::after { width: 46vw; }
 }
 
 /* Under 1050px the left column only has room for three lines of intro, so the
    type tightens a notch. */
 @media (max-width: 1050px) and (min-width: 901px) {
-  .hero__intro { max-width: 23%; font-size: 11.5px; }
-  .hero__facts { top: 64.2%; max-width: 23%; padding-top: .2rem; font-size: 8.5px; letter-spacing: 0; }
-  .hero__actions { top: 68.6%; }
+  .hero__intro { max-width: 25%; font-size: 11px; }
+  .hero__facts { max-width: 25%; letter-spacing: 0; }
 }
 
 @media (max-width: 900px) {
