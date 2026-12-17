@@ -20,31 +20,45 @@
     <link rel="icon" type="image/png" href="/medias/petit_icon.png">
     <link rel="apple-touch-icon" href="/medias/petit_icon.png">
 </head>
-<body>
+<body class="is-doc">
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
     <div class="page panel--yellow">
         <header class="notice">
             <a class="notice__mark" href="/" aria-label="Accueil, Robin Milanini"><span aria-hidden="true">&lt;RM/&gt;</span><span class="notice__name">Robin Milanini</span></a>
-            <p class="notice__meta"><span>ERREUR 404</span><span class="notice__tail"><span class="notice__dot" aria-hidden="true">·</span> NOTICE RM-01</span></p>
+            <p class="notice__meta"><span>Erreur 404</span><span class="notice__tail"><span class="notice__dot" aria-hidden="true">/</span> Notice RM-01</span></p>
         </header>
 
-        <main class="page__body">
-            <p class="mark"><span aria-hidden="true">//</span> Pièce manquante</p>
-            <h1 class="title">Cette page n’existe pas.</h1>
-            <p class="lede">L’adresse demandée est erronée, ou la page a été déplacée depuis. Le site n’a que quelques sections : tout est sur l’accueil.</p>
+        <main id="contenu" class="page__body">
+            <div class="page__head">
+                <p class="mark"><img class="mark__brick" src="/medias/pieces/plaque-1x1.svg" width="26" height="18" alt="" aria-hidden="true" decoding="async"><span aria-hidden="true">//</span> Pièce manquante</p>
 
-            <a class="btn btn--outline btn--top" href="/">&lt; Retour au portfolio</a>
+                <h1 class="page__title">Cette page n’existe pas.</h1>
+                <p class="page__lede">L’adresse demandée est erronée, ou la page a été déplacée depuis. Le site n’a que quelques sections : tout est sur l’accueil.</p>
+
+                <p class="page__stamp">Notice RM-01 / 404 · Brique introuvable</p>
+
+                <a class="btn btn--outline page__back" href="/"><span aria-hidden="true">←</span> Retour au portfolio</a>
+
+                <p class="page__fig" aria-hidden="true">FIG. A / ANNEXE DU PORTFOLIO</p>
+            </div>
 
             <div class="legal">
-                <article class="legal__card">
-                    <h2>Aller directement à une section</h2>
-                    <ul>
-                        <li><a href="/#accueil">Accueil</a></li>
-                        <li><a href="/#projets">Projets</a></li>
-                        <li><a href="/#competences">Compétences</a></li>
-                        <li><a href="/#parcours">Parcours</a></li>
-                        <li><a href="/#apropos">À propos</a></li>
-                        <li><a href="/#contact">Contact</a></li>
-                    </ul>
+                <article class="legal__card legal__card--pervenche">
+                    <div class="legal__head">
+                        <p class="legal__num" aria-hidden="true">01</p>
+                        <h2 class="legal__title">Aller directement à une section</h2>
+                    </div>
+                    <div class="legal__body">
+                        <ul class="legal__links">
+                            <li><a href="/#accueil">Accueil</a></li>
+                            <li><a href="/#projets">Projets</a></li>
+                            <li><a href="/#competences">Compétences</a></li>
+                            <li><a href="/#parcours">Parcours</a></li>
+                            <li><a href="/#apropos">À propos</a></li>
+                            <li><a href="/#contact">Contact</a></li>
+                        </ul>
+                    </div>
                 </article>
             </div>
         </main>
@@ -52,6 +66,7 @@
         <footer class="page__foot">
             <p>© 2026 Robin Milanini</p>
             <p><a class="link" href="/mentions-legales.html">Mentions légales <span aria-hidden="true">↗</span></a></p>
+            <p class="footer__built">Construit brique par brique <span aria-hidden="true">&lt;/portfolio&gt;</span></p>
         </footer>
     </div>
 </body>

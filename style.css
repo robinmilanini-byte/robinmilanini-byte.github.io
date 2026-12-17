@@ -2582,40 +2582,164 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
 }
 
 /* ============================================================ PAGES ANNEXES
-   Mentions légales et 404 : même charte, pas de frise horizontale. */
+   Mentions légales et 404 : même charte que la frise, mais la page défile
+   verticalement, sans track ni panneaux. */
+
+/* the frise owns the window on the home page; the annex pages need the
+   normal document scroller back */
+body.is-doc { overflow: visible; }
+
 .page { min-height: 100vh; display: flex; flex-direction: column; }
 
 .page__body {
   width: 100%;
-  max-width: 74rem;
-  padding: clamp(4.4rem, 9vh, 6rem) var(--gutter) 6rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 2.5rem clamp(2rem, 4vw, 4.5rem);
+  padding: clamp(5.2rem, 11vh, 7rem) var(--gutter) clamp(3rem, 6vh, 4.5rem);
 }
 
-.legal { display: flex; flex-direction: column; gap: 1.6rem; margin-top: 2rem; }
+/* the editorial column holds while the five cards scroll */
+.page__head {
+  position: sticky;
+  top: clamp(5.4rem, 11vh, 7rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.page .mark { color: var(--blue); font-size: 12px; letter-spacing: .09em; line-height: 1.15; }
+.page .mark span { opacity: 1; }
+.page__title {
+  margin-top: .7rem;
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.page__lede {
+  max-width: 25rem;
+  margin-top: 1.2rem;
+  color: #54545C;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+.page__stamp {
+  margin-top: 1.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #6E6E75;
+}
+.page__back { margin-top: 1.8rem; }
+.page__fig {
+  margin-top: 2.4rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: #9A9A9F;
+}
+
+/* one plate per article: a pastel band carries the number and the title, the
+   white body holds the text, as on the project cards */
+.legal { display: flex; flex-direction: column; gap: 1.1rem; }
 .legal__card {
-  padding-top: 1rem;
-  border-top: var(--rule) solid rgba(27, 27, 32, .25);
+  background: #fff;
+  border: var(--rule) solid rgba(27, 27, 32, .16);
+  border-radius: 10px;
+  overflow: hidden;
 }
-.legal h2 { font-size: 1.05rem; margin-bottom: .5rem; }
-.legal p { font-size: .9rem; line-height: 1.6; margin-top: .4rem; }
-.legal ul { display: flex; flex-direction: column; gap: .3rem; padding-left: 1.1rem; list-style: disc; }
-.legal li { font-size: .9rem; line-height: 1.55; }
-.legal a { border-bottom: 1px solid currentColor; }
-.legal strong { font-weight: 600; }
+.legal__card--pervenche { --band: var(--band-pervenche); }
+.legal__card--jaune     { --band: var(--band-jaune); }
+.legal__card--rose      { --band: var(--band-rose); }
 
-.btn--top { margin-top: 1.4rem; }
+.legal__head {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .8rem 1.2rem .75rem;
+  background: var(--band, var(--band-pervenche));
+  border-bottom: var(--rule) solid rgba(27, 27, 32, .1);
+}
+.legal__num {
+  flex: none;
+  padding: .22rem .4rem .18rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+.legal__title { font-size: 1.12rem; letter-spacing: -.02em; }
+
+.legal__body {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  padding: 1rem 1.2rem 1.2rem;
+}
+.legal__body p,
+.legal__body li { font-size: .92rem; line-height: 1.55; }
+.legal__body strong { font-weight: 600; }
+.legal__body ul {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.legal__body a { color: var(--blue); border-bottom: 1px solid currentColor; }
+.legal__body a:hover { background: rgba(41, 75, 234, .08); }
+
+/* the 404 lists the sections as two plain columns of links */
+.legal__body .legal__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem 1rem; padding-left: 0; list-style: none; }
 
 .page__foot {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
   margin-top: auto;
-  padding: 1.2rem var(--gutter);
+  padding: 1.1rem var(--gutter);
   border-top: var(--rule) solid rgba(27, 27, 32, .25);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 9.5px;
-  letter-spacing: .1em;
+  font-size: 10px;
+  letter-spacing: .08em;
   text-transform: uppercase;
+}
+.page__foot .link { font-weight: 600; }
+.page__foot .footer__built span { color: var(--blue); text-transform: none; }
+
+/* the annex pages scroll under the fixed notice, so the head needs the colour
+   of the page underneath to keep the cards from showing through */
+body.is-doc .notice { background: var(--ivory); }
+body.is-doc .page.panel--yellow .notice { background: var(--yellow); }
+
+/* the column stacks under the head as soon as the two no longer fit */
+@media (max-width: 1000px) {
+  .page__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    padding-top: clamp(4.4rem, 9vh, 5.6rem);
+  }
+  .page__head { position: static; }
+  .page__fig { display: none; }
+  .page__lede { max-width: 34rem; }
+  .page__stamp { margin-top: 1.1rem; }
+  .page__back { margin-top: 1.4rem; }
+}
+
+@media (max-width: 480px) {
+  .legal__head { padding: .7rem .95rem .65rem; }
+  .legal__body { padding: .9rem .95rem 1.1rem; }
+  .legal__title { font-size: 1.02rem; }
+  .page__foot { gap: .5rem .9rem; font-size: 9px; }
 }
