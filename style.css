@@ -2313,7 +2313,10 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .card--pervenche .card__band { color: var(--ivory); }
   .card__thumb {
     width: 100%;
-    aspect-ratio: 338 / 174;
+    /* the two wide cards keep the ratio of the desk: the capture is shown
+       whole instead of being cropped into a letterbox */
+    aspect-ratio: 172 / 108;
+    max-height: none;
     border-radius: 0;
   }
   .card--wide .card__body { padding: 0 18px; }
