@@ -348,7 +348,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   top: 17.9%;
   height: 56.2%;
   width: auto;
-  z-index: 3;
+  z-index: 4;
   filter: drop-shadow(0 22px 40px rgba(27, 27, 32, .16));
 }
 
@@ -367,13 +367,13 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 }
 /* Positions and blurs read on the maquette: the back plane is soft, the two
    bricks in the foreground are sharp. */
-.piece--blue-left     { left: 19.4%; top: 23.5%; width: 6.4%;  --shift: 10px; --push-x: 10px; --push-y: 7px;  filter: blur(3px); }
-.piece--blue-shoulder { left: 35.7%; top: 33.5%; width: 4.7%;  --shift: 12px; --push-x: 14px; --push-y: 9px;  filter: blur(2.5px); }
-.piece--blue-floor    { left: 28.8%; top: 64.9%; width: 7.4%;  --shift: 6px;  --push-x: 8px;  --push-y: 6px;  filter: blur(7px); }
-.piece--ivory-top     { left: 65.6%; top: 19.9%; width: 3.6%;  --shift: 8px;  --push-x: 9px;  --push-y: 6px;  filter: blur(2px); }
-.piece--coral-right   { left: 65.1%; top: 56.4%; width: 10.2%; --shift: 16px; --push-x: 16px; --push-y: 10px; filter: blur(4.5px); }
-.piece--yellow-top    { left: 76.1%; top: 25.1%; width: 7.9%;  --shift: 28px; --push-x: 20px; --push-y: 13px; }
-.piece--blue-end      { left: 86.2%; top: 38.9%; width: 5.5%;  --shift: 22px; --push-x: 18px; --push-y: 11px; }
+.piece--blue-left     { left: 19.4%; top: 23.5%; width: 6.4%;  --shift: 10px; --push-x: 20px; --push-y: 14px;  filter: blur(3px); }
+.piece--blue-shoulder { left: 35.7%; top: 33.5%; width: 4.7%;  --shift: 12px; --push-x: 26px; --push-y: 17px;  filter: blur(2.5px); }
+.piece--blue-floor    { left: 28.8%; top: 64.9%; width: 7.4%;  --shift: 6px;  --push-x: 16px; --push-y: 12px;  filter: blur(7px); }
+.piece--ivory-top     { left: 65.6%; top: 19.9%; width: 3.6%;  --shift: 8px;  --push-x: 18px; --push-y: 12px;  filter: blur(2px); }
+.piece--coral-right   { left: 65.1%; top: 56.4%; width: 10.2%; --shift: 16px; --push-x: 34px; --push-y: 22px; filter: blur(4.5px); z-index: 3; }
+.piece--yellow-top    { left: 76.1%; top: 25.1%; width: 7.9%;  --shift: 28px; --push-x: 40px; --push-y: 26px; }
+.piece--blue-end      { left: 86.2%; top: 38.9%; width: 5.5%;  --shift: 22px; --push-x: 36px; --push-y: 22px; }
 
 /* title: two separate lines, "Je construis" upper right, "le numérique."
    lower left and much bigger, half outline half solid */
@@ -391,8 +391,8 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   left: 36%;
   top: 11.9%;
   transform: translate3d(
-    calc(var(--mx, 0) * -7px - var(--progress, 0) * 16px),
-    calc(var(--my, 0) * -5px),
+    calc(var(--mx, 0) * -14px - var(--progress, 0) * 26px),
+    calc(var(--my, 0) * -9px),
     0
   );
   display: block;
@@ -406,8 +406,8 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   left: 19.05%;
   top: 40.8%;
   transform: translate3d(
-    calc(var(--mx, 0) * -7px - var(--progress, 0) * 16px),
-    calc(var(--my, 0) * -5px),
+    calc(var(--mx, 0) * -14px - var(--progress, 0) * 26px),
+    calc(var(--my, 0) * -9px),
     0
   );
   display: block;
@@ -426,7 +426,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
 .hero__title-clip {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 5;
   pointer-events: none;
   clip-path: inset(17.9% calc(100% - 34% - 48.9vh) 25.9% 34%);
 }
@@ -436,8 +436,8 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   top: 40.8%;
   display: block;
   transform: translate3d(
-    calc(var(--mx, 0) * -7px - var(--progress, 0) * 16px),
-    calc(var(--my, 0) * -5px),
+    calc(var(--mx, 0) * -14px - var(--progress, 0) * 26px),
+    calc(var(--my, 0) * -9px),
     0
   );
   font-family: 'Space Grotesk', sans-serif;
@@ -550,10 +550,11 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   right: 5%;
   top: 74.1%;
   z-index: 7;
+  --pad: 4.1rem;
   display: flex;
   align-items: center;
   gap: 0;
-  padding: 1.14rem 4.1rem;
+  padding: 1.14rem var(--pad);
   background: var(--ink);
   color: var(--ivory);
   font-family: 'IBM Plex Mono', monospace;
@@ -584,6 +585,10 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   margin: 0;
   color: var(--yellow);
   letter-spacing: .02em;
+  /* the plate is pulled over the band gutter so the running list never shows
+     through on the left of the label */
+  margin-left: calc(-1 * var(--pad));
+  padding-left: var(--pad);
   padding-right: 4rem;
   background: var(--ink);
 }
@@ -592,7 +597,7 @@ body[data-section="competences"] .notice { color: var(--ivory); }
   display: flex;
   gap: 3.4rem;
   white-space: nowrap;
-  animation: marquee 46s linear infinite;
+  animation: marquee 22s linear infinite;
   will-change: transform;
 }
 .tools__track span::before { content: "+"; margin-right: 1.15em; opacity: .55; }
@@ -1338,14 +1343,15 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     order: 5;
     flex-direction: column;
     align-items: flex-start;
+    --pad: .82rem;
     gap: .55rem;
     margin: .5rem 0 0;
-    padding: .62rem .82rem .85rem;
+    padding: .62rem var(--pad) .85rem;
     font-size: 9px;
     letter-spacing: .03em;
     width: 100%;
   }
-  .tools__label { flex: 0 0 auto; }
+  .tools__label { flex: 0 0 auto; padding-right: 1.6rem; }
   .tools__track { gap: 2.2rem; max-width: 100%; }
   .tools__track span::before { content: none; }
   .tools__track span::after { content: "·"; margin-left: 1em; opacity: .55; }

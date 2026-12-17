@@ -84,8 +84,8 @@
   let aimX = 0, aimY = 0, curX = 0, curY = 0, pointerFrame = null;
 
   function stepPointer() {
-    curX += (aimX - curX) * 0.12;
-    curY += (aimY - curY) * 0.12;
+    curX += (aimX - curX) * 0.16;
+    curY += (aimY - curY) * 0.16;
     if (hero) {
       hero.style.setProperty('--mx', curX.toFixed(3));
       hero.style.setProperty('--my', curY.toFixed(3));
