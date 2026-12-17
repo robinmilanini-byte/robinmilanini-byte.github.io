@@ -1019,7 +1019,7 @@ body[data-section="contact"] .notice__plus { display: none; }
   padding: 0;
   background: none;
 }
-.card--wide .card__fig { color: var(--blue); }
+.card--wide .card__fig { color: #fff; }
 .card--wide .card__dots { display: none; }
 .card__thumb {
   display: block;
@@ -2421,27 +2421,27 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     color: rgba(27, 27, 32, .7);
   }
   .paths { grid-template-columns: 1fr; gap: .9rem; margin-top: 1.35rem; }
-  .path { border: 0; border-radius: 14px; }
-  .path--study { background: #E9EDFF; }
-  .path--work { background: #FFEAE4; }
+  /* the phone keeps the desk treatment of the two lists: an ivory plate with a
+     tinted head, not a plate flooded with the tint */
+  .path { border: 1px solid rgba(27, 27, 32, .12); border-radius: 14px; background: #fff; }
   .path__head {
-    min-height: 0;
-    padding: .7rem 1rem .45rem;
-    border-radius: 0;
-    background: none;
+    min-height: 46px;
+    gap: .55rem;
+    padding: .65rem 1rem;
+    border-radius: 13px 13px 0 0;
     font-size: 1.25rem;
   }
-  .path--study .path__head { background: none; color: var(--blue); }
-  .path--work .path__head { background: none; color: var(--ink); }
-  .path__icon { display: none; }
+  .path--study .path__head { background: #E1E7FF; color: var(--blue); }
+  .path--work .path__head { background: #F9DBD4; color: var(--ink); }
+  .path__icon { display: block; width: 20px; height: 20px; }
   .path__item {
     display: block;
     padding: .7rem 1rem .8rem;
     border-top-color: rgba(27, 27, 32, .12);
   }
   .path__item--current { padding: .7rem 1rem .8rem; }
-  .path--study .path__item--current,
-  .path--work .path__item--current { background: none; }
+  .path--study .path__item--current { background: #F0F3FF; }
+  .path--work .path__item--current { background: #FFF5F2; }
   /* the phone frame prints the date alone, without the bullet of the desk */
   .path__date { padding-top: 0; margin-bottom: .35rem; font-size: 11.5px; gap: 0; }
   .path__date::before { content: none; }
