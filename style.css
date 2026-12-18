@@ -1914,16 +1914,30 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   /* the portrait is anchored on the tool band (bottom = 74.1%), as on the wide
      layout, so it can never drift away from it when the window shrinks */
   .hero__portrait { left: 36%; top: auto; bottom: 25.9%; height: auto; width: 27.5vw; }
-  .hero__title-main,
-  .hero__title-overlay { top: 39.5%; font-size: clamp(3rem, 8.8vw, 10rem); }
-  .hero__title-clip {
-    clip-path: inset(calc(74.1% - 31.6vw) calc(100% - 36% - 27.5vw - 4px) 25.9% 36%);
-    -webkit-mask-size: 27.5vw auto;
-    mask-size: 27.5vw auto;
-    -webkit-mask-position: 36vw calc(74.1vh - 31.6vw);
-    mask-position: 36vw calc(74.1vh - 31.6vw);
+  /* room runs out beside the portrait here, so the headline stacks in the free
+     band above it: both lines centred, solid ink. The word no longer crosses the
+     body, so the ivory contour is dropped in this range; the parallax stays. */
+  .hero__title-top {
+    left: 50%;
+    top: 8.6%;
+    transform: translate3d(
+      calc(-50% + var(--mx, 0) * -14px - var(--progress, 0) * 26px),
+      calc(var(--my, 0) * -9px),
+      0
+    );
+    font-size: min(4.4vw, 7.4vh);
   }
-  .hero__title-top { font-size: clamp(2.2rem, 4.6vw, 5rem); }
+  .hero__title-main {
+    left: 50%;
+    top: 15.6%;
+    transform: translate3d(
+      calc(-50% + var(--mx, 0) * -14px - var(--progress, 0) * 26px),
+      calc(var(--my, 0) * -9px),
+      0
+    );
+    font-size: min(8vw, 13vh);
+  }
+  .hero__title-clip { display: none; }
   /* the left column is stacked from the band upwards here: the three blocks
      keep their gaps whatever the window height, so nothing overlaps */
   .hero__intro {
