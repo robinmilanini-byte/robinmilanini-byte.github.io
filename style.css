@@ -335,6 +335,21 @@ body[data-section="contact"] .notice__plus { display: none; }
 .cross--3 { left: 9.2%; top: 44.5%; }
 .cross--4 { left: 33.6%; top: 32.5%; }
 
+/* The content panels carry the same marks: two in the side margins, one in the
+   widest gap of the composition, never over a heading, a card or a link. */
+.cross--projets-1     { left: 6.8%;  top: 13%; }
+.cross--projets-2     { left: 6.8%;  top: 78%; }
+.cross--projets-3     { left: 93.2%; top: 45%; }
+.cross--competences-1 { left: 6.8%;  top: 17%; }
+.cross--competences-2 { left: 6.8%;  top: 74%; }
+.cross--competences-3 { left: 93.2%; top: 42%; }
+.cross--parcours-1    { left: 6.8%;  top: 14%; }
+.cross--parcours-2    { left: 6.8%;  top: 76%; }
+.cross--parcours-3    { left: 93.2%; top: 46%; }
+.cross--apropos-1     { left: 6.8%;  top: 16%; }
+.cross--apropos-2     { left: 6.8%;  top: 75%; }
+.cross--apropos-3     { left: 93.2%; top: 47%; }
+
 /* badge, with the rule that runs under it */
 .tag {
   position: absolute;
