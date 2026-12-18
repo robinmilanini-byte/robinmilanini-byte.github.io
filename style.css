@@ -1787,6 +1787,7 @@ body[data-section="contact"] .notice__plus { display: none; }
 }
 
 .progress__item {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1801,9 +1802,10 @@ body[data-section="contact"] .notice__plus { display: none; }
   border-radius: 50%;
   background: currentColor;
   opacity: .45;
-  transition: opacity var(--capsule) linear, background-color var(--capsule) linear;
+  transition: opacity var(--capsule) linear, background-color var(--capsule) linear,
+              transform var(--capsule) var(--ease);
 }
-.progress__item:hover .progress__dot { opacity: .8; }
+.progress__item:hover .progress__dot { opacity: 1; transform: scale(1.35); }
 
 .progress__label {
   display: inline-block;
@@ -1831,6 +1833,34 @@ body[data-section="contact"] .notice__plus { display: none; }
   max-width: 14rem;
   padding: .32rem .45rem;
   opacity: 1;
+}
+
+/* A dotted step names itself before it is taken: the label leaves the row and
+   floats over the mark, so no sibling shifts under the cursor. Same capsule as
+   the current step, which keeps the two states readable as one control. */
+.progress__item:not(.is-active):focus-visible .progress__label,
+.progress__item:not(.is-active):hover .progress__label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  max-width: 14rem;
+  padding: .32rem .5rem;
+  opacity: 1;
+}
+
+/* touch screens keep the plain dots: a sticky :hover would leave a second
+   capsule open over the section that was just reached */
+@media (hover: none) {
+  .progress__item:not(.is-active):hover .progress__label {
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    max-width: 0;
+    padding: 0;
+    opacity: 0;
+  }
 }
 
 /* on the dark panels the pair inverts: yellow capsule, ink label, ivory dots */
