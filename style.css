@@ -1299,7 +1299,7 @@ body[data-section="contact"] .notice__plus { display: none; }
   padding: .3rem .7rem;
   border: 1px solid #41414B;
   border-radius: 5px;
-  background: #202027;
+  background: #3c3c3c;
 }
 
 /* the rope of this panel is yellow, from the curve up to the button */
@@ -1447,9 +1447,12 @@ body[data-section="contact"] .notice__plus { display: none; }
 .path__role { font-size: .73rem; font-weight: 700; line-height: 1.4; }
 .path__text { font-size: .73rem; line-height: 1.4; color: var(--card-grey); }
 
+/* the closing plate of the panel: ink field, yellow label, ivory line, the
+   same plate the phone layout prints under the two lists */
 .path__thread {
   padding: .95rem 1.15rem 1.05rem;
-  border-top: 1px solid rgba(27, 27, 32, .1);
+  border-radius: 10px;
+  background: var(--ink);
 }
 .path__thread-label {
   font-family: 'IBM Plex Mono', monospace;
@@ -1457,7 +1460,7 @@ body[data-section="contact"] .notice__plus { display: none; }
   font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--yellow);
 }
 .path__thread-text {
   margin-top: .3rem;
@@ -1466,6 +1469,7 @@ body[data-section="contact"] .notice__plus { display: none; }
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -.02em;
+  color: var(--ivory);
 }
 
 /* the closing line: the mono note on the left, the CV link on the right */
