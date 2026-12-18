@@ -2161,7 +2161,9 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     overflow: hidden;
   }
   .tools__label { flex: 0 0 auto; padding-right: 1.6rem; font-size: 10px; }
-  .tools__track { gap: .35rem; max-width: 100%; animation-duration: 10s; }
+  /* the loop travels half of the strip: capping its width on the phone made
+     that half a fraction of the list, so the marquee jumped back early */
+  .tools__track { gap: .35rem; width: max-content; animation-duration: 13s; }
   .tools__track span::before { content: none; }
   .tools__track span::after { content: "·"; margin-left: .35em; opacity: .55; }
 
