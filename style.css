@@ -1955,7 +1955,12 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   }
   .hero__actions { top: auto; bottom: calc(25.9% + 12px); }
   .hero__actions .btn { padding: .5rem .7rem; letter-spacing: .06em; }
-  .hero__plate { left: 36%; top: 60%; }
+  /* the plate follows the stacked word: centred, one gap under its baseline */
+  .hero__plate {
+    left: 50%;
+    top: calc(15.6% + min(8vw, 13vh) + 12px);
+    transform: translateX(-50%);
+  }
   .hero__name { top: 67.5%; font-size: 12px; }
   .hero__status { top: 70.6%; font-size: 9px; }
   .hero__fig { font-size: 10px; }
