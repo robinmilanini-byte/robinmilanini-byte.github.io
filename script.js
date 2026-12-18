@@ -318,11 +318,13 @@
     });
   }
 
-  /* ------------------------------------------------------------- text reveal */
-  // Every block of copy is uncovered from the bottom with a soft edge, the way
-  // the maquette brings the lines in. The observer watches the viewport, so the
-  // same code drives the horizontal frise and the vertical stack, and each block
-  // is unobserved as soon as it has played.
+  /* ----------------------------------------------------------------- reveal */
+  // The charte plays two entrances at once: the copy is uncovered from the
+  // bottom with a soft edge, while the plates and the ornaments assemble the way
+  // "tout s'emboite" describes it (free pieces, approach, mounted interface).
+  // One observer watches the viewport for both families, so the same code drives
+  // the horizontal frise and the vertical stack, and every block is unobserved
+  // as soon as it has played.
   const revealSelector = [
     'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'dt', 'dd', 'figcaption',
     'blockquote', 'label', 'span', 'strong', 'em',
@@ -337,6 +339,28 @@
     '.hero__title-clip', '.skip', '.honeypot', '.tools__track', '.cross',
     '.notice__plus', 'svg', 'input', 'textarea', 'select',
   ].join(',');
+
+  // The plates (cards, modules, strips of the path, form, tool band) travel in;
+  // the ornaments (bricks, registration marks, plaques, pictograms) are the
+  // loose pieces of the first beat.
+  const revealBlockSelector = [
+    '.card', '.module', '.soft', '.interest', '.path', '.path__item',
+    '.path__thread', '.form', '.tools',
+  ].join(',');
+
+  const revealPieceSelector = [
+    '.piece', '.mark__brick', '.module__picto', '.path__icon',
+    '.interest__icon', '.form__icon',
+  ].join(',');
+
+  // querySelectorAll already walks the document in order; this keeps the
+  // headline spans, collected apart, in the same queue as the rest.
+  const inReadingOrder = (nodes) => nodes.sort((a, b) => {
+    const position = a.compareDocumentPosition(b);
+    if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+    if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+    return 0;
+  });
 
   const revealOwnText = (el) => Array.from(el.childNodes)
     .some((node) => node.nodeType === 3 && node.textContent.trim() !== '');
@@ -361,36 +385,26 @@
 
     // The headline spans are absolute children of the h1, so they are collected
     // apart and put back in reading order before the delays are handed out.
-    return outer.concat(headline).sort((a, b) => {
-      const position = a.compareDocumentPosition(b);
-      if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
-      if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
-      return 0;
-    });
+    return inReadingOrder(outer.concat(headline));
   }
+
+  const revealInk = ['reveal-text', 'reveal-block', 'reveal-piece'];
 
   function paintReveal() {
     if (!('IntersectionObserver' in window) || reduceMotion.matches) return;
-    const nodes = revealTargets();
-    if (!nodes.length) return;
 
-    // One delay ladder per panel, so a section cascades instead of popping in
-    // as a single block.
-    const ranks = new Map();
-    nodes.forEach((el) => {
-      const group = el.closest('.panel') || document.body;
-      const rank = ranks.get(group) || 0;
-      ranks.set(group, rank + 1);
-      el.style.setProperty('--reveal-delay', `${Math.min(rank, 9) * 55}ms`);
-      el.classList.add('reveal-text');
-    });
+    const collect = (selector) => inReadingOrder(Array.from(document.querySelectorAll(selector)));
 
-    // The ivory contour of the headline has to ride with its ink twin.
-    const main = document.querySelector('.hero__title-main');
-    const overlay = document.querySelector('.hero__title-overlay');
-    if (main && overlay) {
-      overlay.style.setProperty('--reveal-delay', main.style.getPropertyValue('--reveal-delay'));
-    }
+    // One entrance per family, one ladder each: the copy wipes in, the plates
+    // settle, the ornaments of the charte assemble. The registration marks close
+    // the march on their own, so they never eat the ranks of the bricks.
+    const families = [
+      { nodes: revealTargets(), className: 'reveal-text', step: 40, cap: 7 },
+      { nodes: collect(revealBlockSelector), className: 'reveal-block', step: 45, cap: 5 },
+      { nodes: collect(revealPieceSelector), className: 'reveal-piece', step: 40, cap: 6 },
+      { nodes: collect('.cross'), className: 'reveal-piece', step: 30, cap: 5 },
+    ].filter((family) => family.nodes.length);
+    if (!families.length) return;
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -400,10 +414,31 @@
       });
     }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
 
-    nodes.forEach((el) => observer.observe(el));
+    families.forEach((family) => {
+      // One delay ladder per panel, so a section cascades instead of popping in
+      // as a single block.
+      const ranks = new Map();
+      family.nodes.forEach((el) => {
+        // a node never carries two entrances
+        if (revealInk.some((name) => el.classList.contains(name))) return;
+        const group = el.closest('.panel') || document.body;
+        const rank = ranks.get(group) || 0;
+        ranks.set(group, rank + 1);
+        el.style.setProperty('--reveal-delay', `${Math.min(rank, family.cap) * family.step}ms`);
+        el.classList.add(family.className);
+        observer.observe(el);
+      });
+    });
+
+    // The ivory contour of the headline has to ride with its ink twin.
+    const main = document.querySelector('.hero__title-main');
+    const overlay = document.querySelector('.hero__title-overlay');
+    if (main && overlay) {
+      overlay.style.setProperty('--reveal-delay', main.style.getPropertyValue('--reveal-delay'));
+    }
 
     document.addEventListener('animationend', (event) => {
-      if (event.animationName !== 'reveal-text') return;
+      if (['reveal-text', 'block-reveal', 'piece-reveal', 'brick-reveal'].indexOf(event.animationName) < 0) return;
       event.target.classList.add('is-revealed-done');
     });
   }
