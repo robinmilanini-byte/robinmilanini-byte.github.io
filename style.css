@@ -2682,6 +2682,51 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .panel__inner { padding-left: 1.25rem; padding-right: 1.25rem; }
 }
 
+/* ============================================================= TEXT REVEAL
+   The maquette does not fade a block of copy in: it uncovers it from the
+   bottom, with a soft edge that rises until the whole box is painted. A tall
+   gradient mask slides up over the element, then the mask is dropped so the
+   type keeps its plain rendering.
+   script.js stamps --reveal-delay on each block and adds .is-revealed once the
+   block enters the viewport, whichever axis the frise scrolls on. */
+
+.reveal-text {
+  --reveal-delay: 0ms;
+  --reveal-duration: 820ms;
+  /* the mask is three times as tall as the box: the solid part of the gradient
+     starts under the block, so nothing shows before the animation runs */
+  -webkit-mask-image: linear-gradient(to top, #000 0 45%, rgba(0, 0, 0, 0) 60%);
+  mask-image: linear-gradient(to top, #000 0 45%, rgba(0, 0, 0, 0) 60%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+}
+
+.reveal-text.is-revealed {
+  animation: reveal-text var(--reveal-duration) cubic-bezier(.22, .61, .36, 1) var(--reveal-delay) both;
+}
+
+/* painted: the block drops the mask, sharper type and no extra layer */
+.reveal-text.is-revealed-done {
+  animation: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@keyframes reveal-text {
+  from {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  to {
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+}
+
 /* ------------------------------------------------- RÉDUCTION DES MOUVEMENTS */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -2696,6 +2741,12 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .hero__title-overlay { transform: none !important; }
   .tools__track { animation: none; }
   .piece { animation: none; translate: 0 0; }
+  /* the copy is simply there, never veiled */
+  .reveal-text {
+    animation: none !important;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 /* ============================================================ PAGES ANNEXES

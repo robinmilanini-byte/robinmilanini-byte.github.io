@@ -318,8 +318,99 @@
     });
   }
 
+  /* ------------------------------------------------------------- text reveal */
+  // Every block of copy is uncovered from the bottom with a soft edge, the way
+  // the maquette brings the lines in. The observer watches the viewport, so the
+  // same code drives the horizontal frise and the vertical stack, and each block
+  // is unobserved as soon as it has played.
+  const revealSelector = [
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'dt', 'dd', 'figcaption',
+    'blockquote', 'label', 'span', 'strong', 'em',
+    '.btn', '.foot-link', '.link', '.trail__next',
+  ].join(',');
+
+  // The hero headline is built out of absolute spans: the h1 itself covers the
+  // whole stage, so it is the lines that get the wipe, never the wrapper. The
+  // decorations and the running marquee keep their own motion.
+  const revealSkip = [
+    '.hero__title-top', '.hero__title-main', '.hero__title-overlay',
+    '.hero__title-clip', '.skip', '.honeypot', '.tools__track', '.cross',
+    '.notice__plus', 'svg', 'input', 'textarea', 'select',
+  ].join(',');
+
+  const revealOwnText = (el) => Array.from(el.childNodes)
+    .some((node) => node.nodeType === 3 && node.textContent.trim() !== '');
+
+  function revealTargets() {
+    const picked = Array.from(document.querySelectorAll(revealSelector)).filter((el) =>
+      !el.classList.contains('hero__title') && !el.closest(revealSkip) && revealOwnText(el));
+
+    // A block never rides inside another one: the outer box owns the wipe, its
+    // inline children come along instead of stacking a second mask.
+    const owned = new Set(picked);
+    const outer = picked.filter((el) => {
+      for (let node = el.parentElement; node; node = node.parentElement) {
+        if (owned.has(node)) return false;
+      }
+      return true;
+    });
+
+    const headline = ['.hero__title-top', '.hero__title-main', '.hero__title-overlay']
+      .map((selector) => document.querySelector(selector))
+      .filter(Boolean);
+
+    // The headline spans are absolute children of the h1, so they are collected
+    // apart and put back in reading order before the delays are handed out.
+    return outer.concat(headline).sort((a, b) => {
+      const position = a.compareDocumentPosition(b);
+      if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+      if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+      return 0;
+    });
+  }
+
+  function paintReveal() {
+    if (!('IntersectionObserver' in window) || reduceMotion.matches) return;
+    const nodes = revealTargets();
+    if (!nodes.length) return;
+
+    // One delay ladder per panel, so a section cascades instead of popping in
+    // as a single block.
+    const ranks = new Map();
+    nodes.forEach((el) => {
+      const group = el.closest('.panel') || document.body;
+      const rank = ranks.get(group) || 0;
+      ranks.set(group, rank + 1);
+      el.style.setProperty('--reveal-delay', `${Math.min(rank, 9) * 55}ms`);
+      el.classList.add('reveal-text');
+    });
+
+    // The ivory contour of the headline has to ride with its ink twin.
+    const main = document.querySelector('.hero__title-main');
+    const overlay = document.querySelector('.hero__title-overlay');
+    if (main && overlay) {
+      overlay.style.setProperty('--reveal-delay', main.style.getPropertyValue('--reveal-delay'));
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.classList.add('is-revealed');
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
+
+    nodes.forEach((el) => observer.observe(el));
+
+    document.addEventListener('animationend', (event) => {
+      if (event.animationName !== 'reveal-text') return;
+      event.target.classList.add('is-revealed-done');
+    });
+  }
+
   /* ---------------------------------------------------------------- boot */
   document.body.dataset.section = 'accueil';
   refresh();
   paintParallax();
+  paintReveal();
 })();
