@@ -520,7 +520,19 @@ body[data-section="contact"] .notice__plus { display: none; }
   inset: 0;
   z-index: 5;
   pointer-events: none;
+  /* the box of the portrait, kept as the fallback for the mask below */
   clip-path: inset(17.9% calc(100% - 34% - 48.9vh - 4px) 25.9% 34%);
+  /* the ivory contour belongs to the body, not to the image box: the portrait
+     serves as its own alpha mask, so the stroke stops on the shoulders and on
+     the arms instead of floating in the yellow beside them */
+  -webkit-mask-image: url("medias/portrait.webp");
+  mask-image: url("medias/portrait.webp");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: auto 56.2vh;
+  mask-size: auto 56.2vh;
+  -webkit-mask-position: 34vw 17.9vh;
+  mask-position: 34vw 17.9vh;
 }
 .hero__title-overlay {
   position: absolute;
@@ -1906,6 +1918,10 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .hero__title-overlay { top: 39.5%; font-size: clamp(3rem, 8.8vw, 10rem); }
   .hero__title-clip {
     clip-path: inset(calc(74.1% - 31.6vw) calc(100% - 36% - 27.5vw - 4px) 25.9% 36%);
+    -webkit-mask-size: 27.5vw auto;
+    mask-size: 27.5vw auto;
+    -webkit-mask-position: 36vw calc(74.1vh - 31.6vw);
+    mask-position: 36vw calc(74.1vh - 31.6vw);
   }
   .hero__title-top { font-size: clamp(2.2rem, 4.6vw, 5rem); }
   /* the left column is stacked from the band upwards here: the three blocks
