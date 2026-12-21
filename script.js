@@ -1,452 +1,451 @@
-// --- Theme switch (dark / light) ---
-// The initial attribute is already set by the inline script in <head>, so this
-// only handles user interaction and keeps the button state in sync.
-const themeSwitch = document.getElementById("theme-switch");
+/* ==========================================================================
+   ROBIN MILANINI — IDENTITÉ V2
+   Horizontal timeline on desktop, vertical stack on mobile.
+   No dependency, no inline style (the CSP keeps style-src on 'self').
+   ========================================================================== */
+(() => {
+  'use strict';
 
-const applyTheme = (theme, { persist = false } = {}) => {
-  document.documentElement.setAttribute("data-theme", theme);
+  const track = document.getElementById('track');
+  const stage = document.querySelector('.hero__stage');
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  const items = Array.from(document.querySelectorAll('.progress__item'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (persist) {
-    try {
-      localStorage.setItem("theme", theme);
-    } catch (e) {
-      /* storage blocked (private mode): the theme still applies for this page */
+  const isWide = () => window.matchMedia('(min-width: 901px)').matches;
+
+  /* ------------------------------------------------------------ utilities */
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+  // easeInOutCubic is within a hair of the (0.42, 0, 0.58, 1) curve asked for
+  // by the spec, and needs no bezier solver.
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  /* --------------------------------------------------------- section state */
+  // The wide header has room for the full wording; the narrow one keeps a
+  // short label so the notice stays on a single line.
+  let activeId = 'accueil';
+
+  function visibleRatio() {
+    const wide = isWide();
+    const start = wide ? track.scrollLeft : window.scrollY;
+    const size = wide ? track.clientWidth : window.innerHeight;
+    const end = start + size;
+    const out = [];
+    panels.forEach((panel) => {
+      const from = wide ? panel.offsetLeft : panel.offsetTop;
+      const to = from + (wide ? panel.offsetWidth : panel.offsetHeight);
+      const overlap = Math.min(to, end) - Math.max(from, start);
+      out.push({ id: panel.id, ratio: overlap > 0 ? overlap / size : 0, from, to });
+    });
+    return out;
+  }
+
+  // Off the home panel the fixed notice turns into a section head: the index
+  // and the name of the panel replace the signature, the notice moves right.
+  const notice = document.querySelector('.notice');
+  const noticeIndex = document.querySelector('.notice__index');
+  const noticeLabel = document.querySelector('.notice__label');
+  const noticeShort = document.querySelector('.notice__short');
+
+  function paintNotice(id) {
+    if (!notice || !noticeIndex || !noticeLabel) return;
+    const panel = document.getElementById(id);
+    const index = panel ? panel.dataset.index : '';
+    const label = panel ? panel.dataset.label : '';
+    const section = Boolean(label && id !== 'accueil');
+    notice.classList.toggle('notice--section', section);
+    /* the last panel prints a stamp instead of a section index */
+    notice.classList.toggle('notice--stamp', section && !index);
+    if (section) {
+      noticeIndex.textContent = index;
+      noticeLabel.textContent = label;
+      if (noticeShort) {
+        noticeShort.textContent = (panel && panel.dataset.notice) || 'Notice RM-01';
+      }
     }
   }
 
-  if (themeSwitch) {
-    const isDark = theme === "dark";
-    themeSwitch.setAttribute("aria-pressed", String(isDark));
-    themeSwitch.setAttribute(
-      "aria-label",
-      isDark ? "Activer le mode clair" : "Activer le mode sombre",
+  function setActive(id) {
+    if (id === activeId) return;
+    activeId = id;
+    items.forEach((item) => {
+      const on = item.getAttribute('href') === `#${id}`;
+      item.classList.toggle('is-active', on);
+      if (on) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
+    });
+    document.body.dataset.section = id;
+    paintNotice(id);
+  }
+
+  function refresh() {
+    const rows = visibleRatio();
+    let best = rows[0];
+    let tie = false;
+    rows.forEach((row) => {
+      if (row.ratio > best.ratio + 0.0005) { best = row; tie = false; }
+      else if (Math.abs(row.ratio - best.ratio) <= 0.0005 && row.id !== best.id) tie = true;
+    });
+    // At the very end of the run, contact must win even on a rounding tie.
+    const atEnd = isWide()
+      ? track.scrollLeft + track.clientWidth >= track.scrollWidth - 2
+      : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atEnd) best = rows[rows.length - 1];
+    else if (tie && best.id !== activeId) best = rows.find((r) => r.id === activeId) || best;
+    setActive(best.id);
+  }
+
+  /* --------------------------------------------------------------- parallax */
+  function paintParallax() {
+    if (!stage) return;
+    const p = reduceMotion.matches || !isWide() ? 0 : clamp(track.scrollLeft / 300, 0, 1);
+    stage.style.setProperty('--progress', p.toFixed(3));
+  }
+
+  /* ------------------------------------------------------ pointer parallax */
+  // The bricks and the two title lines lean against the cursor: a light lerp
+  // keeps the move fluid without touching the frise scroll itself.
+  // The home stage and the closing panel both read the pointer: the same two
+  // variables drive the bricks of the two sections.
+  const pointerTargets = [document.querySelector('.hero'),
+    document.querySelector('.panel--contact .panel__inner')].filter(Boolean);
+  let aimX = 0, aimY = 0, curX = 0, curY = 0, pointerFrame = null;
+
+  function stepPointer() {
+    curX += (aimX - curX) * 0.16;
+    curY += (aimY - curY) * 0.16;
+    pointerTargets.forEach((el) => {
+      el.style.setProperty('--mx', curX.toFixed(3));
+      el.style.setProperty('--my', curY.toFixed(3));
+    });
+    const moving = Math.abs(aimX - curX) > 0.001 || Math.abs(aimY - curY) > 0.001;
+    pointerFrame = moving ? requestAnimationFrame(stepPointer) : null;
+  }
+
+  function nudgePointer(x, y) {
+    aimX = reduceMotion.matches || !isWide() ? 0 : x;
+    aimY = reduceMotion.matches || !isWide() ? 0 : y;
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(stepPointer);
+  }
+
+  window.addEventListener('mousemove', (event) => {
+    nudgePointer(
+      (event.clientX / window.innerWidth) * 2 - 1,
+      (event.clientY / window.innerHeight) * 2 - 1
     );
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => nudgePointer(0, 0));
+
+  /* ------------------------------------------------------------ section jump */
+  let jumpFrame = null;
+
+  function cancelJump() {
+    if (jumpFrame) cancelAnimationFrame(jumpFrame);
+    jumpFrame = null;
   }
-};
 
-// Sync the button with the theme chosen before paint.
-applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+  function jumpTo(panel) {
+    cancelJump();
+    const duration = reduceMotion.matches ? 0 : 400;
+    if (isWide()) {
+      const max = track.scrollWidth - track.clientWidth;
+      const target = clamp(panel.offsetLeft, 0, max);
+      const from = track.scrollLeft;
+      const delta = target - from;
+      if (duration === 0 || Math.abs(delta) < 2) {
+        track.scrollLeft = target;
+        return;
+      }
+      const start = performance.now();
+      const step = (now) => {
+        const t = clamp((now - start) / duration, 0, 1);
+        track.scrollLeft = from + delta * easeInOut(t);
+        if (t < 1) jumpFrame = requestAnimationFrame(step);
+        else jumpFrame = null;
+      };
+      jumpFrame = requestAnimationFrame(step);
+    } else {
+      const from = window.scrollY;
+      const target = panel.offsetTop;
+      if (duration === 0) { window.scrollTo(0, target); return; }
+      const start = performance.now();
+      const step = (now) => {
+        const t = clamp((now - start) / duration, 0, 1);
+        window.scrollTo(0, from + (target - from) * easeInOut(t));
+        if (t < 1) jumpFrame = requestAnimationFrame(step);
+        else jumpFrame = null;
+      };
+      jumpFrame = requestAnimationFrame(step);
+    }
+  }
 
-if (themeSwitch) {
-  themeSwitch.addEventListener("click", () => {
-    const current = document.documentElement.getAttribute("data-theme");
-    applyTheme(current === "dark" ? "light" : "dark", { persist: true });
+  items.forEach((item) => {
+    item.addEventListener('click', (event) => {
+      const id = item.getAttribute('href').slice(1);
+      const panel = document.getElementById(id);
+      if (!panel) return;
+      event.preventDefault();
+      jumpTo(panel);
+      // After an explicit jump the focus goes to the section heading, without
+      // scrolling again.
+      const heading = panel.querySelector('h1, h2');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+      if (history.replaceState) history.replaceState(null, '', `#${id}`);
+    });
   });
-}
 
-// Follow the OS preference as long as the visitor has not chosen explicitly.
-const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-systemTheme.addEventListener("change", (e) => {
-  let hasChoice = false;
-  try {
-    hasChoice = localStorage.getItem("theme") !== null;
-  } catch (err) {
-    hasChoice = true; // cannot read the choice, do not override the page
+  /* --------------------------------------------------- wheel to horizontal */
+  const isScrollable = (el) => {
+    if (!el || el === track) return false;
+    const style = getComputedStyle(el);
+    const oy = style.overflowY;
+    return (oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 4;
+  };
+
+  const inFormOrMenu = (el) =>
+    !!(el.closest('input, textarea, select, .form, .progress'));
+
+  track.addEventListener('wheel', (event) => {
+    if (!isWide()) return;
+    if (event.ctrlKey) return;                       // let browser zoom alone
+    if (inFormOrMenu(event.target) || isScrollable(event.target)) return;
+
+    const max = track.scrollWidth - track.clientWidth;
+    if (max <= 0) return;
+
+    const { deltaX, deltaY } = event;
+    // Horizontal dominates: keep the native behaviour, never double-apply it.
+    if (Math.abs(deltaX) > Math.abs(deltaY)) return;
+
+    const atStart = track.scrollLeft <= 0 && deltaY < 0;
+    const atEnd = track.scrollLeft >= max - 0.5 && deltaY > 0;
+    if (atStart || atEnd) return;                    // do not swallow the gesture
+
+    cancelJump();
+    track.scrollLeft = track.scrollLeft + deltaY;
+    event.preventDefault();
+  }, { passive: false });
+
+  // Any free gesture interrupts an ongoing jump, without a snap.
+  ['wheel', 'touchstart', 'pointerdown'].forEach((type) => {
+    track.addEventListener(type, () => cancelJump(), { passive: true });
+  });
+
+  /* ------------------------------------------------------------ listeners */
+  track.addEventListener('scroll', () => {
+    refresh();
+    paintParallax();
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => { if (!isWide()) refresh(); }, { passive: true });
+
+  window.addEventListener('resize', () => { refresh(); paintParallax(); nudgePointer(aimX, aimY); });
+
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', () => { paintParallax(); nudgePointer(aimX, aimY); });
+
+  /* --------------------------------------------------------- tool marquee */
+  const marquee = document.querySelector('.tools__track');
+  if (marquee) {
+    marquee.innerHTML += marquee.innerHTML;   // two copies => seamless -50% loop
   }
-  if (!hasChoice) applyTheme(e.matches ? "dark" : "light");
-});
 
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.querySelector(".contact-form");
-  const submitBtn = document.querySelector(".btn-submit");
+  /* ------------------------------------------------------------- the form */
+  const form = document.querySelector('.form');
+  if (form) {
+    const status = form.querySelector('.form__status');
+    const submit = form.querySelector('button[type="submit"]');
+    const submitLabel = submit ? submit.innerHTML : '';
 
-  if (form && submitBtn) {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    const say = (message, isError) => {
+      if (!status) return;
+      status.textContent = message;
+      status.classList.toggle('is-error', !!isError);
+    };
 
-      // Honeypot: a visitor never sees this field, so a filled one is a bot.
-      // Drop the message here instead of spending a request on it.
-      if (form.elements._gotcha && form.elements._gotcha.value.trim() !== "") {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      if (form.querySelector('[name="_gotcha"]')?.value) {
+        say('Merci, message envoyé.');
+        form.reset();
         return;
       }
 
-      // Swap the label while sending
-      const originalBtnText = submitBtn.innerHTML;
-      submitBtn.innerHTML = "<span>//</span>ENVOI EN COURS...";
-      submitBtn.disabled = true;
+      const invalid = Array.from(form.querySelectorAll('[required]')).find((field) => !field.value.trim());
+      if (invalid) {
+        say('Un champ obligatoire est vide.', true);
+        invalid.focus();
+        return;
+      }
 
-      const formData = new FormData(form);
+      const email = form.querySelector('#email');
+      if (email && email.validity.typeMismatch) {
+        say('Cet e-mail n’a pas l’air valide.', true);
+        email.focus();
+        return;
+      }
 
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          body: formData,
-          headers: {
-            Accept: "application/json",
-          },
+      if (submit) {
+        submit.disabled = true;
+        submit.innerHTML = 'Envoi…';
+      }
+      say('Envoi en cours…');
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      })
+        .then((response) => {
+          if (!response.ok) throw new Error('http ' + response.status);
+          form.reset();
+          say('Message envoyé, merci.');
+        })
+        .catch(() => {
+          say('L’envoi a échoué, réessaie ou écris-moi par e-mail.', true);
+        })
+        .finally(() => {
+          if (submit) {
+            submit.disabled = false;
+            submit.innerHTML = submitLabel;
+          }
         });
-
-        if (response.ok) {
-          submitBtn.innerHTML = "<span>//</span>MESSAGE ENVOYÉ !";
-          submitBtn.style.background = "#00ff00"; // Green to indicate success
-          form.reset(); // Reset the form fields
-        } else {
-          throw new Error("Erreur lors de l’envoi");
-        }
-      } catch (error) {
-        submitBtn.innerHTML = "<span>//</span>ERREUR, RÉESSAYEZ";
-        submitBtn.style.background = "#ff0000"; // Red on error
-      } finally {
-        // Restore the button to its initial state after 4 seconds
-        setTimeout(() => {
-          submitBtn.innerHTML = originalBtnText;
-          submitBtn.style.background = "";
-          submitBtn.disabled = false;
-        }, 4000);
-      }
     });
   }
 
-  // Project modal
-  const modal = document.getElementById("project-modal");
-  const modalTitle = document.getElementById("modal-title");
-  const modalTitleText = document.getElementById("modal-title-text");
-  const modalImg = document.getElementById("modal-img");
-  const modalDesc = document.getElementById("modal-desc");
-  const modalTags = document.getElementById("modal-tags");
-  const modalLink = document.getElementById("modal-link");
-  const closeBtn = document.querySelector(".modal-close");
-  const backdrop = document.querySelector(".modal-backdrop");
-  const cards = document.querySelectorAll(".project-card");
+  /* ----------------------------------------------------------------- reveal */
+  // The charte plays two entrances at once: the copy is uncovered from the
+  // bottom with a soft edge, while the plates and the ornaments assemble the way
+  // "tout s'emboite" describes it (free pieces, approach, mounted interface).
+  // One observer watches the viewport for both families, so the same code drives
+  // the horizontal frise and the vertical stack, and every block is unobserved
+  // as soon as it has played.
+  const revealSelector = [
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'dt', 'dd', 'figcaption',
+    'blockquote', 'label', 'span', 'strong', 'em',
+    '.btn', '.foot-link', '.link', '.trail__next',
+  ].join(',');
 
-  // Any value read from the markup is untrusted in principle, so a link has to
-  // be http(s) and an image has to stay on this origin.
-  const safeUrl = (value) => {
-    try {
-      const url = new URL(value, window.location.href);
-      // The original value is returned, not the resolved URL, so the markup
-      // keeps the path it was written with.
-      return url.protocol === "https:" || url.protocol === "http:" ? value : null;
-    } catch (e) {
-      return null;
-    }
-  };
+  // The hero headline is built out of absolute spans: the h1 itself covers the
+  // whole stage, so it is the lines that get the wipe, never the wrapper. The
+  // decorations and the running marquee keep their own motion.
+  const revealSkip = [
+    '.hero__title-top', '.hero__title-main', '.hero__title-overlay',
+    '.hero__title-clip', '.skip', '.honeypot', '.tools__track', '.cross',
+    '.notice__plus', 'svg', 'input', 'textarea', 'select',
+  ].join(',');
 
-  const safeImageUrl = (value) => {
-    if (!safeUrl(value)) return null;
-    // Same origin only: a remote image would hand the visitor IP to a third party.
-    const resolved = new URL(value, window.location.href);
-    return resolved.origin === window.location.origin ? value : null;
-  };
+  // The plates (cards, modules, strips of the path, form, tool band) travel in;
+  // the ornaments (bricks, registration marks, plaques, pictograms) are the
+  // loose pieces of the first beat.
+  const revealBlockSelector = [
+    '.card', '.module', '.soft', '.interest', '.path', '.path__item',
+    '.path__thread', '.form', '.tools',
+  ].join(',');
 
-  if (modal) {
-    cards.forEach((card) => {
-      card.addEventListener("click", () => {
-        const title = card.getAttribute("data-title") || "";
-        const desc = card.getAttribute("data-desc");
-        const tags = card.getAttribute("data-tags");
-        const link = card.getAttribute("data-link");
-        const imgSrc = card.getAttribute("data-img");
+  const revealPieceSelector = [
+    '.piece', '.mark__brick', '.module__picto', '.path__icon',
+    '.interest__icon', '.form__icon',
+  ].join(',');
 
-        // textContent, not innerHTML: the title can never be parsed as markup.
-        // The decorative "//" stays in the static markup, untouched.
-        if (modalTitleText) {
-          modalTitleText.textContent = title;
-        } else {
-          modalTitle.textContent = title;
-        }
+  // querySelectorAll already walks the document in order; this keeps the
+  // headline spans, collected apart, in the same queue as the rest.
+  const inReadingOrder = (nodes) => nodes.sort((a, b) => {
+    const position = a.compareDocumentPosition(b);
+    if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+    if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+    return 0;
+  });
 
-        // Image display inside the modal
-        const imgUrl = safeImageUrl(imgSrc);
-        if (imgUrl && modalImg) {
-          modalImg.src = imgUrl;
-          modalImg.alt = `Aperçu du projet ${title}`;
-          modalImg.style.display = "block";
-        } else if (modalImg) {
-          modalImg.style.display = "none"; // Hide the image when the project has none
-        }
+  const revealOwnText = (el) => Array.from(el.childNodes)
+    .some((node) => node.nodeType === 3 && node.textContent.trim() !== '');
 
-        modalDesc.textContent = desc;
-        modalTags.textContent = tags;
+  function revealTargets() {
+    const picked = Array.from(document.querySelectorAll(revealSelector)).filter((el) =>
+      !el.classList.contains('hero__title') && !el.closest(revealSkip) && revealOwnText(el));
 
-        // Hide the button rather than letting an unexpected scheme through.
-        const projectUrl = safeUrl(link);
-        if (modalLink) {
-          modalLink.style.display = projectUrl ? "" : "none";
-          if (projectUrl) modalLink.href = projectUrl;
-        }
-
-        modal.classList.add("active");
-      });
-    });
-
-    const closeModal = () => {
-      modal.classList.remove("active");
-    };
-
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
-    if (backdrop) backdrop.addEventListener("click", closeModal);
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("active")) {
-        closeModal();
+    // A block never rides inside another one: the outer box owns the wipe, its
+    // inline children come along instead of stacking a second mask.
+    const owned = new Set(picked);
+    const outer = picked.filter((el) => {
+      for (let node = el.parentElement; node; node = node.parentElement) {
+        if (owned.has(node)) return false;
       }
+      return true;
     });
+
+    const headline = ['.hero__title-top', '.hero__title-main', '.hero__title-overlay']
+      .map((selector) => document.querySelector(selector))
+      .filter(Boolean);
+
+    // The headline spans are absolute children of the h1, so they are collected
+    // apart and put back in reading order before the delays are handed out.
+    return inReadingOrder(outer.concat(headline));
   }
 
-  // Mobile menu (hamburger): the panel is position fixed, so it never
-  // takes part in the desktop layout. The guard below keeps the block
-  // inert on pages without the button (legal notice).
-  const menuToggle = document.getElementById("menu-toggle");
-  const menuPanel = document.querySelector(".menu-panel");
-  const desktopQuery = window.matchMedia("(min-width: 1100px)");
+  const revealInk = ['reveal-text', 'reveal-block', 'reveal-piece'];
 
-  if (menuToggle && menuPanel) {
-    const isMenuOpen = () => menuPanel.classList.contains("is-open");
+  function paintReveal() {
+    if (!('IntersectionObserver' in window) || reduceMotion.matches) return;
 
-    const setMenuOpen = (open) => {
-      menuPanel.classList.toggle("is-open", open);
-      document.body.classList.toggle("menu-open", open);
-      menuToggle.setAttribute("aria-expanded", String(open));
-      menuToggle.setAttribute(
-        "aria-label",
-        open ? "Fermer le menu" : "Ouvrir le menu",
-      );
+    const collect = (selector) => inReadingOrder(Array.from(document.querySelectorAll(selector)));
 
-      if (open) {
-        const firstLink = menuPanel.querySelector("a");
-        if (firstLink) firstLink.focus();
-      }
-    };
-
-    menuToggle.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
-
-    // Picking a destination closes the panel; the anchor still scrolls
-    // because the scroll lock is released during the same click.
-    menuPanel.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMenuOpen(false));
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && isMenuOpen()) {
-        setMenuOpen(false);
-        menuToggle.focus();
-      }
-    });
-
-    // Going back to the desktop layout must never leave the overlay open.
-    desktopQuery.addEventListener("change", (e) => {
-      if (e.matches) setMenuOpen(false);
-    });
-  }
-
-  // Active nav & dynamic ScrollSpy
-  const btnContainer = document.getElementById("menu");
-
-  if (btnContainer) {
-    const btns = btnContainer.getElementsByClassName("selection");
-
-    // Click handling
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].addEventListener("click", function () {
-        var current = btnContainer.getElementsByClassName("active");
-        if (current.length > 0) {
-          current[0].className = current[0].className.replace(" active", "");
-        }
-        this.className += " active";
-      });
-    }
-
-    // Dynamic handling on scroll (IntersectionObserver)
-    const sections = document.querySelectorAll("main section[id]");
-
-    const observerOptions = {
-      root: null,
-      // Switches when the section reaches the upper third of the viewport
-      rootMargin: "-30% 0px -50% 0px",
-      threshold: 0,
-    };
+    // One entrance per family, one ladder each: the copy wipes in, the plates
+    // settle, the ornaments of the charte assemble. The registration marks close
+    // the march on their own, so they never eat the ranks of the bricks.
+    const families = [
+      { nodes: revealTargets(), className: 'reveal-text', step: 40, cap: 7 },
+      { nodes: collect(revealBlockSelector), className: 'reveal-block', step: 45, cap: 5 },
+      { nodes: collect(revealPieceSelector), className: 'reveal-piece', step: 40, cap: 6 },
+      { nodes: collect('.cross'), className: 'reveal-piece', step: 30, cap: 5 },
+    ].filter((family) => family.nodes.length);
+    if (!families.length) return;
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute("id");
-
-          // Loop over every menu button
-          Array.from(btns).forEach((btn) => {
-            btn.classList.remove("active");
-            // If the button href matches the id of the section in view
-            if (btn.getAttribute("href") === `#${id}`) {
-              btn.classList.add("active");
-            }
-          });
-        }
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.classList.add('is-revealed');
       });
-    }, observerOptions);
+    }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
 
-    // Observe every section of the main page
-    sections.forEach((section) => {
-      observer.observe(section);
+    families.forEach((family) => {
+      // One delay ladder per panel, so a section cascades instead of popping in
+      // as a single block.
+      const ranks = new Map();
+      family.nodes.forEach((el) => {
+        // a node never carries two entrances
+        if (revealInk.some((name) => el.classList.contains(name))) return;
+        const group = el.closest('.panel') || document.body;
+        const rank = ranks.get(group) || 0;
+        ranks.set(group, rank + 1);
+        el.style.setProperty('--reveal-delay', `${Math.min(rank, family.cap) * family.step}ms`);
+        el.classList.add(family.className);
+        observer.observe(el);
+      });
     });
-  }
 
-  // Skills banner, built and looped from JS
-  const skillsBanner = document.querySelector(".skills-banner");
-  const skillsTrack = document.querySelector(".skills-track");
-
-  if (skillsBanner && skillsTrack) {
-    // Skills to display in the banner
-    const skills = [
-      "JavaScript",
-      "HTML5 / CSS3",
-      "Node.js / Express",
-      "API REST",
-      "PostgreSQL",
-      "Redis",
-      "Python",
-      "Java",
-      "Docker / Compose",
-      "GitHub Actions",
-      "Linux",
-      "nftables / UFW",
-      "Git / GitHub",
-      "Agents IA",
-      "Prompting",
-    ];
-
-    // Build one group of skills
-    const createSkillsGroup = () => {
-      const group = document.createElement("div");
-      group.className = "skills-group";
-      skills.forEach((skill) => {
-        const span = document.createElement("span");
-        span.innerHTML = `<span class="dot"></span><span>//</span>${skill}`;
-        group.appendChild(span);
-      });
-      return group;
-    };
-
-    // 4 groups are generated so the track is wide enough for a smooth loop
-    for (let i = 0; i < 4; i++) {
-      skillsTrack.appendChild(createSkillsGroup());
+    // The ivory contour of the headline has to ride with its ink twin.
+    const main = document.querySelector('.hero__title-main');
+    const overlay = document.querySelector('.hero__title-overlay');
+    if (main && overlay) {
+      overlay.style.setProperty('--reveal-delay', main.style.getPropertyValue('--reveal-delay'));
     }
 
-    let currentX = 0;
-    const speed = 3; // Scroll speed
-    let isPaused = false;
-
-    // Pause on mouse hover
-    skillsBanner.addEventListener("mouseenter", () => {
-      isPaused = true;
+    document.addEventListener('animationend', (event) => {
+      if (['reveal-text', 'block-reveal', 'piece-reveal', 'brick-reveal'].indexOf(event.animationName) < 0) return;
+      event.target.classList.add('is-revealed-done');
     });
-
-    skillsBanner.addEventListener("mouseleave", () => {
-      isPaused = false;
-    });
-
-    function animateBanner() {
-      if (!isPaused) {
-        currentX -= speed;
-        const halfWidth = skillsTrack.scrollWidth / 2;
-
-        // Past the halfway point, jump back to 0 smoothly
-        if (Math.abs(currentX) >= halfWidth) {
-          currentX = 0;
-        }
-
-        skillsTrack.style.transform = `translateX(${currentX}px)`;
-      }
-      requestAnimationFrame(animateBanner);
-    }
-    animateBanner();
   }
-});
 
-// --- Typing animation ---
-const $ = (s, r = document) => [...r.querySelectorAll(s)],
-  sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Setup: reserve the full text (invisible) to avoid layout jumps
-$(".tw").forEach((e) => {
-  const t = e.textContent.trim();
-  e.textContent = "";
-  const sr = document.createElement("span");
-  sr.className = "sr";
-  sr.textContent = t;
-  const w = document.createElement("span"),
-    v = document.createElement("span"),
-    c = document.createElement("i"),
-    h = document.createElement("span");
-  w.setAttribute("aria-hidden", "true");
-  c.className = "cur";
-  h.className = "h";
-  h.textContent = t;
-  w.append(v, c, h);
-  e.append(sr, w);
-  e._ = { t, v, c, h };
-});
-
-async function type(e) {
-  const { t, v, c, h } = e._,
-    keep = e.hasAttribute("data-keep");
-  if (reduce || !e.offsetParent) {
-    v.textContent = t;
-    h.textContent = "";
-    if (keep) {
-      c.style.display = "inline-block";
-      e.classList.add("done");
-    } else c.remove();
-    return;
-  }
-  const sp = +e.dataset.speed || 8,
-    n = +e.dataset.n || 2;
-  c.style.display = "inline-block";
-  for (let i = n; ; i += n) {
-    const k = Math.min(i, t.length);
-    v.textContent = t.slice(0, k);
-    h.textContent = t.slice(k);
-    if (k >= t.length) break;
-    await sleep(sp);
-  }
-  if (keep) e.classList.add("done");
-  else c.remove(); // only the name keeps a blinking cursor
-}
-
-const sc = $("#scroll")[0],
-  secs = $("section"),
-  links = $("nav a");
-const io = new IntersectionObserver(
-  (es) =>
-    es.forEach(async (en) => {
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target);
-      const targets = $(".tw", en.target);
-      // Content-heavy sections opt into a staggered wave: every line starts
-      // almost at once instead of waiting for the previous one to finish, so
-      // the whole block is readable in about a second.
-      const stagger = +en.target.dataset.twStagger || 0;
-      if (stagger > 0) {
-        await Promise.all(
-          targets.map((el, i) => sleep(i * stagger).then(() => type(el))),
-        );
-      } else {
-        for (const e of targets) await type(e);
-      }
-    }),
-  { root: sc, threshold: 0.05 },
-);
-
-document.querySelectorAll("main section").forEach((s) => io.observe(s));
-
-// --- IntersectionObserver for the Fade In Up animations ---
-  const fadeInUpElements = document.querySelectorAll('.fade-in-up');
-
-  if (fadeInUpElements.length > 0) {
-    const fadeObserverOptions = {
-      root: document.getElementById('scroll'), // Use the portfolio scroll container
-      rootMargin: '0px 0px -50px 0px',
-      threshold: 0.15
-    };
-
-    const fadeObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target); // Do not fire again once animated
-        }
-      });
-    }, fadeObserverOptions);
-
-    fadeInUpElements.forEach((el) => fadeObserver.observe(el));
-  }
+  /* ---------------------------------------------------------------- boot */
+  document.body.dataset.section = 'accueil';
+  refresh();
+  paintParallax();
+  paintReveal();
+})();
