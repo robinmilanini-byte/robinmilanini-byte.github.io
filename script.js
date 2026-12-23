@@ -365,8 +365,16 @@
   const revealOwnText = (el) => Array.from(el.childNodes)
     .some((node) => node.nodeType === 3 && node.textContent.trim() !== '');
 
+  // The entrance belongs to the panels, never to the fixed chrome. The notice
+  // header and the progress menu live outside the track, and stamping them puts
+  // a mask on a label that the observer may never clear: a capsule held at
+  // max-width: 0 has no area to intersect, and a box lying inside the bottom
+  // margin of the root never enters it. The current step would then lose its
+  // label and its dot together, which reads as a menu that has gone missing.
+  const revealScope = (nodes) => nodes.filter((el) => el.closest('.track'));
+
   function revealTargets() {
-    const picked = Array.from(document.querySelectorAll(revealSelector)).filter((el) =>
+    const picked = revealScope(Array.from(document.querySelectorAll(revealSelector))).filter((el) =>
       !el.classList.contains('hero__title') && !el.closest(revealSkip) && revealOwnText(el));
 
     // A block never rides inside another one: the outer box owns the wipe, its
@@ -393,7 +401,7 @@
   function paintReveal() {
     if (!('IntersectionObserver' in window) || reduceMotion.matches) return;
 
-    const collect = (selector) => inReadingOrder(Array.from(document.querySelectorAll(selector)));
+    const collect = (selector) => inReadingOrder(revealScope(Array.from(document.querySelectorAll(selector))));
 
     // One entrance per family, one ladder each: the copy wipes in, the plates
     // settle, the ornaments of the charte assemble. The registration marks close
