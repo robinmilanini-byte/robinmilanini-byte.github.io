@@ -336,7 +336,7 @@
   // decorations and the running marquee keep their own motion.
   const revealSkip = [
     '.hero__title-top', '.hero__title-main', '.hero__title-overlay',
-    '.hero__title-clip', '.skip', '.honeypot', '.tools__track', '.cross',
+    '.hero__title-clip', '.skip', '.sr-only', '.honeypot', '.tools__track', '.cross',
     '.notice__plus', 'svg', 'input', 'textarea', 'select',
   ].join(',');
 

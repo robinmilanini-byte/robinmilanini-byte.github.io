@@ -117,6 +117,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .skip:focus { left: 1rem; top: 1rem; }
 
+/* text for screen readers only: the rhythm of the alternance is drawn with
+   pieces, so the sentence has to exist outside the drawing */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ------------------------------------------------------- NOTICE / HEADER */
 .notice {
   position: fixed;
@@ -575,11 +587,50 @@ body[data-section="contact"] .notice__plus { display: none; }
   padding-top: .5rem;
   border-top: var(--rule) solid rgba(27, 27, 32, .28);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px;
-  letter-spacing: .04em;
   text-transform: uppercase;
-  opacity: .8;
+  opacity: .95;
 }
+
+/* the rhythm of the alternance reads as a row of pieces: two squares of
+   school, four of company, two faded for the weeks that depend on the host */
+.facts__lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .55rem;
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: .04em;
+}
+
+.facts__rythm { display: inline-flex; align-items: center; gap: 6px; }
+
+.facts__seg {
+  height: 11px;
+  background-repeat: repeat-x;
+  background-image: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 10px);
+}
+.facts__seg--school { width: 17px; color: var(--ink); }
+.facts__seg--company { width: 37px; color: var(--blue); }
+/* the last two squares are paler: those weeks depend on the host company */
+.facts__seg--extra { width: 17px; color: rgba(41, 75, 234, .45); }
+
+.facts__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .75rem;
+  margin-top: .25rem;
+  font-size: 9px;
+  line-height: 1.25;
+  letter-spacing: .03em;
+  color: var(--ink);
+}
+
+.facts__key { display: inline-flex; align-items: center; gap: .3rem; font-weight: 500; }
+.facts__key::before { content: ""; width: 6px; height: 6px; background: currentColor; }
+.facts__key--school::before { background: var(--ink); }
+.facts__key--company::before { background: var(--blue); }
 
 .hero__actions {
   position: absolute;
@@ -623,19 +674,29 @@ body[data-section="contact"] .notice__plus { display: none; }
   text-transform: uppercase;
 }
 
+/* the availability reads as the capsule of the progress menu: same ink pill,
+   same mono label, so the status belongs to the grammar instead of floating */
 .hero__status {
   position: absolute;
   right: 9.5%;
-  top: 67%;
+  top: 66.4%;
   z-index: 6;
   display: inline-flex;
   align-items: center;
   gap: .45rem;
+  padding: .34rem .62rem .34rem .55rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 10px;
   letter-spacing: .05em;
   text-transform: uppercase;
 }
+
+/* coral is the colour the charte gives to what signals: the availability
+   led, not a second call to action */
+.hero__status .dot { background: var(--coral); }
 
 .dot {
   width: 7px; height: 7px; border-radius: 50%;
@@ -835,8 +896,36 @@ body[data-section="contact"] .notice__plus { display: none; }
 .btn--outline:hover,
 .btn--outline:focus-visible { background: rgba(27, 27, 32, .08); }
 
-.btn--ghost { border-color: transparent; text-decoration: underline; text-underline-offset: .25em; }
-.btn--ghost:hover, .btn--ghost:focus-visible { color: var(--blue); }
+/* the resume is the action a recruiter came for: the charte gives blue the job
+   of guiding the eye, so the button takes the pairing of the « Brique par
+   brique » plate. The hover keeps the charte rule, a tinted background, here
+   an ink veil over the blue rather than a new colour. */
+.btn--blue {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--ivory);
+}
+.btn--blue:hover,
+.btn--blue:focus-visible {
+  background-image: linear-gradient(rgba(27, 27, 32, .18), rgba(27, 27, 32, .18));
+}
+.btn--blue:active {
+  background-image: linear-gradient(rgba(27, 27, 32, .3), rgba(27, 27, 32, .3));
+}
+
+/* the contact button points along the frise, not up and out of the page */
+.btn:hover .btn__arrow--next,
+.btn:focus-visible .btn__arrow--next { transform: translate(3px, 0); }
+.btn:active .btn__arrow--next { transform: translate(0, 0); }
+
+/* secondary, but not invisible: on hover the outline takes the blue of the
+   primary action, border included since it is drawn with currentColor. The
+   dashes of the trail stay out of it, the charte reserves them for the path */
+.hero__actions .btn--outline:hover,
+.hero__actions .btn--outline:focus-visible {
+  color: var(--blue);
+  background: rgba(41, 75, 234, .08);
+}
 
 .btn--ink {
   background: var(--ink);
@@ -1911,6 +2000,15 @@ body[data-section="contact"] .progress__item.is-active .progress__label {
 body[data-section="contact"] .progress__label,
 body[data-section="competences"] .progress__label { background: var(--yellow); color: var(--ink); }
 
+/* Short laptop windows: the left column has less height than the maquette
+   gives it, so the intro takes two lines and the rhythm block moves up. Without
+   this the legend of the rhythm ends up under the buttons. */
+@media (min-width: 1251px) and (max-height: 820px) {
+  .hero__intro { max-width: 27%; font-size: 11px; line-height: 1.4; }
+  .hero__facts { top: 62.8%; }
+  .hero__actions { top: 68.6%; }
+}
+
 /* ================================================================ MOBILE */
 /* Between the phone column and the 1440 maquette the absolute hero needs help:
    the portrait takes less room, the intro column narrows, and the name/status
@@ -1955,9 +2053,11 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .hero__facts {
     top: auto;
     bottom: calc(25.9% + 56px);
-    max-width: 19%;
+    max-width: 24%;
     font-size: 8.5px;
   }
+  .facts__lead { font-size: 9px; }
+  .facts__legend { font-size: 8.5px; }
   .hero__actions { top: auto; bottom: calc(25.9% + 12px); }
   .hero__actions .btn { padding: .5rem .7rem; letter-spacing: .06em; }
   /* the plate follows the stacked word: centred, one gap under its baseline */
@@ -2259,15 +2359,30 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   .tools__track span::after { content: "·"; margin-left: .35em; opacity: .55; }
 
   .hero__intro { position: static; order: 6; max-width: none; margin-top: .5rem; font-size: .875rem; line-height: 1.43; }
-  .hero__facts { display: none; }
-  .hero__status { position: static; order: 8; margin-top: .75rem; font-size: 10.5px; }
-  .hero__status .dot { display: none; }
+  /* the rhythm stays on the phone: it is the line a recruiter reads first */
+  .hero__facts {
+    position: static;
+    order: 7;
+    max-width: none;
+    margin-top: 1rem;
+    padding-top: .55rem;
+    opacity: 1;
+  }
+  .facts__lead { font-size: 10px; }
+  .facts__legend { font-size: 9.5px; }
+  .hero__status {
+    position: static;
+    order: 8;
+    align-self: flex-start;
+    margin-top: .9rem;
+    font-size: 10px;
+  }
   .hero__actions { position: static; order: 9; margin-top: 1.2rem; }
-  /* the maquette fills the resume button in ink on the phone, in sentence case
-     and in the text face rather than the mono of the wide layout */
-  .hero__actions .btn--outline {
-    background: var(--ink);
-    border-color: var(--ink);
+  /* the phone keeps the sentence case and the text face of the maquette, but
+     the resume button stays blue: it is the action of the page */
+  .hero__actions .btn--blue {
+    background: var(--blue);
+    border-color: var(--blue);
     color: var(--ivory);
     font-family: 'Inter', system-ui, sans-serif;
     font-size: 14px;
@@ -2276,7 +2391,16 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
     text-transform: none;
     padding: .62rem .95rem;
   }
-  .hero__actions .btn--ghost { display: none; }
+  /* the two buttons read as one pair on the phone: same face and case, the
+     filled blue against the outline is enough to rank them */
+  .hero__actions .btn--outline {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: .62rem .95rem;
+  }
   /* the fixed notice already carries the name on mobile */
   .hero__name { display: none; }
 

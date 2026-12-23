@@ -162,11 +162,18 @@
 
                 <p class="hero__intro">Moi, c’est Robin. Étudiant en Pré-Master à Epitech Strasbourg, j’assemble du code, des interfaces et des systèmes.</p>
 
-                <p class="hero__facts">Alternance de 2,5 ans · 2 semaines école / 4 à 6 semaines entreprise</p>
+                <!-- The rhythm of the alternance, drawn with the modular pieces
+                     of the charte: two ink squares for the school, four blue ones
+                     for the company, two faded ones for the optional weeks. -->
+                <div class="hero__facts">
+                    <p class="facts__lead" aria-hidden="true">Alternance de 2,5 ans <span class="facts__rythm"><span class="facts__seg facts__seg--school"></span><span class="facts__seg facts__seg--company"></span><span class="facts__seg facts__seg--extra"></span></span></p>
+                    <p class="facts__legend" aria-hidden="true"><span class="facts__key facts__key--school">École 2 sem.</span><span class="facts__key facts__key--company">Entreprise 4 à 6 sem.</span></p>
+                    <p class="sr-only">Alternance de 2,5 ans : 2 semaines à l’école, 4 à 6 semaines en entreprise.</p>
+                </div>
 
                 <div class="hero__actions">
-                    <a class="btn btn--outline" href="medias/CV_Robin_Milanini_informatique.pdf" download>Voir mon CV <span class="btn__arrow" aria-hidden="true">↗</span></a>
-                    <a class="btn btn--ghost" href="#contact">Me contacter</a>
+                    <a class="btn btn--blue" href="medias/CV_Robin_Milanini_informatique.pdf" download>Voir mon CV <span class="btn__arrow" aria-hidden="true">↗</span></a>
+                    <a class="btn btn--outline" href="#contact">Me contacter <span class="btn__arrow btn__arrow--next" aria-hidden="true">→</span></a>
                 </div>
 
                 <p class="hero__plate"><span class="plate">Brique par brique.</span></p>
@@ -303,7 +310,7 @@
                              alt="Aperçu du portfolio : nom et portrait de Robin Milanini">
                         <div class="card__body">
                             <h3 class="card__name">Portfolio [RM]</h3>
-                            <p class="card__text">Ce site, développé à la main, sans framework.</p>
+                            <p class="card__text">Ce site, développé sans framework.</p>
                             <p class="card__stack">HTML · CSS · JavaScript</p>
                             <a class="card__link" href="https://github.com/robinmilanini-byte/robinmilanini-byte.github.io" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                         </div>
