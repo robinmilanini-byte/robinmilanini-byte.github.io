@@ -2902,9 +2902,15 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   animation: piece-reveal var(--reveal-duration) cubic-bezier(.3, .8, .5, 1) var(--reveal-delay) both;
 }
 
-/* the hero bricks read the two lengths of the block above */
+/* the hero bricks read the two lengths of the block above. They keep their idle
+   levitation while they assemble: the trip runs through --enter-x/--enter-y,
+   rotate and scale, the levitation owns the standalone translate property, so
+   the two animations add up instead of replacing each other. levitate stays
+   first in the list, as it is on .piece, so it does not restart when the
+   entrance ends. */
 .piece.reveal-piece.is-revealed {
-  animation-name: brick-reveal;
+  animation: levitate var(--float-dur, 4.6s) ease-in-out var(--float-delay, 0s) infinite,
+             brick-reveal var(--reveal-duration) cubic-bezier(.3, .8, .5, 1) var(--reveal-delay) both;
 }
 
 /* assembled: the animation is dropped and the three properties go back to their
@@ -2916,6 +2922,12 @@ body[data-section="competences"] .progress__label { background: var(--yellow); c
   translate: none;
   rotate: none;
   scale: none;
+}
+
+/* assembled bricks keep breathing: the entrance is dropped, the levitation goes
+   on. The animation wins over the translate: none above while it runs. */
+.piece.reveal-piece.is-revealed-done {
+  animation: levitate var(--float-dur, 4.6s) ease-in-out var(--float-delay, 0s) infinite;
 }
 
 @keyframes block-reveal {
